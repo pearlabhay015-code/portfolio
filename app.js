@@ -12,7 +12,41 @@ document.addEventListener('DOMContentLoaded', () => {
   initModals();
   initScrollTop();
   initSlidingNav();
+  initMobileMenu();
 });
+
+/* --------------------------------------------------------------------------
+   0. Mathematical Mobile Hamburger Menu (Toggle & Tap-Outside-to-Close)
+   -------------------------------------------------------------------------- */
+function initMobileMenu() {
+  const btn = document.getElementById('mathHamburgerBtn');
+  const dropdown = document.getElementById('mobileMathDropdown');
+  if (!btn || !dropdown) return;
+
+  function toggleMenu(e) {
+    if (e) e.stopPropagation();
+    dropdown.classList.toggle('hidden');
+  }
+
+  function closeMenu() {
+    dropdown.classList.add('hidden');
+  }
+
+  btn.addEventListener('click', toggleMenu);
+
+  // Close menu when tapping any link inside
+  const mobileLinks = dropdown.querySelectorAll('.mobile-nav-link');
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  // Close menu when tapping ANYWHERE on the screen
+  document.addEventListener('click', (e) => {
+    if (!dropdown.contains(e.target) && !btn.contains(e.target)) {
+      closeMenu();
+    }
+  });
+}
 
 /* --------------------------------------------------------------------------
    1. Dynamic Forward Sliding Box Indicator Across Nav Links (High Contrast Fix)

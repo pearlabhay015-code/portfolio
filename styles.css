@@ -1,7 +1,7 @@
 /* ==========================================================================
    Dr. Palash Sarkar - Mathematics Portfolio Custom Stylesheet
    Soft Light Lavender Theme (#f4f0fd) • Pure Sans-Serif Typography
-   Rich Modern Royal Purple Palette (#7c3aed) • Event Poster Cards
+   Light Purple Navigation Bar (#f8f5fe) • Solid Mobile Dropdown
    ========================================================================== */
 
 :root {
@@ -102,17 +102,19 @@ section, nav, footer, header {
   background-color: #ffffff; /* Solid White inner item cards for crisp contrast */
 }
 
-/* Creative Workshop Event Poster Card Image Banner */
-.event-card-img-container {
+/* Creative Workshop & Course Card Image Banners */
+.event-card-img-container,
+.course-card-img-container {
   position: relative;
   width: 100%;
-  height: 165px;
+  height: 155px;
   overflow: hidden;
   background-color: #0f172a;
   border-bottom: 1.5px solid rgba(124, 58, 237, 0.3);
 }
 
-.event-card-img {
+.event-card-img,
+.course-card-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -121,12 +123,14 @@ section, nav, footer, header {
   filter: contrast(105%) brightness(96%);
 }
 
-.soft-card:hover .event-card-img {
+.soft-card:hover .event-card-img,
+.soft-card:hover .course-card-img {
   transform: scale(1.06);
   filter: contrast(110%) brightness(100%);
 }
 
-.event-card-overlay {
+.event-card-overlay,
+.course-card-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(to top, rgba(15, 23, 42, 0.8) 0%, rgba(124, 58, 237, 0.15) 60%, transparent 100%);

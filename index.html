@@ -50,13 +50,19 @@
   <!-- Dynamic Canvas Background for Floating Math Symbols (Layered Behind Cards) -->
   <canvas id="mathCanvas"></canvas>
 
-  <!-- Navigation Bar (Dynamic Forward Sliding Purple Box Indicator) -->
+  <!-- Navigation Bar (Light Purple Theme, Direct "Palash Sarkar" Home Link & Solid Dropdown Menu) -->
   <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-    <div class="max-w-[98%] xl:max-w-[1460px] mx-auto pt-4">
-      <nav class="bg-[#ffffff]/95 backdrop-blur-md rounded-2xl px-6 sm:px-8 py-3 flex items-center justify-between gap-3 border border-purple-300 shadow-sm">
+    <div class="max-w-[98%] xl:max-w-[1460px] mx-auto pt-3 sm:pt-4 px-2">
+      <nav class="bg-[#f8f5fe]/98 backdrop-blur-md rounded-2xl px-4 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3 border border-purple-300 shadow-md relative">
         
+        <!-- Brand Link "Palash Sarkar" (Directly scrolls to Hero / Home page on ALL screens) -->
+        <a href="#hero" class="flex items-center gap-2 px-2 py-1 rounded-xl hover:bg-purple-200/50 transition-colors flex-shrink-0">
+          <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-extrabold text-sm flex items-center justify-center shadow-md">PS</span>
+          <span class="font-extrabold text-slate-900 text-base sm:text-lg tracking-tight font-sans">Palash Sarkar</span>
+        </a>
+
         <!-- Desktop Nav Links with Dynamic Forward Sliding Purple Box Wrapper -->
-        <div class="nav-links-wrapper">
+        <div class="hidden md:flex nav-links-wrapper ml-4">
           <a href="#about" class="nav-link">About</a>
           <a href="#research" class="nav-link">Research</a>
           <a href="#qualifications" class="nav-link">Qualifications</a>
@@ -68,20 +74,76 @@
           <a href="#references" class="nav-link">References</a>
         </div>
 
-        <!-- Rich Royal Purple CTA Button -->
-        <div class="flex items-center ml-3 flex-shrink-0">
+        <!-- Mathematical Hamburger Button (Visible ONLY on Small Screens) -->
+        <button id="mathHamburgerBtn" aria-label="Toggle navigation menu" class="md:hidden flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-purple-600 text-white font-mono font-bold text-sm hover:bg-purple-700 transition-colors shadow-sm">
+          <span class="text-base font-bold">≡</span>
+          <span class="text-xs uppercase font-sans font-bold">Menu</span>
+        </button>
+
+        <!-- Desktop Get in Touch CTA Button -->
+        <div class="hidden md:flex items-center ml-3 flex-shrink-0">
           <a href="#contact" class="px-5 py-2.5 rounded-xl bg-purple-600 text-white font-bold text-sm hover:bg-purple-700 transition-all flex items-center gap-2 whitespace-nowrap">
             <i class="fas fa-paper-plane text-xs"></i>
             <span>Get in Touch</span>
           </a>
         </div>
 
+        <!-- Mobile Solid High-Contrast Dropdown Menu (100% Opaque Light Purple Background) -->
+        <div id="mobileMathDropdown" class="hidden md:hidden absolute top-full left-0 right-0 mt-2 bg-[#f8f5fe] border-2 border-purple-400 rounded-2xl p-4 shadow-2xl space-y-2 z-50">
+          <div class="grid grid-cols-2 gap-2 text-xs font-bold font-sans">
+            <a href="#hero" class="mobile-nav-link col-span-2 flex items-center justify-center gap-2 p-2.5 rounded-xl bg-purple-600 text-white font-extrabold border border-purple-700 shadow-sm">
+              <i class="fas fa-house text-xs"></i>
+              <span>Palash Sarkar (Home)</span>
+            </a>
+            <a href="#about" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-white hover:bg-purple-100 text-slate-900 border border-purple-300 font-extrabold shadow-sm">
+              <span class="font-mono text-purple-600 font-extrabold text-sm">∈</span>
+              <span>About</span>
+            </a>
+            <a href="#research" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-white hover:bg-purple-100 text-slate-900 border border-purple-300 font-extrabold shadow-sm">
+              <span class="font-mono text-purple-600 font-extrabold text-sm">∀</span>
+              <span>Research</span>
+            </a>
+            <a href="#qualifications" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-white hover:bg-purple-100 text-slate-900 border border-purple-300 font-extrabold shadow-sm">
+              <span class="font-mono text-purple-600 font-extrabold text-sm">∃</span>
+              <span>Qualifications</span>
+            </a>
+            <a href="#experience" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-white hover:bg-purple-100 text-slate-900 border border-purple-300 font-extrabold shadow-sm">
+              <span class="font-mono text-purple-600 font-extrabold text-sm">∂</span>
+              <span>Experience</span>
+            </a>
+            <a href="#teaching" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-white hover:bg-purple-100 text-slate-900 border border-purple-300 font-extrabold shadow-sm">
+              <span class="font-mono text-purple-600 font-extrabold text-sm">∇</span>
+              <span>Teaching</span>
+            </a>
+            <a href="#publications" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-white hover:bg-purple-100 text-slate-900 border border-purple-300 font-extrabold shadow-sm">
+              <span class="font-mono text-purple-600 font-extrabold text-sm">∏</span>
+              <span>Publications</span>
+            </a>
+            <a href="#patent" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-white hover:bg-purple-100 text-slate-900 border border-purple-300 font-extrabold shadow-sm">
+              <span class="font-mono text-purple-600 font-extrabold text-sm">λ</span>
+              <span>Patent</span>
+            </a>
+            <a href="#events" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-white hover:bg-purple-100 text-slate-900 border border-purple-300 font-extrabold shadow-sm">
+              <span class="font-mono text-purple-600 font-extrabold text-sm">∫</span>
+              <span>Conferences</span>
+            </a>
+            <a href="#references" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-white hover:bg-purple-100 text-slate-900 border border-purple-300 font-extrabold shadow-sm">
+              <span class="font-mono text-purple-600 font-extrabold text-sm">∞</span>
+              <span>References</span>
+            </a>
+            <a href="#contact" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-purple-600 text-white font-extrabold border border-purple-700 shadow-sm">
+              <i class="fas fa-paper-plane text-xs"></i>
+              <span>Get in Touch</span>
+            </a>
+          </div>
+        </div>
+
       </nav>
     </div>
   </header>
 
-  <!-- HERO SECTION (Lavender Background -> Solid White Cards) -->
-  <section class="relative pt-32 pb-20 md:pt-40 md:pb-28">
+  <!-- HERO SECTION (Home Page Anchor ID: hero) -->
+  <section id="hero" class="relative pt-32 pb-20 md:pt-40 md:pb-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid lg:grid-cols-12 gap-10 items-center">
         
@@ -252,19 +314,19 @@
               Dr. Palash Sarkar's research focuses on <strong>Combinatorics</strong> and <strong>Sequence and Code Design for Wireless Communications</strong>. His theoretical work includes determining theoretical bounds on set size and correlation magnitude for codebooks, and analyzing algebraic polynomials, including <strong>Boolean functions and bent functions over rings and graphs for sequences</strong>.
             </p>
             <div class="grid sm:grid-cols-2 gap-4 pt-2">
-              <div class="p-4 rounded-xl bg-white border border-purple-200 border-l-4 border-l-purple-600 text-sm">
+              <div class="p-4 rounded-xl bg-white border border-purple-200 border-l-2 border-l-purple-600 text-sm">
                 <span class="font-bold text-purple-600 block mb-1 text-base">Combinatorics & Sequences</span>
                 Theoretical bounds on set size, correlation magnitude, and graph-based sequence design.
               </div>
-              <div class="p-4 rounded-xl bg-white border border-purple-200 border-l-4 border-l-purple-600 text-sm">
+              <div class="p-4 rounded-xl bg-white border border-purple-200 border-l-2 border-l-purple-600 text-sm">
                 <span class="font-bold text-purple-600 block mb-1 text-base">Boolean & Bent Functions</span>
                 Bent functions over rings, pseudo-Boolean functions, and generalized Reed-Muller codes.
               </div>
-              <div class="p-4 rounded-xl bg-white border border-purple-200 border-l-4 border-l-purple-600 text-sm">
+              <div class="p-4 rounded-xl bg-white border border-purple-200 border-l-2 border-l-purple-600 text-sm">
                 <span class="font-bold text-purple-600 block mb-1 text-base">Wireless Codebooks</span>
                 ZCZ sequence sets, Complementary sets, low PMEPR OFDM, NOMA, and MC-CDMA signaling.
               </div>
-              <div class="p-4 rounded-xl bg-white border border-purple-200 border-l-4 border-l-purple-600 text-sm">
+              <div class="p-4 rounded-xl bg-white border border-purple-200 border-l-2 border-l-purple-600 text-sm">
                 <span class="font-bold text-purple-600 block mb-1 text-base">Algebraic Matrices</span>
                 Symmetric and Hermitian matrix analysis, additive characters, and polyphase code sets.
               </div>
@@ -278,7 +340,7 @@
               <span>Professional Recognition & Awards</span>
             </h3>
             <div class="space-y-3">
-              <div class="flex items-start justify-between gap-4 p-4 rounded-xl bg-white border border-purple-200 border-l-4 border-l-purple-600">
+              <div class="flex items-start justify-between gap-4 p-4 rounded-xl bg-white border border-purple-200 border-l-2 border-l-purple-600">
                 <div>
                   <h4 class="font-bold text-slate-900 text-base">Review Editor</h4>
                   <p class="text-sm text-slate-600">Frontiers in Communications and Networks Journal</p>
@@ -286,7 +348,7 @@
                 <span class="px-3 py-1 rounded bg-purple-100 text-purple-700 text-xs font-mono font-bold">2020 – Present</span>
               </div>
 
-              <div class="flex items-start justify-between gap-4 p-4 rounded-xl bg-white border border-purple-200 border-l-4 border-l-purple-600">
+              <div class="flex items-start justify-between gap-4 p-4 rounded-xl bg-white border border-purple-200 border-l-2 border-l-purple-600">
                 <div>
                   <h4 class="font-bold text-slate-900 text-base">Best Poster Award</h4>
                   <p class="text-sm text-slate-600">Indian Institute of Technology (IIT) Patna</p>
@@ -294,7 +356,7 @@
                 <span class="px-3 py-1 rounded bg-purple-100 text-purple-700 text-xs font-mono font-bold">2020</span>
               </div>
 
-              <div class="flex items-start justify-between gap-4 p-4 rounded-xl bg-white border border-purple-200 border-l-4 border-l-purple-600">
+              <div class="flex items-start justify-between gap-4 p-4 rounded-xl bg-white border border-purple-200 border-l-2 border-l-purple-600">
                 <div>
                   <h4 class="font-bold text-slate-900 text-base">Qualified CSIR-NET Examination</h4>
                   <p class="text-sm text-slate-600">Mathematical Science — CSIR, Govt. of India</p>
@@ -302,7 +364,7 @@
                 <span class="px-3 py-1 rounded bg-slate-200 text-slate-800 text-xs font-mono font-bold">2016</span>
               </div>
 
-              <div class="flex items-start justify-between gap-4 p-4 rounded-xl bg-white border border-purple-200 border-l-4 border-l-purple-600">
+              <div class="flex items-start justify-between gap-4 p-4 rounded-xl bg-white border border-purple-200 border-l-2 border-l-purple-600">
                 <div>
                   <h4 class="font-bold text-slate-900 text-base">Qualified GATE Examination</h4>
                   <p class="text-sm text-slate-600">Mathematical Science — MHRD, Govt. of India</p>
@@ -310,7 +372,7 @@
                 <span class="px-3 py-1 rounded bg-slate-200 text-slate-800 text-xs font-mono font-bold">2015</span>
               </div>
 
-              <div class="flex items-start justify-between gap-4 p-4 rounded-xl bg-white border border-purple-200 border-l-4 border-l-purple-600">
+              <div class="flex items-start justify-between gap-4 p-4 rounded-xl bg-white border border-purple-200 border-l-2 border-l-purple-600">
                 <div>
                   <h4 class="font-bold text-slate-900 text-base">Qualified JAM Examination</h4>
                   <p class="text-sm text-slate-600">Mathematical Science — MHRD, Govt. of India</p>
@@ -394,7 +456,7 @@
       <div class="grid md:grid-cols-3 gap-6">
         
         <!-- Ph.D. Card -->
-        <div class="soft-card soft-card-hover p-6 space-y-4 border-l-4 border-l-purple-600">
+        <div class="soft-card soft-card-hover p-6 space-y-4 border-l-2 border-l-purple-600">
           <div class="flex items-center justify-between">
             <span class="px-2.5 py-1 rounded bg-purple-100 text-purple-700 text-xs font-mono font-bold">08/2015 – 11/2020</span>
             <span class="text-xs font-bold text-slate-500 font-mono">Degree No. 1</span>
@@ -412,7 +474,7 @@
         </div>
 
         <!-- M.Sc. Card -->
-        <div class="soft-card soft-card-hover p-6 space-y-4 border-l-4 border-l-purple-600">
+        <div class="soft-card soft-card-hover p-6 space-y-4 border-l-2 border-l-purple-600">
           <div class="flex items-center justify-between">
             <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-800 text-xs font-mono font-bold">07/2013 – 06/2015</span>
             <span class="text-xs font-bold text-slate-500 font-mono">Degree No. 2</span>
@@ -430,7 +492,7 @@
         </div>
 
         <!-- B.Sc. Card -->
-        <div class="soft-card soft-card-hover p-6 space-y-4 border-l-4 border-l-purple-600">
+        <div class="soft-card soft-card-hover p-6 space-y-4 border-l-2 border-l-purple-600">
           <div class="flex items-center justify-between">
             <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-800 text-xs font-mono font-bold">06/2009 – 05/2013</span>
             <span class="text-xs font-bold text-slate-500 font-mono">Degree No. 3</span>
@@ -476,7 +538,7 @@
           </h3>
 
           <div class="space-y-4">
-            <div class="p-4 rounded-xl bg-white border border-purple-200 space-y-1 border-l-4 border-l-purple-600">
+            <div class="p-4 rounded-xl bg-white border border-purple-200 space-y-1 border-l-2 border-l-purple-600">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-mono text-purple-700 font-bold">05/2026 – Present</span>
                 <span class="text-xs font-mono text-slate-500">SI No. 1</span>
@@ -485,7 +547,7 @@
               <p class="text-sm text-slate-700">Central University of South Bihar, India</p>
             </div>
 
-            <div class="p-4 rounded-xl bg-white border border-purple-200 space-y-1 border-l-4 border-l-purple-600">
+            <div class="p-4 rounded-xl bg-white border border-purple-200 space-y-1 border-l-2 border-l-purple-600">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-mono text-slate-600 font-bold">12/2021 – 11/2024</span>
                 <span class="text-xs font-mono text-slate-500">SI No. 2</span>
@@ -494,7 +556,7 @@
               <p class="text-sm text-slate-700">University of Bergen, Norway</p>
             </div>
 
-            <div class="p-4 rounded-xl bg-white border border-purple-200 space-y-1 border-l-4 border-l-purple-600">
+            <div class="p-4 rounded-xl bg-white border border-purple-200 space-y-1 border-l-2 border-l-purple-600">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-mono text-slate-600 font-bold">02/2021 – 08/2021</span>
                 <span class="text-xs font-mono text-slate-500">SI No. 3</span>
@@ -503,7 +565,7 @@
               <p class="text-sm text-slate-700">Indian Institute of Technology (IIT) Patna, India</p>
             </div>
 
-            <div class="p-4 rounded-xl bg-white border border-purple-200 space-y-1 border-l-4 border-l-purple-600">
+            <div class="p-4 rounded-xl bg-white border border-purple-200 space-y-1 border-l-2 border-l-purple-600">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-mono text-slate-600 font-bold">08/2020 – 01/2021</span>
                 <span class="text-xs font-mono text-slate-500">SI No. 4</span>
@@ -522,7 +584,7 @@
           </h3>
 
           <div class="space-y-3">
-            <div class="p-3.5 rounded-xl bg-white border border-purple-200 space-y-1 border-l-4 border-l-purple-600">
+            <div class="p-3.5 rounded-xl bg-white border border-purple-200 space-y-1 border-l-2 border-l-purple-600">
               <div class="flex items-center justify-between text-xs">
                 <span class="font-bold text-purple-700 text-sm">Co-instructor</span>
                 <span class="font-mono text-slate-600 font-bold">2024 (Spring)</span>
@@ -531,7 +593,7 @@
               <p class="text-xs text-slate-600">University of Bergen, Norway</p>
             </div>
 
-            <div class="p-3.5 rounded-xl bg-white border border-purple-200 space-y-1 border-l-4 border-l-purple-600">
+            <div class="p-3.5 rounded-xl bg-white border border-purple-200 space-y-1 border-l-2 border-l-purple-600">
               <div class="flex items-center justify-between text-xs">
                 <span class="font-bold text-purple-700 text-sm">Guest Lecturer</span>
                 <span class="font-mono text-slate-600 font-bold">2023 (Spring)</span>
@@ -540,7 +602,7 @@
               <p class="text-xs text-slate-600">University of Bergen, Norway</p>
             </div>
 
-            <div class="p-3.5 rounded-xl bg-white border border-purple-200 space-y-1 border-l-4 border-l-purple-600">
+            <div class="p-3.5 rounded-xl bg-white border border-purple-200 space-y-1 border-l-2 border-l-purple-600">
               <div class="flex items-center justify-between text-xs">
                 <span class="font-bold text-slate-800 text-sm">Teaching Assistant</span>
                 <span class="font-mono text-slate-600 font-bold">2019 (Spring)</span>
@@ -549,7 +611,7 @@
               <p class="text-xs text-slate-600">IIT Patna, India</p>
             </div>
 
-            <div class="p-3.5 rounded-xl bg-white border border-purple-200 space-y-1 border-l-4 border-l-purple-600">
+            <div class="p-3.5 rounded-xl bg-white border border-purple-200 space-y-1 border-l-2 border-l-purple-600">
               <div class="flex items-center justify-between text-xs">
                 <span class="font-bold text-slate-800 text-sm">Teaching Assistant</span>
                 <span class="font-mono text-slate-600 font-bold">2017 (Autumn)</span>
@@ -558,7 +620,7 @@
               <p class="text-xs text-slate-600">IIT Patna, India</p>
             </div>
 
-            <div class="p-3.5 rounded-xl bg-white border border-purple-200 space-y-1 border-l-4 border-l-purple-600">
+            <div class="p-3.5 rounded-xl bg-white border border-purple-200 space-y-1 border-l-2 border-l-purple-600">
               <div class="flex items-center justify-between text-xs">
                 <span class="font-bold text-slate-800 text-sm">Teaching Assistant</span>
                 <span class="font-mono text-slate-600 font-bold">2016 (Autumn)</span>
@@ -574,7 +636,7 @@
     </div>
   </section>
 
-  <!-- TEACHING SUBJECTS SECTION (Lavender Background -> Solid White Cards) -->
+  <!-- TEACHING SUBJECTS SECTION (Lavender Background -> Solid White Cards + Subject Specific Topic Images) -->
   <section id="teaching" class="py-20 border-t border-purple-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
@@ -593,117 +655,141 @@
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         
-        <!-- Course 1 -->
-        <div class="soft-card soft-card-hover p-6 space-y-4 flex flex-col justify-between border-l-4 border-l-purple-600">
-          <div class="space-y-3">
-            <div class="flex items-start justify-between gap-3 flex-wrap">
-              <div class="px-3 py-1 rounded-lg bg-purple-100 text-purple-700 border border-purple-200 text-xs font-mono font-bold">
-                Ax = λx
-              </div>
-              <span class="text-xs font-mono px-2.5 py-1 rounded bg-slate-100 text-slate-700 border border-slate-200 font-bold">Core</span>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Linear Algebra</h3>
-            <p class="text-sm text-slate-700 leading-relaxed font-normal">
-              Vector spaces, linear transformations, inner product spaces, eigenvalues, eigenvectors, Hermitian matrices, and Singular Value Decomposition (SVD).
-            </p>
+        <!-- Course 1: Linear Algebra -->
+        <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between border-l-2 border-l-purple-600">
+          <div class="course-card-img-container">
+            <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80" alt="Linear Algebra Matrix Transformations" class="course-card-img">
+            <div class="course-card-overlay"></div>
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-purple-400/40 text-xs font-mono font-bold backdrop-blur-sm">
+              Ax = λx
+            </span>
+            <span class="absolute top-3 right-3 text-xs font-mono px-2.5 py-1 rounded bg-slate-900/80 text-slate-200 border border-slate-400/30 font-bold backdrop-blur-sm">Core</span>
           </div>
-          <div class="pt-3 border-t border-purple-200 text-xs font-mono text-purple-700 font-bold overflow-x-auto">
-            Ax = λx &nbsp;|&nbsp; det(A - λI) = 0
+          <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+            <div class="space-y-2">
+              <h3 class="text-xl font-bold text-slate-900">Linear Algebra</h3>
+              <p class="text-sm text-slate-700 leading-relaxed font-normal">
+                Vector spaces, linear transformations, inner product spaces, eigenvalues, eigenvectors, Hermitian matrices, and Singular Value Decomposition (SVD).
+              </p>
+            </div>
+            <div class="pt-3 border-t border-purple-200 text-xs font-mono text-purple-700 font-bold overflow-x-auto">
+              Ax = λx &nbsp;|&nbsp; det(A - λI) = 0
+            </div>
           </div>
         </div>
 
-        <!-- Course 2 -->
-        <div class="soft-card soft-card-hover p-6 space-y-4 flex flex-col justify-between border-l-4 border-l-purple-600">
-          <div class="space-y-3">
-            <div class="flex items-start justify-between gap-3 flex-wrap">
-              <div class="px-3 py-1 rounded-lg bg-purple-100 text-purple-700 border border-purple-200 text-xs font-mono font-bold">
-                ∫ f(z) dz
-              </div>
-              <span class="text-xs font-mono px-2.5 py-1 rounded bg-slate-100 text-slate-700 border border-slate-200 font-bold">Analysis</span>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Real and Complex Analysis</h3>
-            <p class="text-sm text-slate-700 leading-relaxed font-normal">
-              Metric spaces, sequences, series, Cauchy integral formula, residue theorem, analytic functions, and conformal mappings.
-            </p>
+        <!-- Course 2: Real and Complex Analysis -->
+        <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between border-l-2 border-l-purple-600">
+          <div class="course-card-img-container">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="Real and Complex Analysis Geometry" class="course-card-img">
+            <div class="course-card-overlay"></div>
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-purple-400/40 text-xs font-mono font-bold backdrop-blur-sm">
+              ∫ f(z) dz
+            </span>
+            <span class="absolute top-3 right-3 text-xs font-mono px-2.5 py-1 rounded bg-slate-900/80 text-slate-200 border border-slate-400/30 font-bold backdrop-blur-sm">Analysis</span>
           </div>
-          <div class="pt-3 border-t border-purple-200 text-xs font-mono text-purple-700 font-bold overflow-x-auto">
-            ∮_C f(z) dz = 2πi ∑ Res(f, z_k)
+          <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+            <div class="space-y-2">
+              <h3 class="text-xl font-bold text-slate-900">Real and Complex Analysis</h3>
+              <p class="text-sm text-slate-700 leading-relaxed font-normal">
+                Metric spaces, sequences, series, Cauchy integral formula, residue theorem, analytic functions, and conformal mappings.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-purple-200 text-xs font-mono text-purple-700 font-bold overflow-x-auto">
+              ∮_C f(z) dz = 2πi ∑ Res(f, z_k)
+            </div>
           </div>
         </div>
 
-        <!-- Course 3 -->
-        <div class="soft-card soft-card-hover p-6 space-y-4 flex flex-col justify-between border-l-4 border-l-purple-600">
-          <div class="space-y-3">
-            <div class="flex items-start justify-between gap-3 flex-wrap">
-              <div class="px-3 py-1 rounded-lg bg-purple-100 text-purple-700 border border-purple-200 text-xs font-mono font-bold">
-                dy / dx
-              </div>
-              <span class="text-xs font-mono px-2.5 py-1 rounded bg-slate-100 text-slate-700 border border-slate-200 font-bold">Foundational</span>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Calculus & Differential Equations</h3>
-            <p class="text-sm text-slate-700 leading-relaxed font-normal">
-              Multivariable calculus, partial differentiation, ordinary & partial differential equations, Fourier transforms, and boundary value problems.
-            </p>
+        <!-- Course 3: Calculus & Differential Equations -->
+        <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between border-l-2 border-l-purple-600">
+          <div class="course-card-img-container">
+            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80" alt="Calculus & Differential Equations Waves" class="course-card-img">
+            <div class="course-card-overlay"></div>
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-purple-400/40 text-xs font-mono font-bold backdrop-blur-sm">
+              dy / dx
+            </span>
+            <span class="absolute top-3 right-3 text-xs font-mono px-2.5 py-1 rounded bg-slate-900/80 text-slate-200 border border-slate-400/30 font-bold backdrop-blur-sm">Foundational</span>
           </div>
-          <div class="pt-3 border-t border-purple-200 text-xs font-mono text-purple-700 font-bold overflow-x-auto">
-            y'' + p(x)y' + q(x)y = 0
+          <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+            <div class="space-y-2">
+              <h3 class="text-xl font-bold text-slate-900">Calculus & Differential Equations</h3>
+              <p class="text-sm text-slate-700 leading-relaxed font-normal">
+                Multivariable calculus, partial differentiation, ordinary & partial differential equations, Fourier transforms, and boundary value problems.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-purple-200 text-xs font-mono text-purple-700 font-bold overflow-x-auto">
+              y'' + p(x)y' + q(x)y = 0
+            </div>
           </div>
         </div>
 
-        <!-- Course 4 -->
-        <div class="soft-card soft-card-hover p-6 space-y-4 flex flex-col justify-between border-l-4 border-l-purple-600">
-          <div class="space-y-3">
-            <div class="flex items-start justify-between gap-3 flex-wrap">
-              <div class="px-3 py-1 rounded-lg bg-purple-100 text-purple-700 border border-purple-200 text-xs font-mono font-bold">
-                F_q^n Codes
-              </div>
-              <span class="text-xs font-mono px-2.5 py-1 rounded bg-slate-100 text-slate-700 border border-slate-200 font-bold">Specialized</span>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Algebraic Coding</h3>
-            <p class="text-sm text-slate-700 leading-relaxed font-normal">
-              Linear codes, generator/parity-check matrices, Hamming distance, cyclic codes, Reed-Solomon codes, and Golay codes.
-            </p>
+        <!-- Course 4: Algebraic Coding -->
+        <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between border-l-2 border-l-purple-600">
+          <div class="course-card-img-container">
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Algebraic Coding Theory Binary Parity" class="course-card-img">
+            <div class="course-card-overlay"></div>
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-purple-400/40 text-xs font-mono font-bold backdrop-blur-sm">
+              F_q^n Codes
+            </span>
+            <span class="absolute top-3 right-3 text-xs font-mono px-2.5 py-1 rounded bg-slate-900/80 text-slate-200 border border-slate-400/30 font-bold backdrop-blur-sm">Specialized</span>
           </div>
-          <div class="pt-3 border-t border-purple-200 text-xs font-mono text-purple-700 font-bold overflow-x-auto">
-            d_min ≥ n - k + 1 &nbsp;(Singleton Bound)
+          <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+            <div class="space-y-2">
+              <h3 class="text-xl font-bold text-slate-900">Algebraic Coding</h3>
+              <p class="text-sm text-slate-700 leading-relaxed font-normal">
+                Linear codes, generator/parity-check matrices, Hamming distance, cyclic codes, Reed-Solomon codes, and Golay codes.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-purple-200 text-xs font-mono text-purple-700 font-bold overflow-x-auto">
+              d_min ≥ n - k + 1 &nbsp;(Singleton Bound)
+            </div>
           </div>
         </div>
 
-        <!-- Course 5 -->
-        <div class="soft-card soft-card-hover p-6 space-y-4 flex flex-col justify-between border-l-4 border-l-purple-600">
-          <div class="space-y-3">
-            <div class="flex items-start justify-between gap-3 flex-wrap">
-              <div class="px-3 py-1 rounded-lg bg-purple-100 text-purple-700 border border-purple-200 text-xs font-mono font-bold">
-                a^p ≡ a (mod p)
-              </div>
-              <span class="text-xs font-mono px-2.5 py-1 rounded bg-slate-100 text-slate-700 border border-slate-200 font-bold">Security</span>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Number Theory and Cryptography</h3>
-            <p class="text-sm text-slate-700 leading-relaxed font-normal">
-              Congruences, modular arithmetic, Fermat's Little Theorem, RSA encryption, Diffie-Hellman key exchange, and elliptic curve cryptography.
-            </p>
+        <!-- Course 5: Number Theory and Cryptography -->
+        <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between border-l-2 border-l-purple-600">
+          <div class="course-card-img-container">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" alt="Number Theory and Cryptography Security" class="course-card-img">
+            <div class="course-card-overlay"></div>
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-purple-400/40 text-xs font-mono font-bold backdrop-blur-sm">
+              a^p ≡ a (mod p)
+            </span>
+            <span class="absolute top-3 right-3 text-xs font-mono px-2.5 py-1 rounded bg-slate-900/80 text-slate-200 border border-slate-400/30 font-bold backdrop-blur-sm">Security</span>
           </div>
-          <div class="pt-3 border-t border-purple-200 text-xs font-mono text-purple-700 font-bold overflow-x-auto">
-            a^(p-1) ≡ 1 (mod p)
+          <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+            <div class="space-y-2">
+              <h3 class="text-xl font-bold text-slate-900">Number Theory and Cryptography</h3>
+              <p class="text-sm text-slate-700 leading-relaxed font-normal">
+                Congruences, modular arithmetic, Fermat's Little Theorem, RSA encryption, Diffie-Hellman key exchange, and elliptic curve cryptography.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-purple-200 text-xs font-mono text-purple-700 font-bold overflow-x-auto">
+              a^(p-1) ≡ 1 (mod p)
+            </div>
           </div>
         </div>
 
-        <!-- Course 6 -->
-        <div class="soft-card soft-card-hover p-6 space-y-4 flex flex-col justify-between border-l-4 border-l-purple-600">
-          <div class="space-y-3">
-            <div class="flex items-start justify-between gap-3 flex-wrap">
-              <div class="px-3 py-1 rounded-lg bg-purple-100 text-purple-700 border border-purple-200 text-xs font-mono font-bold">
-                P(A | B)
-              </div>
-              <span class="text-xs font-mono px-2.5 py-1 rounded bg-slate-100 text-slate-700 border border-slate-200 font-bold">Stochastics</span>
-            </div>
-            <h3 class="text-xl font-bold text-slate-900">Probability, Statistics & Stochastic Processes</h3>
-            <p class="text-sm text-slate-700 leading-relaxed font-normal">
-              Random variables, joint distributions, Markov chains, Poisson processes, expectation, and central limit theorem.
-            </p>
+        <!-- Course 6: Probability, Statistics & Stochastic Processes -->
+        <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between border-l-2 border-l-purple-600">
+          <div class="course-card-img-container">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Probability Statistics Stochastic Graphs" class="course-card-img">
+            <div class="course-card-overlay"></div>
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-purple-400/40 text-xs font-mono font-bold backdrop-blur-sm">
+              P(A | B)
+            </span>
+            <span class="absolute top-3 right-3 text-xs font-mono px-2.5 py-1 rounded bg-slate-900/80 text-slate-200 border border-slate-400/30 font-bold backdrop-blur-sm">Stochastics</span>
           </div>
-          <div class="pt-3 border-t border-purple-200 text-xs font-mono text-purple-700 font-bold overflow-x-auto">
-            P(A|B) = [P(B|A) P(A)] / P(B)
+          <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
+            <div class="space-y-2">
+              <h3 class="text-xl font-bold text-slate-900">Probability, Statistics & Stochastic Processes</h3>
+              <p class="text-sm text-slate-700 leading-relaxed font-normal">
+                Random variables, joint distributions, Markov chains, Poisson processes, expectation, and central limit theorem.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-purple-200 text-xs font-mono text-purple-700 font-bold overflow-x-auto">
+              P(A|B) = [P(B|A) P(A)] / P(B)
+            </div>
           </div>
         </div>
 
@@ -748,7 +834,7 @@
       <div class="grid md:grid-cols-2 gap-6">
 
         <!-- JOURNAL 1 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="journal">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="journal">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">01</span>
@@ -770,7 +856,7 @@
         </div>
 
         <!-- JOURNAL 2 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="journal">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="journal">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">02</span>
@@ -792,7 +878,7 @@
         </div>
 
         <!-- JOURNAL 3 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="journal">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="journal">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">03</span>
@@ -811,7 +897,7 @@
         </div>
 
         <!-- JOURNAL 4 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="journal">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="journal">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">04</span>
@@ -833,7 +919,7 @@
         </div>
 
         <!-- JOURNAL 5 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="journal">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="journal">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">05</span>
@@ -852,7 +938,7 @@
         </div>
 
         <!-- JOURNAL 6 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="journal">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="journal">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">06</span>
@@ -871,7 +957,7 @@
         </div>
 
         <!-- JOURNAL 7 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="journal">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="journal">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">07</span>
@@ -890,7 +976,7 @@
         </div>
 
         <!-- JOURNAL 8 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="journal">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="journal">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">08</span>
@@ -909,7 +995,7 @@
         </div>
 
         <!-- JOURNAL 9 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="journal">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="journal">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">09</span>
@@ -928,7 +1014,7 @@
         </div>
 
         <!-- JOURNAL 10 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="journal">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="journal">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">10</span>
@@ -947,7 +1033,7 @@
         </div>
 
         <!-- JOURNAL 11 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="journal">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="journal">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">11</span>
@@ -966,7 +1052,7 @@
         </div>
 
         <!-- JOURNAL 12 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="journal">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="journal">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">12</span>
@@ -985,7 +1071,7 @@
         </div>
 
         <!-- JOURNAL 13 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="journal">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="journal">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">13</span>
@@ -1004,7 +1090,7 @@
         </div>
 
         <!-- JOURNAL 14 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="journal">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="journal">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">14</span>
@@ -1026,7 +1112,7 @@
         </div>
 
         <!-- JOURNAL 15 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="journal">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="journal">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">15</span>
@@ -1045,7 +1131,7 @@
         </div>
 
         <!-- CONFERENCE 1 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="conference">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="conference">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">C1</span>
@@ -1064,7 +1150,7 @@
         </div>
 
         <!-- CONFERENCE 2 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="conference">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="conference">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">C2</span>
@@ -1083,7 +1169,7 @@
         </div>
 
         <!-- CONFERENCE 3 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="conference">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="conference">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">C3</span>
@@ -1102,7 +1188,7 @@
         </div>
 
         <!-- CONFERENCE 4 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="conference">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="conference">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">C4</span>
@@ -1121,7 +1207,7 @@
         </div>
 
         <!-- CONFERENCE 5 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="conference">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="conference">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">C5</span>
@@ -1140,7 +1226,7 @@
         </div>
 
         <!-- CONFERENCE 6 -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-4 border-l-purple-600" data-category="conference">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between border-l-2 border-l-purple-600" data-category="conference">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">C6</span>
@@ -1159,7 +1245,7 @@
         </div>
 
         <!-- BOOK CHAPTER -->
-        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between md:col-span-2 border-l-4 border-l-purple-600" data-category="book">
+        <div class="pub-card soft-card soft-card-hover p-6 space-y-3 flex flex-col justify-between md:col-span-2 border-l-2 border-l-purple-600" data-category="book">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-3">
               <span class="w-8 h-8 rounded-lg bg-purple-600 text-white font-mono font-bold text-sm flex items-center justify-center">B1</span>
@@ -1185,7 +1271,7 @@
   <section id="patent" class="py-20 border-t border-purple-200 bg-[#f4f0fd]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="soft-card p-8 sm:p-10 border-purple-300 bg-white relative overflow-hidden border-l-4 border-l-purple-600">
+      <div class="soft-card p-8 sm:p-10 border-purple-300 bg-white relative overflow-hidden border-l-2 border-l-purple-600">
         
         <div class="grid lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-8 space-y-4">
@@ -1245,7 +1331,7 @@
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         
         <!-- Event 1: SETA 2024 Official Poster -->
-        <div class="soft-card p-0 space-y-0 border-l-4 border-l-purple-600 flex flex-col justify-between">
+        <div class="soft-card p-0 space-y-0 border-l-2 border-l-purple-600 flex flex-col justify-between">
           <div class="event-card-img-container">
             <img src="assets/seta_2024.png" alt="SETA 2024 Official Event Poster" class="event-card-img">
             <div class="event-card-overlay"></div>
@@ -1262,7 +1348,7 @@
         </div>
 
         <!-- Event 2: BFA 2022 Official Poster -->
-        <div class="soft-card p-0 space-y-0 border-l-4 border-l-purple-600 flex flex-col justify-between">
+        <div class="soft-card p-0 space-y-0 border-l-2 border-l-purple-600 flex flex-col justify-between">
           <div class="event-card-img-container">
             <img src="assets/bfa_2022.png" alt="BFA 2022 Official Event Poster" class="event-card-img">
             <div class="event-card-overlay"></div>
@@ -1279,7 +1365,7 @@
         </div>
 
         <!-- Event 3: Ernst Selmer Event Official Poster -->
-        <div class="soft-card p-0 space-y-0 border-l-4 border-l-purple-600 flex flex-col justify-between">
+        <div class="soft-card p-0 space-y-0 border-l-2 border-l-purple-600 flex flex-col justify-between">
           <div class="event-card-img-container">
             <img src="assets/ernst_selmer.png" alt="Ernst Selmer International Event Official Poster" class="event-card-img">
             <div class="event-card-overlay"></div>
@@ -1296,7 +1382,7 @@
         </div>
 
         <!-- Event 4: GIAN Workshop 2018 Official Poster -->
-        <div class="soft-card p-0 space-y-0 border-l-4 border-l-purple-600 flex flex-col justify-between">
+        <div class="soft-card p-0 space-y-0 border-l-2 border-l-purple-600 flex flex-col justify-between">
           <div class="event-card-img-container">
             <img src="assets/gian_2018.png" alt="GIAN Workshop 2018 Official Event Poster" class="event-card-img">
             <div class="event-card-overlay"></div>
@@ -1313,7 +1399,7 @@
         </div>
 
         <!-- Event 5: GIAN Workshop 2016 (Number Systems for DSP) Official Poster -->
-        <div class="soft-card p-0 space-y-0 border-l-4 border-l-purple-600 flex flex-col justify-between">
+        <div class="soft-card p-0 space-y-0 border-l-2 border-l-purple-600 flex flex-col justify-between">
           <div class="event-card-img-container">
             <img src="assets/gian_2016_dsp.png" alt="GIAN Workshop 2016 DSP Official Event Poster" class="event-card-img">
             <div class="event-card-overlay"></div>
@@ -1330,7 +1416,7 @@
         </div>
 
         <!-- Event 6: GIAN Workshop 2016 (Advanced Wireless Networks) Official Banner -->
-        <div class="soft-card p-0 space-y-0 border-l-4 border-l-purple-600 flex flex-col justify-between">
+        <div class="soft-card p-0 space-y-0 border-l-2 border-l-purple-600 flex flex-col justify-between">
           <div class="event-card-img-container">
             <img src="assets/gian_2016_dsp.png" alt="GIAN Workshop 2016 Wireless Networks Official Poster" class="event-card-img">
             <div class="event-card-overlay"></div>
@@ -1371,7 +1457,7 @@
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
         
         <!-- Ref 1: Prof. Pantelimon Stanica -->
-        <div class="soft-card soft-card-hover p-6 space-y-5 text-center flex flex-col items-center justify-between bg-white border-l-4 border-l-purple-600">
+        <div class="soft-card soft-card-hover p-6 space-y-5 text-center flex flex-col items-center justify-between bg-white border-l-2 border-l-purple-600">
           <div class="space-y-4 flex flex-col items-center w-full">
             <div class="relative w-full aspect-[3/4] max-w-[220px] rounded-2xl overflow-hidden border-2 border-purple-300 bg-slate-100">
               <img src="assets/pantelimon_stanica.png" alt="Prof. Pantelimon Stanica" class="w-full h-full object-cover object-top">
@@ -1396,7 +1482,7 @@
         </div>
 
         <!-- Ref 2: Dr. Sudhan Majhi -->
-        <div class="soft-card soft-card-hover p-6 space-y-5 text-center flex flex-col items-center justify-between bg-white border-l-4 border-l-purple-600">
+        <div class="soft-card soft-card-hover p-6 space-y-5 text-center flex flex-col items-center justify-between bg-white border-l-2 border-l-purple-600">
           <div class="space-y-4 flex flex-col items-center w-full">
             <div class="relative w-full aspect-[3/4] max-w-[220px] rounded-2xl overflow-hidden border-2 border-purple-300 bg-slate-100">
               <img src="assets/sudhan_majhi.png" alt="Dr. Sudhan Majhi" class="w-full h-full object-cover object-top">
@@ -1417,7 +1503,7 @@
         </div>
 
         <!-- Ref 3: Dr. Chunlei Li -->
-        <div class="soft-card soft-card-hover p-6 space-y-5 text-center flex flex-col items-center justify-between bg-white border-l-4 border-l-purple-600">
+        <div class="soft-card soft-card-hover p-6 space-y-5 text-center flex flex-col items-center justify-between bg-white border-l-2 border-l-purple-600">
           <div class="space-y-4 flex flex-col items-center w-full">
             <div class="relative w-full aspect-[3/4] max-w-[220px] rounded-2xl overflow-hidden border-2 border-purple-300 bg-slate-100">
               <img src="assets/chunlei_li.png" alt="Dr. Chunlei Li" class="w-full h-full object-cover object-top">
@@ -1438,7 +1524,7 @@
         </div>
 
         <!-- Ref 4: Dr. Prashant K. Srivastava -->
-        <div class="soft-card soft-card-hover p-6 space-y-5 text-center flex flex-col items-center justify-between bg-white border-l-4 border-l-purple-600">
+        <div class="soft-card soft-card-hover p-6 space-y-5 text-center flex flex-col items-center justify-between bg-white border-l-2 border-l-purple-600">
           <div class="space-y-4 flex flex-col items-center w-full">
             <div class="relative w-full aspect-[3/4] max-w-[220px] rounded-2xl overflow-hidden border-2 border-purple-300 bg-slate-100">
               <img src="assets/prashant_srivastava.png" alt="Dr. Prashant K. Srivastava" class="w-full h-full object-cover object-top">
