@@ -1,9 +1,11 @@
 /* ==========================================================================
    Dr. Palash Sarkar - Portfolio Interactive JavaScript Engine
+   Dynamic Link Collision Detection (Converts to Hamburger as soon as 1 link overflows)
    Dynamic Forward Sliding Nav Indicator & Enlarged Floating Math Canvas Engine
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initResponsiveNavCollision();
   initMathCanvas();
   initHeroVisualizer();
   initPublicationsFilter();
@@ -16,7 +18,42 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* --------------------------------------------------------------------------
-   0. Mathematical Mobile Hamburger Menu (Toggle & Tap-Outside-to-Close)
+   0. Dynamic Link Collision & Responsive Navigation Bar Engine
+   Converts navbar into Mathematical Hamburger Menu as soon as ANY nav link overflows
+   -------------------------------------------------------------------------- */
+function initResponsiveNavCollision() {
+  const navContainer = document.querySelector('nav');
+  const desktopNavWrapper = document.querySelector('.nav-links-wrapper');
+  const hamburgerBtn = document.getElementById('mathHamburgerBtn');
+  const desktopCta = document.querySelector('header .desktop-cta-wrapper');
+
+  if (!navContainer || !desktopNavWrapper || !hamburgerBtn) return;
+
+  function checkOverflow() {
+    // Measure natural width required by brand + links + CTA
+    // On screen widths where links overflow wrapper or screen width drops below ~1240px
+    const isOverflowing = (window.innerWidth < 1240) || 
+                          (desktopNavWrapper.scrollWidth > desktopNavWrapper.clientWidth + 2);
+
+    if (isOverflowing) {
+      desktopNavWrapper.classList.add('force-hide-desktop-links');
+      if (desktopCta) desktopCta.classList.add('force-hide-desktop-cta');
+      hamburgerBtn.classList.add('force-show-hamburger');
+    } else {
+      desktopNavWrapper.classList.remove('force-hide-desktop-links');
+      if (desktopCta) desktopCta.classList.remove('force-hide-desktop-cta');
+      hamburgerBtn.classList.remove('force-show-hamburger');
+      const dropdown = document.getElementById('mobileMathDropdown');
+      if (dropdown) dropdown.classList.add('hidden');
+    }
+  }
+
+  window.addEventListener('resize', checkOverflow);
+  checkOverflow();
+}
+
+/* --------------------------------------------------------------------------
+   1. Mathematical Mobile Hamburger Menu (Toggle & Tap-Outside-to-Close)
    -------------------------------------------------------------------------- */
 function initMobileMenu() {
   const btn = document.getElementById('mathHamburgerBtn');
@@ -49,7 +86,7 @@ function initMobileMenu() {
 }
 
 /* --------------------------------------------------------------------------
-   1. Dynamic Forward Sliding Box Indicator Across Nav Links (High Contrast Fix)
+   2. Dynamic Forward Sliding Box Indicator Across Nav Links (High Contrast Fix)
    -------------------------------------------------------------------------- */
 function initSlidingNav() {
   const wrapper = document.querySelector('.nav-links-wrapper');
@@ -82,7 +119,7 @@ function initSlidingNav() {
     slidingBox.style.width = `${width}px`;
     slidingBox.style.opacity = '1';
 
-    // ONLY the link currently under the sliding box turns white (.covered)
+    // ONLY the link currently under the sliding box turns dark slate (.covered)
     navLinks.forEach(l => l.classList.remove('covered'));
     link.classList.add('covered');
   }
@@ -127,11 +164,11 @@ function initSlidingNav() {
 }
 
 /* --------------------------------------------------------------------------
-   2. Dynamic Math Symbols Canvas (Enlarged & More Visible, Layered Behind Cards)
+   3. Dynamic Math Symbols Canvas (Enlarged & More Visible, Layered Behind Cards)
    -------------------------------------------------------------------------- */
 function initMathCanvas() {
   const canvas = document.getElementById('mathCanvas');
-  if (!canvas) return;
+  if (!canvas || window.innerWidth <= 768) return; // Exits on mobile to eliminate screen jitters
   const ctx = canvas.getContext('2d');
 
   let width = canvas.width = window.innerWidth;
@@ -156,10 +193,10 @@ function initMathCanvas() {
       this.x = Math.random() * width;
       this.y = Math.random() * height;
       this.symbol = mathSymbols[Math.floor(Math.random() * mathSymbols.length)];
-      this.fontSize = Math.floor(Math.random() * 30) + 26; /* Bigger size: 26px to 56px */
+      this.fontSize = Math.floor(Math.random() * 30) + 26;
       this.vx = (Math.random() - 0.5) * 0.4;
       this.vy = (Math.random() - 0.5) * 0.4;
-      this.alpha = Math.random() * 0.35 + 0.25;           /* Enhanced opacity */
+      this.alpha = Math.random() * 0.35 + 0.25;
       this.rot = Math.random() * Math.PI * 2;
       this.vRot = (Math.random() - 0.5) * 0.008;
       this.isPurple = Math.random() > 0.2;
@@ -183,7 +220,7 @@ function initMathCanvas() {
       ctx.font = `700 ${this.fontSize}px 'Fira Code', monospace`;
       
       ctx.fillStyle = this.isPurple 
-        ? `rgba(124, 58, 237, ${this.alpha})`  /* Rich Royal Purple */
+        ? `rgba(124, 58, 237, ${this.alpha})`
         : `rgba(99, 102, 241, ${this.alpha})`;   
         
       ctx.fillText(this.symbol, 0, 0);
@@ -206,7 +243,7 @@ function initMathCanvas() {
 
         if (dist < 120) {
           let lineAlpha = (1 - dist / 120) * 0.18;
-          ctx.strokeStyle = `rgba(124, 58, 237, ${lineAlpha})`; /* Purple particle links */
+          ctx.strokeStyle = `rgba(124, 58, 237, ${lineAlpha})`;
           ctx.lineWidth = 1.0;
           ctx.beginPath();
           ctx.moveTo(particles[a].x, particles[a].y);
@@ -228,7 +265,7 @@ function initMathCanvas() {
 }
 
 /* --------------------------------------------------------------------------
-   3. Hero Visualizer: Interactive Signal Waveform Canvas (Rich Purple)
+   4. Hero Visualizer: Interactive Signal Waveform Canvas (Rich Purple)
    -------------------------------------------------------------------------- */
 function initHeroVisualizer() {
   const canvas = document.getElementById('heroWaveformCanvas');
@@ -309,7 +346,7 @@ function initHeroVisualizer() {
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.strokeStyle = '#7c3aed'; /* Purple Waveform */
+    ctx.strokeStyle = '#7c3aed';
     ctx.lineWidth = 2.5;
 
     for (let i = 0; i < seqLength; i++) {
@@ -345,7 +382,7 @@ function initHeroVisualizer() {
 }
 
 /* --------------------------------------------------------------------------
-   4. Creative Publications Filter & Category Switcher
+   5. Creative Publications Filter & Category Switcher
    -------------------------------------------------------------------------- */
 function initPublicationsFilter() {
   const searchInput = document.getElementById('pubSearchInput');
@@ -380,11 +417,11 @@ function initPublicationsFilter() {
 
   filterTabs.forEach(tab => {
     tab.addEventListener('click', () => {
-      filterTabs.forEach(t => t.classList.remove('active', 'bg-purple-600', 'text-white'));
-      filterTabs.forEach(t => t.classList.add('bg-slate-200/80', 'text-slate-800'));
+      filterTabs.forEach(t => t.classList.remove('active', 'btn-vibrant-green'));
+      filterTabs.forEach(t => t.classList.add('bg-slate-100', 'text-slate-800'));
 
-      tab.classList.remove('bg-slate-200/80', 'text-slate-800');
-      tab.classList.add('active', 'bg-purple-600', 'text-white');
+      tab.classList.remove('bg-slate-100', 'text-slate-800');
+      tab.classList.add('active', 'btn-vibrant-green');
 
       activeCategory = tab.getAttribute('data-filter');
       filterItems();
@@ -393,7 +430,7 @@ function initPublicationsFilter() {
 }
 
 /* --------------------------------------------------------------------------
-   5. Smooth Scroll & Active Nav Tracking
+   6. Smooth Scroll & Active Nav Tracking
    -------------------------------------------------------------------------- */
 function initSmoothScroll() {
   const links = document.querySelectorAll('a[href^="#"]');
@@ -435,7 +472,7 @@ function initSmoothScroll() {
 }
 
 /* --------------------------------------------------------------------------
-   6. Floating Scroll-to-Top Button Controller
+   7. Floating Scroll-to-Top Button Controller
    -------------------------------------------------------------------------- */
 function initScrollTop() {
   const btn = document.getElementById('scrollTopBtn');
@@ -458,7 +495,7 @@ function initScrollTop() {
 }
 
 /* --------------------------------------------------------------------------
-   7. Interactive Math Sandbox
+   8. Interactive Math Sandbox
    -------------------------------------------------------------------------- */
 function initMathSandbox() {
   const calcBtn = document.getElementById('btnCalcBound');
@@ -519,7 +556,7 @@ function initMathSandbox() {
 }
 
 /* --------------------------------------------------------------------------
-   8. Modals
+   9. Modals
    -------------------------------------------------------------------------- */
 function initModals() {
   const abstractBtns = document.querySelectorAll('.btn-view-abstract');

@@ -1,7 +1,7 @@
 /* ==========================================================================
    Dr. Palash Sarkar - Mathematics Portfolio Custom Stylesheet
    Soft Light Lavender Theme (#f4f0fd) • Pure Sans-Serif Typography
-   Light Purple Navigation Bar (#f8f5fe) • Solid Mobile Dropdown
+   Vibrant Green #0cdd13 for All Important Primary Buttons & Highlights
    ========================================================================== */
 
 :root {
@@ -16,16 +16,19 @@
   --text-body: #1e293b;         /* Slate 800 - Body Text */
   --text-muted: #475569;        /* Slate 600 - Subtext */
   
-  /* Permanent Royal Purple Card Borders Always by Default */
+  /* Permanent 4-Sided Royal Purple Card Borders Always */
   --border-color: rgba(124, 58, 237, 0.35); /* Crisp Purple Border Always */
   --border-hover: #7c3aed;                  /* Deeper Royal Purple on Hover */
   
-  /* Rich Modern Royal Purple Accent System */
+  /* Rich Modern Royal Purple System */
   --accent-primary: #7c3aed;    /* Violet / Purple 600 */
   --accent-hover: #6d28d9;      /* Violet / Purple 700 */
   --accent-light: #f5f3ff;      /* Violet 50 Soft Tint */
-  --accent-bg: rgba(124, 58, 237, 0.12); 
-  --accent-border: rgba(124, 58, 237, 0.35);
+
+  /* User Specified Vibrant Green Accent System (#0cdd13) */
+  --vibrant-green: #0cdd13;
+  --vibrant-green-hover: #0bb810;
+  --vibrant-green-dark: #09940d;
   
   /* Pure Sans-Serif Typography Everywhere */
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -65,12 +68,12 @@ section, nav, footer, header {
   z-index: 1;
 }
 
-/* Parent Container Cards & Item Cards: Permanent Purple Border Always By Default */
+/* Parent Container Cards & Item Cards: Permanent 4-Sided Purple Border Always */
 .soft-card {
   position: relative;
   z-index: 2;
   background-color: var(--bg-card);
-  border: 1.5px solid var(--border-color); /* Always Purple Border by Default */
+  border: 2px solid var(--border-color) !important; /* Permanent 4-Sided Border on all sides */
   border-radius: 1rem;
   overflow: hidden;
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
@@ -78,16 +81,16 @@ section, nav, footer, header {
 
 .soft-card:hover {
   background-color: var(--bg-card-hover);
-  border-color: var(--border-hover);       /* Deeper Royal Purple on Hover */
+  border-color: var(--border-hover) !important;     /* Deeper Royal Purple on Hover */
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.12);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.15);
 }
 
 /* Light Purple Cards inside White Sections */
 .bg-white .soft-card,
 .bg-white .pub-card {
   background-color: #f8f5fe !important; /* Light Purple Card Surface on White Background */
-  border-color: rgba(124, 58, 237, 0.3) !important;
+  border: 2px solid rgba(124, 58, 237, 0.35) !important; /* 4-Sided Border */
 }
 
 .bg-white .soft-card:hover,
@@ -100,17 +103,18 @@ section, nav, footer, header {
 .bg-white .soft-card .p-4, 
 .bg-white .soft-card .p-3\.5 {
   background-color: #ffffff; /* Solid White inner item cards for crisp contrast */
+  border: 1.5px solid rgba(124, 58, 237, 0.3) !important; /* 4-Sided Inner Border */
 }
 
-/* Creative Workshop & Course Card Image Banners */
+/* Creative Workshop & Course Card Image Banners (No Gradient Overlay) */
 .event-card-img-container,
 .course-card-img-container {
   position: relative;
   width: 100%;
-  height: 155px;
+  height: 160px;
   overflow: hidden;
-  background-color: #0f172a;
-  border-bottom: 1.5px solid rgba(124, 58, 237, 0.3);
+  background-color: #f8f5fe;
+  border-bottom: 2px solid rgba(124, 58, 237, 0.35);
 }
 
 .event-card-img,
@@ -119,22 +123,19 @@ section, nav, footer, header {
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transition: transform 0.4s ease, filter 0.4s ease;
-  filter: contrast(105%) brightness(96%);
+  transition: transform 0.4s ease;
+  filter: none !important; /* Clean, natural images without filter modifications */
 }
 
 .soft-card:hover .event-card-img,
 .soft-card:hover .course-card-img {
-  transform: scale(1.06);
-  filter: contrast(110%) brightness(100%);
+  transform: scale(1.05);
 }
 
+/* NO GRADIENT OVERLAY ON ANY IMAGE */
 .event-card-overlay,
 .course-card-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(15, 23, 42, 0.8) 0%, rgba(124, 58, 237, 0.15) 60%, transparent 100%);
-  pointer-events: none;
+  display: none !important; /* Completely remove any gradient overlay on images */
 }
 
 /* Subtle Soft Lavender Grid Background Pattern */
@@ -147,38 +148,48 @@ section, nav, footer, header {
   background-size: 32px 32px, 64px 64px, 64px 64px;
 }
 
-/* Solid Purple Buttons */
-.btn-orange, .btn-purple {
-  background-color: var(--accent-primary);
-  color: #ffffff;
-  font-weight: 700;
-  font-family: var(--font-sans);
-  border-radius: 0.75rem;
-  border: none;
-  transition: background-color 0.2s ease;
-}
-
-.btn-orange:hover, .btn-purple:hover {
-  background-color: var(--accent-hover);
-}
-
-/* Solid Soft Red Contact Button (Solid Soft Red Background, White Text, Zero Glow) */
+/* User Specified Vibrant Green #0cdd13 for All Important Primary Buttons */
+.btn-vibrant-green,
+.btn-orange,
+.btn-purple,
+.btn-contact-green,
 .btn-contact-soft-red {
-  background-color: #3af930 !important; /* Solid Soft Red Box Fill */
-  color: #0c0c0c !important;            /* High-contrast White Text */
-  border: 2px solid #26dc2c !important; /* Slightly Darker Red Border */
-  box-shadow: none !important;           /* Completely Remove Soft Glow Shadow */
+  background-color: #0cdd13 !important; /* Vibrant Green Fill */
+  color: #022c0b !important;            /* High Contrast Dark Slate Text */
+  font-weight: 800 !important;
+  border: 2px solid #0bb810 !important;  /* Deeper Green Border */
+  box-shadow: 0 4px 14px rgba(12, 221, 19, 0.3) !important;
   filter: none !important;
   border-radius: 0.85rem;
-  font-weight: 700;
-  transition: all 0.25s ease;
+  transition: all 0.25s ease !important;
 }
 
+.btn-vibrant-green:hover,
+.btn-orange:hover,
+.btn-purple:hover,
+.btn-contact-green:hover,
 .btn-contact-soft-red:hover {
-  background-color: #08f104 !important; /* Darker Red on Hover */
-  border-color: #57ff51 !important;
+  background-color: #0bb810 !important; /* Slightly Deeper Green on Hover */
+  border-color: #09940d !important;
   transform: translateY(-2px);
-  box-shadow: none !important;
+  box-shadow: 0 6px 18px rgba(12, 221, 19, 0.45) !important;
+}
+
+.btn-publications-purple {
+  background-color: var(--accent-primary) !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  border: 2px solid var(--accent-hover) !important;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3) !important;
+  border-radius: 0.85rem;
+  transition: all 0.25s ease !important;
+}
+
+.btn-publications-purple:hover {
+  background-color: var(--accent-hover) !important;
+  border-color: #5b21b6 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.45) !important;
 }
 
 /* Math Badge - Soft Warm Purple Pill */
@@ -197,7 +208,7 @@ section, nav, footer, header {
   white-space: nowrap;
 }
 
-/* Navigation Bar Container & Dynamic Forward Sliding Purple Box Indicator */
+/* Navigation Bar Container & Dynamic Forward Sliding Green Box Indicator */
 .nav-links-wrapper {
   position: relative;
   display: flex;
@@ -206,15 +217,15 @@ section, nav, footer, header {
   width: 100%;
 }
 
-/* Dynamic Floating Box Indicator Sliding Forward Across Links (Rich Modern Purple) */
+/* Dynamic Floating Box Indicator Sliding Forward Across Links (User Green #0cdd13) */
 #navSlidingBox {
   position: absolute;
   top: 0;
   left: 0;
   height: 100%;
-  background-color: #41ff1b; /* Rich Modern Royal Purple */
+  background-color: #0cdd13 !important; /* Vibrant Green #0cdd13 Nav Highlight */
   border-radius: 0.75rem;
-  box-shadow: 0 4px 14px rgba(40, 1, 108, 0.35);
+  box-shadow: 0 4px 14px rgba(12, 221, 19, 0.35) !important;
   pointer-events: none;
   z-index: 0;
   opacity: 0;
@@ -242,9 +253,9 @@ section, nav, footer, header {
   display: none !important;
 }
 
-/* Text turns crisp white ONLY when the sliding box is CURRENTLY underneath it (.covered) */
+/* Text turns crisp dark slate ONLY when the bright green sliding box is CURRENTLY underneath it (.covered) */
 .nav-link.covered {
-  color: #000000 !important;
+  color: #022c0b !important;
   font-weight: 800 !important;
 }
 
@@ -253,7 +264,7 @@ section, nav, footer, header {
   font-weight: 800;
 }
 
-/* Scroll to Top Floating Button */
+/* Scroll to Top Floating Button (User Green #0cdd13) */
 #scrollTopBtn {
   position: fixed;
   bottom: 1.5rem;
@@ -262,13 +273,14 @@ section, nav, footer, header {
   width: 3rem;
   height: 3rem;
   border-radius: 9999px;
-  background-color: var(--accent-primary);
-  color: #ffffff;
+  background-color: #0cdd13 !important;
+  color: #022c0b !important;
   font-size: 1.125rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 2px solid #0bb810 !important;
+  box-shadow: 0 4px 14px rgba(12, 221, 19, 0.35) !important;
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
@@ -281,11 +293,11 @@ section, nav, footer, header {
 }
 
 #scrollTopBtn:hover {
-  background-color: var(--accent-hover);
+  background-color: #0bb810 !important;
   transform: translateY(-3px);
 }
 
-/* Publication Tabs */
+/* Publication Active Filter Tab (User Green #0cdd13) */
 .pub-tab {
   font-family: var(--font-sans);
   font-size: 0.875rem;
@@ -293,9 +305,10 @@ section, nav, footer, header {
 }
 
 .pub-tab.active {
-  background-color: var(--accent-primary) !important;
-  color: #ffffff !important;
-  font-weight: 700 !important;
+  background-color: #0cdd13 !important;
+  color: #022c0b !important;
+  border: 2px solid #0bb810 !important;
+  font-weight: 800 !important;
 }
 
 /* Custom Scrollbar */
@@ -312,3 +325,39 @@ section, nav, footer, header {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-primary);
 }
+
+/* ==========================================================================
+   Mobile Screen Motion & Screen Jitter Removal
+   Disables CSS animations, transitions, hover scaling, and transforms on mobile
+   ========================================================================== */
+@media (max-width: 768px) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .soft-card,
+  .soft-card:hover,
+  .btn-vibrant-green,
+  .btn-vibrant-green:hover,
+  .btn-publications-purple,
+  .btn-publications-purple:hover,
+  .nav-link,
+  .nav-link:hover,
+  .event-card-img,
+  .event-card-img:hover,
+  .course-card-img,
+  .course-card-img:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  #mathCanvas {
+    display: none !important; /* Disable background math particle animation on mobile to eliminate screen jitters */
+  }
+}
+
