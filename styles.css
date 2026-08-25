@@ -1,22 +1,24 @@
 /* ==========================================================================
    Dr. Palash Sarkar - Mathematics Portfolio Custom Stylesheet
-   Soft Eye-Friendly Light Theme • Pure Sans-Serif Typography
-   Rich Modern Royal Purple Palette (#7c3aed) • Fixed Nav Link Text Contrast
+   Soft Light Lavender Theme (#f4f0fd) • Pure Sans-Serif Typography
+   Rich Modern Royal Purple Palette (#7c3aed) • Event Poster Cards
    ========================================================================== */
 
 :root {
-  /* Soft Eye-Friendly Light Palette (Zero Glare Warm Paper Tone) */
-  --bg-primary: #f7f6f3;        /* Soft Warm Sand / Paper Base */
-  --bg-secondary: #f1f0ec;      /* Slightly Darker Soft Warm Surface */
+  /* Soft Light Lavender Base Palette (#f4f0fd) */
+  --bg-primary: #f4f0fd;        /* Soft Light Lavender Base */
+  --bg-secondary: #ece4fa;      /* Slightly Deeper Lavender Accent */
   --bg-card: #ffffff;           /* Clean Solid White Cards */
-  --bg-card-hover: #fcfbf9;     
+  --bg-card-hover: #faf7fe;     
   
-  /* High-Contrast Easy-to-Read Dark Slate Text */
+  /* High-Contrast Easy-to-Read Dark Slate / Indigo Text */
   --text-main: #0f172a;         /* Slate 900 - Headings */
   --text-body: #1e293b;         /* Slate 800 - Body Text */
   --text-muted: #475569;        /* Slate 600 - Subtext */
-  --border-color: #e2e8f0;      /* Slate 200 - Clean Borders */
-  --border-hover: #7c3aed;      /* Purple Border Highlight */
+  
+  /* Permanent Royal Purple Card Borders Always by Default */
+  --border-color: rgba(124, 58, 237, 0.35); /* Crisp Purple Border Always */
+  --border-hover: #7c3aed;                  /* Deeper Royal Purple on Hover */
   
   /* Rich Modern Royal Purple Accent System */
   --accent-primary: #7c3aed;    /* Violet / Purple 600 */
@@ -32,7 +34,7 @@
 }
 
 html {
-  font-size: 16px;
+  font-size: 85%;              /* Scale down overall UI & typography to 85% density */
   scroll-behavior: smooth;
 }
 
@@ -45,7 +47,7 @@ body {
   position: relative;
 }
 
-/* Floating Math Symbols Canvas (Layered BEHIND Cards with Soft Opacity) */
+/* Floating Math Symbols Canvas (Layered BEHIND all Cards & Text, Bigger & More Visible) */
 #mathCanvas {
   position: fixed;
   top: 0;
@@ -53,39 +55,91 @@ body {
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-  z-index: 0;           /* Layered behind cards */
-  opacity: 0.35;        /* Reduced subtle opacity */
+  z-index: -1;          /* Strictly behind all text, cards, and sections */
+  opacity: 0.65;        /* Clear and visible purple math symbols */
 }
 
-/* Page Sections & Cards (Layered Above Floating Symbols) */
-section, nav, footer {
+/* Page Sections & Cards (Layered Above Floating Math Symbols) */
+section, nav, footer, header {
   position: relative;
   z-index: 1;
 }
 
+/* Parent Container Cards & Item Cards: Permanent Purple Border Always By Default */
 .soft-card {
   position: relative;
   z-index: 2;
   background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-left: 4px solid var(--accent-primary) !important; /* Highlight every card with Purple */
+  border: 1.5px solid var(--border-color); /* Always Purple Border by Default */
   border-radius: 1rem;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .soft-card:hover {
   background-color: var(--bg-card-hover);
-  border-color: var(--accent-primary);
+  border-color: var(--border-hover);       /* Deeper Royal Purple on Hover */
   transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.12);
 }
 
-/* Subtle Soft Grid Background Pattern */
+/* Light Purple Cards inside White Sections */
+.bg-white .soft-card,
+.bg-white .pub-card {
+  background-color: #f8f5fe !important; /* Light Purple Card Surface on White Background */
+  border-color: rgba(124, 58, 237, 0.3) !important;
+}
+
+.bg-white .soft-card:hover,
+.bg-white .pub-card:hover {
+  background-color: #f1ebfc !important;
+  border-color: #7c3aed !important;
+}
+
+/* Inner small item cards inside parent cards in white sections */
+.bg-white .soft-card .p-4, 
+.bg-white .soft-card .p-3\.5 {
+  background-color: #ffffff; /* Solid White inner item cards for crisp contrast */
+}
+
+/* Creative Workshop Event Poster Card Image Banner */
+.event-card-img-container {
+  position: relative;
+  width: 100%;
+  height: 165px;
+  overflow: hidden;
+  background-color: #0f172a;
+  border-bottom: 1.5px solid rgba(124, 58, 237, 0.3);
+}
+
+.event-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  filter: contrast(105%) brightness(96%);
+}
+
+.soft-card:hover .event-card-img {
+  transform: scale(1.06);
+  filter: contrast(110%) brightness(100%);
+}
+
+.event-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.8) 0%, rgba(124, 58, 237, 0.15) 60%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Subtle Soft Lavender Grid Background Pattern */
 .math-grid-bg-soft {
   background-color: var(--bg-primary);
   background-image: 
-    radial-gradient(circle at 1px 1px, rgba(124, 58, 237, 0.08) 1px, transparent 0),
-    linear-gradient(to right, rgba(226, 232, 240, 0.6) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(226, 232, 240, 0.6) 1px, transparent 1px);
+    radial-gradient(circle at 1px 1px, rgba(124, 58, 237, 0.1) 1px, transparent 0),
+    linear-gradient(to right, rgba(139, 92, 246, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.12) 1px, transparent 1px);
   background-size: 32px 32px, 64px 64px, 64px 64px;
 }
 
@@ -106,7 +160,7 @@ section, nav, footer {
 
 /* Solid Soft Red Contact Button (Solid Soft Red Background, White Text, Zero Glow) */
 .btn-contact-soft-red {
-  background-color: #fe0d0d !important; /* Solid Soft Red Box Fill */
+  background-color: #ef4444 !important; /* Solid Soft Red Box Fill */
   color: #ffffff !important;            /* High-contrast White Text */
   border: 2px solid #dc2626 !important; /* Slightly Darker Red Border */
   box-shadow: none !important;           /* Completely Remove Soft Glow Shadow */
@@ -248,7 +302,7 @@ section, nav, footer {
   background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #c4b5fd;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {

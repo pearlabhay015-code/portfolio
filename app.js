@@ -1,6 +1,6 @@
 /* ==========================================================================
    Dr. Palash Sarkar - Portfolio Interactive JavaScript Engine
-   Dynamic Forward Sliding Nav Indicator & High-Contrast Navigation Fix
+   Dynamic Forward Sliding Nav Indicator & Enlarged Floating Math Canvas Engine
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -93,7 +93,7 @@ function initSlidingNav() {
 }
 
 /* --------------------------------------------------------------------------
-   2. Dynamic Math Symbols Canvas (Rich Purple Accent, Layered Behind Cards)
+   2. Dynamic Math Symbols Canvas (Enlarged & More Visible, Layered Behind Cards)
    -------------------------------------------------------------------------- */
 function initMathCanvas() {
   const canvas = document.getElementById('mathCanvas');
@@ -110,24 +110,25 @@ function initMathCanvas() {
 
   const mathSymbols = [
     '∫', '∑', '∏', 'π', '∞', '∇', '⊕', '∈', '∀', '∃', 
-    'ℝ', 'ℤ', '𝔽_q', 'λ_max', 'H(x)', '⊕', '√x', 'θ', 'σ', 'Δ'
+    'ℝ', 'ℤ', '𝔽_q', 'λ_max', 'H(x)', '⊕', '√x', 'θ', 'σ', 'Δ',
+    '∫_0^1', 'e^{iπ}+1=0', 'ZCZ', 'PMEPR'
   ];
 
   const particles = [];
-  const numParticles = Math.min(Math.floor(width / 35), 35);
+  const numParticles = Math.min(Math.floor(width / 30), 45);
 
   class MathParticle {
     constructor() {
       this.x = Math.random() * width;
       this.y = Math.random() * height;
       this.symbol = mathSymbols[Math.floor(Math.random() * mathSymbols.length)];
-      this.fontSize = Math.floor(Math.random() * 10) + 15;
-      this.vx = (Math.random() - 0.5) * 0.35;
-      this.vy = (Math.random() - 0.5) * 0.35;
-      this.alpha = Math.random() * 0.25 + 0.15;
+      this.fontSize = Math.floor(Math.random() * 30) + 26; /* Bigger size: 26px to 56px */
+      this.vx = (Math.random() - 0.5) * 0.4;
+      this.vy = (Math.random() - 0.5) * 0.4;
+      this.alpha = Math.random() * 0.35 + 0.25;           /* Enhanced opacity */
       this.rot = Math.random() * Math.PI * 2;
       this.vRot = (Math.random() - 0.5) * 0.008;
-      this.isPurple = Math.random() > 0.3;
+      this.isPurple = Math.random() > 0.2;
     }
 
     update() {
@@ -135,21 +136,21 @@ function initMathCanvas() {
       this.y += this.vy;
       this.rot += this.vRot;
 
-      if (this.x < -40) this.x = width + 40;
-      if (this.x > width + 40) this.x = -40;
-      if (this.y < -40) this.y = height + 40;
-      if (this.y > height + 40) this.y = -40;
+      if (this.x < -60) this.x = width + 60;
+      if (this.x > width + 60) this.x = -60;
+      if (this.y < -60) this.y = height + 60;
+      if (this.y > height + 60) this.y = -60;
     }
 
     draw() {
       ctx.save();
       ctx.translate(this.x, this.y);
       ctx.rotate(this.rot);
-      ctx.font = `600 ${this.fontSize}px 'Fira Code', monospace`;
+      ctx.font = `700 ${this.fontSize}px 'Fira Code', monospace`;
       
       ctx.fillStyle = this.isPurple 
         ? `rgba(124, 58, 237, ${this.alpha})`  /* Rich Royal Purple */
-        : `rgba(71, 85, 105, ${this.alpha})`;   
+        : `rgba(99, 102, 241, ${this.alpha})`;   
         
       ctx.fillText(this.symbol, 0, 0);
       ctx.restore();
@@ -169,10 +170,10 @@ function initMathCanvas() {
         let dy = particles[a].y - particles[b].y;
         let dist = Math.sqrt(dx * dx + dy * dy);
 
-        if (dist < 100) {
-          let lineAlpha = (1 - dist / 100) * 0.12;
+        if (dist < 120) {
+          let lineAlpha = (1 - dist / 120) * 0.18;
           ctx.strokeStyle = `rgba(124, 58, 237, ${lineAlpha})`; /* Purple particle links */
-          ctx.lineWidth = 0.75;
+          ctx.lineWidth = 1.0;
           ctx.beginPath();
           ctx.moveTo(particles[a].x, particles[a].y);
           ctx.lineTo(particles[b].x, particles[b].y);
