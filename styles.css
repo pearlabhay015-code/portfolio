@@ -58,8 +58,15 @@ h1, h2 {
   letter-spacing: -0.015em;
 }
 
+h3, h4,
+.soft-card,
+.soft-card *,
+.pub-card,
+.pub-card * {
+  font-family: var(--font-sans) !important;
+}
+
 h3, h4 {
-  font-family: var(--font-serif);
   color: #1C1B1A;
   letter-spacing: -0.01em;
 }
@@ -109,6 +116,7 @@ header.is-scrolled.scroll-dir-down nav {
    Centered Hero Portrait + Scroll-Responsive Circular Achievement Orbit
    ========================================================================== */
 .hero-orbit-wrapper {
+  position: relative;
   --orbit-size: 320px;
   --orbit-radius: 124px;
   --portrait-size: 148px;
@@ -116,6 +124,41 @@ header.is-scrolled.scroll-dir-down nav {
   justify-content: center;
   align-items: center;
   padding: 0.75rem 0;
+}
+
+.hero-backdrop-name {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 94vw;
+  max-width: 1380px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--portrait-size) + 1rem);
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 8.2vw, 9.75rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: rgba(128, 0, 32, 0.24);
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.backdrop-word {
+  flex: 1 1 0;
+}
+
+.backdrop-word:first-child {
+  text-align: right;
+}
+
+.backdrop-word:last-child {
+  text-align: left;
 }
 
 @media (min-width: 640px) {
@@ -136,6 +179,7 @@ header.is-scrolled.scroll-dir-down nav {
 
 .hero-orbit-stage {
   position: relative;
+  z-index: 2;
   width: var(--orbit-size);
   height: var(--orbit-size);
   display: flex;
@@ -156,6 +200,7 @@ header.is-scrolled.scroll-dir-down nav {
 .orbit-ring {
   position: absolute;
   inset: 0;
+  z-index: 4;
   transform: rotate(var(--orbit-angle, 0deg));
   will-change: transform;
   pointer-events: none;
