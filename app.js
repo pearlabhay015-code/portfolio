@@ -6,8 +6,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initResponsiveNavCollision();
-  initMathCanvas();
-  initHeroVisualizer();
+  initAchievementOrbit();
   initPublicationsFilter();
   initSmoothScroll();
   initMathSandbox();
@@ -15,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollTop();
   initSlidingNav();
   initMobileMenu();
+  initScrollResponses();
 });
 
 /* --------------------------------------------------------------------------
@@ -164,221 +164,33 @@ function initSlidingNav() {
 }
 
 /* --------------------------------------------------------------------------
-   3. Dynamic Math Symbols Canvas (Enlarged & More Visible, Layered Behind Cards)
+   4. Hero Scroll-Responsive Circular Achievement Orbit
+   Rotates Dr. Palash Sarkar's achievements around his central portrait on scroll
    -------------------------------------------------------------------------- */
-function initMathCanvas() {
-  const canvas = document.getElementById('mathCanvas');
-  if (!canvas || window.innerWidth <= 768) return; // Exits on mobile to eliminate screen jitters
-  const ctx = canvas.getContext('2d');
+function initAchievementOrbit() {
+  const orbitStage = document.getElementById('heroOrbitStage');
+  if (!orbitStage) return;
 
-  let width = canvas.width = window.innerWidth;
-  let height = canvas.height = window.innerHeight;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) return;
 
-  window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
+  let ticking = false;
 
-  const mathSymbols = [
-    '∫', '∑', '∏', 'π', '∞', '∇', '⊕', '∈', '∀', '∃', 
-    'ℝ', 'ℤ', '𝔽_q', 'λ_max', 'H(x)', '⊕', '√x', 'θ', 'σ', 'Δ',
-    '∫_0^1', 'e^{iπ}+1=0', 'ZCZ', 'PMEPR'
-  ];
-
-  const particles = [];
-  const numParticles = Math.min(Math.floor(width / 30), 45);
-
-  class MathParticle {
-    constructor() {
-      this.x = Math.random() * width;
-      this.y = Math.random() * height;
-      this.symbol = mathSymbols[Math.floor(Math.random() * mathSymbols.length)];
-      this.fontSize = Math.floor(Math.random() * 30) + 26;
-      this.vx = (Math.random() - 0.5) * 0.4;
-      this.vy = (Math.random() - 0.5) * 0.4;
-      this.alpha = Math.random() * 0.35 + 0.25;
-      this.rot = Math.random() * Math.PI * 2;
-      this.vRot = (Math.random() - 0.5) * 0.008;
-      this.isPurple = Math.random() > 0.2;
-    }
-
-    update() {
-      this.x += this.vx;
-      this.y += this.vy;
-      this.rot += this.vRot;
-
-      if (this.x < -60) this.x = width + 60;
-      if (this.x > width + 60) this.x = -60;
-      if (this.y < -60) this.y = height + 60;
-      if (this.y > height + 60) this.y = -60;
-    }
-
-    draw() {
-      ctx.save();
-      ctx.translate(this.x, this.y);
-      ctx.rotate(this.rot);
-      ctx.font = `700 ${this.fontSize}px 'Fira Code', monospace`;
-      
-      ctx.fillStyle = this.isPurple 
-        ? `rgba(124, 58, 237, ${this.alpha})`
-        : `rgba(99, 102, 241, ${this.alpha})`;   
-        
-      ctx.fillText(this.symbol, 0, 0);
-      ctx.restore();
-    }
+  function updateOrbitAngle() {
+    const scrollY = window.scrollY || 0;
+    const angle = scrollY * 0.16;
+    orbitStage.style.setProperty('--orbit-angle', `${angle.toFixed(2)}deg`);
+    ticking = false;
   }
 
-  for (let i = 0; i < numParticles; i++) {
-    particles.push(new MathParticle());
-  }
-
-  function animate() {
-    ctx.clearRect(0, 0, width, height);
-
-    for (let a = 0; a < particles.length; a++) {
-      for (let b = a + 1; b < particles.length; b++) {
-        let dx = particles[a].x - particles[b].x;
-        let dy = particles[a].y - particles[b].y;
-        let dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < 120) {
-          let lineAlpha = (1 - dist / 120) * 0.18;
-          ctx.strokeStyle = `rgba(124, 58, 237, ${lineAlpha})`;
-          ctx.lineWidth = 1.0;
-          ctx.beginPath();
-          ctx.moveTo(particles[a].x, particles[a].y);
-          ctx.lineTo(particles[b].x, particles[b].y);
-          ctx.stroke();
-        }
-      }
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateOrbitAngle);
+      ticking = true;
     }
+  }, { passive: true });
 
-    particles.forEach(p => {
-      p.update();
-      p.draw();
-    });
-
-    requestAnimationFrame(animate);
-  }
-
-  animate();
-}
-
-/* --------------------------------------------------------------------------
-   4. Hero Visualizer: Interactive Signal Waveform Canvas (Rich Purple)
-   -------------------------------------------------------------------------- */
-function initHeroVisualizer() {
-  const canvas = document.getElementById('heroWaveformCanvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-
-  let seqLength = 16;
-  let seqType = 'zcp';
-
-  const lengthSelector = document.getElementById('seqLengthSelect');
-  const typeSelector = document.getElementById('seqTypeSelect');
-
-  if (lengthSelector) {
-    lengthSelector.addEventListener('change', (e) => {
-      seqLength = parseInt(e.target.value);
-      updateMetrics();
-    });
-  }
-
-  if (typeSelector) {
-    typeSelector.addEventListener('change', (e) => {
-      seqType = e.target.value;
-      updateMetrics();
-    });
-  }
-
-  let time = 0;
-
-  function generateSequence(len, type) {
-    let seq = [];
-    for (let i = 0; i < len; i++) {
-      if (type === 'golay') {
-        seq.push(Math.sin(i * 0.8) > 0 ? 1 : -1);
-      } else if (type === 'bent') {
-        let b = (i * i + 3 * i) % 2;
-        seq.push(b === 0 ? 1 : -1);
-      } else {
-        let val = Math.cos(i * Math.PI / 4) >= 0 ? 1 : -1;
-        seq.push(val);
-      }
-    }
-    return seq;
-  }
-
-  function updateMetrics() {
-    const pmeprElem = document.getElementById('metricPMEPR');
-    const zczElem = document.getElementById('metricZCZ');
-    const boundElem = document.getElementById('metricBound');
-
-    if (seqType === 'zcp') {
-      if (pmeprElem) pmeprElem.innerText = '1.41 (Low)';
-      if (zczElem) zczElem.innerText = `${seqLength / 2} Samples`;
-      if (boundElem) boundElem.innerText = 'Optimal Type-II ZCZ';
-    } else if (seqType === 'golay') {
-      if (pmeprElem) pmeprElem.innerText = '2.00 (Bounded)';
-      if (zczElem) zczElem.innerText = 'Full Correlation';
-      if (boundElem) boundElem.innerText = 'Golay Complementary';
-    } else {
-      if (pmeprElem) pmeprElem.innerText = '1.00 (Flat Spectrum)';
-      if (zczElem) zczElem.innerText = 'Maximal Non-linearity';
-      if (boundElem) boundElem.innerText = 'Bent Function Bound';
-    }
-  }
-
-  function render() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    const w = canvas.width;
-    const h = canvas.height;
-    const seq = generateSequence(seqLength, seqType);
-    const step = w / seqLength;
-
-    ctx.strokeStyle = 'rgba(0, 0, 0, 0.12)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(0, h / 2);
-    ctx.lineTo(w, h / 2);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.strokeStyle = '#7c3aed';
-    ctx.lineWidth = 2.5;
-
-    for (let i = 0; i < seqLength; i++) {
-      const x = i * step;
-      const val = seq[i];
-      const y = h / 2 - val * (h * 0.32) * Math.cos(time * 0.04 + i * 0.2);
-
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-
-    for (let i = 0; i < seqLength; i++) {
-      const x = i * step + step / 4;
-      const val = seq[i];
-      const pulseH = (val * (h * 0.25));
-      const barY = h / 2 - (val > 0 ? pulseH : 0);
-
-      ctx.fillStyle = val > 0 ? 'rgba(124, 58, 237, 0.2)' : 'rgba(100, 116, 139, 0.15)';
-      ctx.fillRect(x, barY, step / 2, Math.abs(pulseH));
-
-      ctx.fillStyle = val > 0 ? '#7c3aed' : '#475569';
-      ctx.font = '10px "Fira Code", monospace';
-      ctx.fillText(val > 0 ? '+1' : '-1', x + 2, h / 2 + (val > 0 ? -8 : 14));
-    }
-
-    time++;
-    requestAnimationFrame(render);
-  }
-
-  updateMetrics();
-  render();
+  updateOrbitAngle();
 }
 
 /* --------------------------------------------------------------------------
@@ -516,7 +328,7 @@ function initMathSandbox() {
             <p>• Total Boolean Functions: $2^{2^{${numVariables}}} = 2^{${numFunctions}}$</p>
             <p>• Maximal Walsh-Hadamard Bound: $2^{n/2} = 2^{${numVariables/2}} = ${Math.pow(2, numVariables/2)}$</p>
             <p>• Optimal Non-linearity $N_f = 2^{n-1} - 2^{n/2 - 1} = ${maxNonlinearity}$</p>
-            <p class="text-xs text-purple-600 font-bold mt-1">Status: Meets Sidelnikov & Welch Lower Bounds for ZCZ Sequence Design.</p>
+            <p class="text-xs text-[#800020] font-bold mt-1">Status: Meets Sidelnikov & Welch Lower Bounds for ZCZ Sequence Design.</p>
           </div>
         `;
       } else if (codeType === 'czc') {
@@ -528,7 +340,7 @@ function initMathSandbox() {
             <p>• Maximum Codebook Set Size ($M$): ${setSize} sequences</p>
             <p>• Peak-to-Mean Power Ratio (PMEPR): $\\le 2.0$</p>
             <p>• ZCZ Ratio: $\\eta = 75\\%$</p>
-            <p class="text-xs text-purple-600 font-bold mt-1">Application: 5G/6G Wireless NOMA CDMA Systems.</p>
+            <p class="text-xs text-[#800020] font-bold mt-1">Application: 5G/6G Wireless NOMA CDMA Systems.</p>
           </div>
         `;
       } else {
@@ -537,7 +349,7 @@ function initMathSandbox() {
             <p>✓ <strong>Golay Complementary Pair ($N=${Math.pow(2, numVariables)}$):</strong></p>
             <p>• Sequence Length $N = 2^{${numVariables}} = ${Math.pow(2, numVariables)}$</p>
             <p>• Out-of-phase Aperiodic Autocorrelation Sum = $0$</p>
-            <p class="text-xs text-purple-600 font-bold mt-1">Constructed via Generalized Reed-Muller Codes $RM(1, ${numVariables})$.</p>
+            <p class="text-xs text-[#800020] font-bold mt-1">Constructed via Generalized Reed-Muller Codes $RM(1, ${numVariables})$.</p>
           </div>
         `;
       }
@@ -585,4 +397,107 @@ function initModals() {
       if (e.target === modal) modal.classList.add('hidden');
     });
   }
+}
+
+/* --------------------------------------------------------------------------
+   10. Bidirectional Scroll-Responsive UI Engine (Scroll Up & Scroll Down)
+   -------------------------------------------------------------------------- */
+function initScrollResponses() {
+  const header = document.querySelector('header');
+  const progressBar = document.getElementById('scrollProgressBar');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let lastScrollY = window.scrollY || 0;
+  let scrollTicking = false;
+
+  function updateScrollState() {
+    const currentY = window.scrollY || 0;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(Math.max(currentY / docHeight, 0), 1) : 0;
+
+    if (progressBar) {
+      progressBar.style.setProperty('--scroll-progress', progress.toFixed(4));
+    }
+
+    if (header) {
+      if (currentY > 36) {
+        header.classList.add('is-scrolled');
+      } else {
+        header.classList.remove('is-scrolled', 'scroll-dir-down', 'scroll-dir-up');
+      }
+
+      if (currentY > 36) {
+        if (currentY > lastScrollY + 4) {
+          header.classList.add('scroll-dir-down');
+          header.classList.remove('scroll-dir-up');
+        } else if (currentY < lastScrollY - 4) {
+          header.classList.add('scroll-dir-up');
+          header.classList.remove('scroll-dir-down');
+        }
+      }
+    }
+
+    lastScrollY = currentY;
+    scrollTicking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(updateScrollState);
+      scrollTicking = true;
+    }
+  }, { passive: true });
+  updateScrollState();
+
+  // Bidirectional Scroll Reveal (Desktop > 768px & Reduced Motion Respected)
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+
+  const revealTargets = Array.from(
+    document.querySelectorAll('main section h2, section h2, section .soft-card, section .pub-card')
+  ).filter(el => !el.closest('header') && !el.closest('#abstractModal'));
+
+  if (!revealTargets.length) return;
+
+  // Assign subtle stagger within grid/flex sibling groups
+  revealTargets.forEach((el, idx) => {
+    el.classList.add('sr-item');
+    const delayMs = (idx % 4) * 45;
+    el.style.setProperty('--sr-delay', `${delayMs}ms`);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    if (window.innerWidth <= 768) return;
+
+    entries.forEach(entry => {
+      const target = entry.target;
+      if (entry.isIntersecting) {
+        target.classList.add('sr-visible');
+        target.classList.remove('sr-above');
+      } else {
+        target.classList.remove('sr-visible');
+        if (entry.boundingClientRect.top < 0) {
+          // Element is above the viewport: scrolling UP will glide it downward into view
+          target.classList.add('sr-above');
+        } else {
+          // Element is below the viewport: scrolling DOWN will glide it upward into view
+          target.classList.remove('sr-above');
+        }
+      }
+    });
+  }, {
+    threshold: [0, 0.08],
+    rootMargin: '0px 0px -32px 0px'
+  });
+
+  function syncRevealMode() {
+    if (window.innerWidth > 768) {
+      document.documentElement.classList.add('sr-ready');
+    } else {
+      document.documentElement.classList.remove('sr-ready');
+    }
+  }
+
+  syncRevealMode();
+  window.addEventListener('resize', syncRevealMode);
+  revealTargets.forEach(el => observer.observe(el));
 }
