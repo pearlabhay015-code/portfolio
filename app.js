@@ -241,9 +241,9 @@ function initPublicationsFilter() {
   filterTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       filterTabs.forEach(t => t.classList.remove('active', 'btn-vibrant-green'));
-      filterTabs.forEach(t => t.classList.add('bg-slate-100', 'text-slate-800'));
+      filterTabs.forEach(t => t.classList.add('bg-[#09221B]', 'text-[#D6ECE6]', 'border', 'border-[#2EE6B8]/20'));
 
-      tab.classList.remove('bg-slate-100', 'text-slate-800');
+      tab.classList.remove('bg-[#09221B]', 'text-[#D6ECE6]', 'border', 'border-[#2EE6B8]/20');
       tab.classList.add('active', 'btn-vibrant-green');
 
       activeCategory = tab.getAttribute('data-filter');

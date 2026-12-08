@@ -373,7 +373,7 @@ section, nav, footer, header {
   z-index: 2;
 }
 
-/* Shiny Top-Right Corner Border (Visible ONLY on Hover) */
+/* Shiny Top-Right Corner Border (Visible ONLY on Hover, Extended Radius) */
 .soft-card::before,
 .pub-card::before {
   content: "";
@@ -381,7 +381,7 @@ section, nav, footer, header {
   inset: 0;
   padding: 1.5px;
   border-radius: inherit;
-  background: radial-gradient(240px circle at 100% 0%, #7FE0C7 0%, #2EE6B8 30%, rgba(28, 168, 138, 0.1) 62%, transparent 82%);
+  background: radial-gradient(88% 92% at 100% 0%, #7FE0C7 0%, #2EE6B8 38%, rgba(28, 168, 138, 0.24) 72%, transparent 98%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -391,14 +391,14 @@ section, nav, footer, header {
   transition: opacity 0.32s ease;
 }
 
-/* Soft Top-Right Corner Surface Glow (Visible ONLY on Hover) */
+/* Soft Top-Right Corner Surface Glow (Visible ONLY on Hover, Extended Radius) */
 .soft-card::after,
 .pub-card::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(280px circle at 100% 0%, rgba(46, 230, 184, 0.2) 0%, rgba(16, 107, 86, 0.07) 45%, transparent 72%);
+  background: radial-gradient(92% 96% at 100% 0%, rgba(46, 230, 184, 0.24) 0%, rgba(16, 107, 86, 0.1) 54%, transparent 88%);
   pointer-events: none;
   opacity: 0;
   z-index: 1;
@@ -617,7 +617,15 @@ section, nav, footer, header {
   font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 700;
-  transition: all 0.2s ease;
+  transition: all 0.22s ease;
+}
+
+.pub-tab:not(.active):hover {
+  background: linear-gradient(135deg, #2EE6B8 0%, #7FE0C7 100%) !important;
+  color: #04120E !important;
+  border-color: #7FE0C7 !important;
+  box-shadow: 0 0 18px rgba(46, 230, 184, 0.45) !important;
+  transform: translateY(-1px);
 }
 
 .pub-tab.active {
