@@ -131,22 +131,40 @@ header.is-scrolled.scroll-dir-down nav {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 94vw;
+  width: 96vw;
   max-width: 1380px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: calc(var(--portrait-size) + 1rem);
+  gap: calc(var(--portrait-size) + 0.75rem);
   white-space: nowrap;
   font-family: var(--font-serif);
-  font-size: clamp(1.85rem, 8.2vw, 9.75rem);
+  font-size: clamp(1.15rem, 5.4vw, 1.85rem);
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   line-height: 1;
   color: rgba(128, 0, 32, 0.24);
   z-index: 1;
   pointer-events: none;
   user-select: none;
+}
+
+@media (min-width: 640px) {
+  .hero-backdrop-name {
+    width: 94vw;
+    gap: calc(var(--portrait-size) + 1.5rem);
+    font-size: clamp(2.4rem, 6.8vw, 4.5rem);
+    letter-spacing: 0.03em;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-backdrop-name {
+    width: 94vw;
+    gap: calc(var(--portrait-size) + 2rem);
+    font-size: clamp(5.5rem, 8.2vw, 9.75rem);
+    letter-spacing: 0.03em;
+  }
 }
 
 .backdrop-word {
@@ -155,6 +173,13 @@ header.is-scrolled.scroll-dir-down nav {
 
 .backdrop-word:first-child {
   text-align: right;
+  transform: translateX(-0.14em);
+}
+
+@media (min-width: 640px) {
+  .backdrop-word:first-child {
+    transform: translateX(-0.24em);
+  }
 }
 
 .backdrop-word:last-child {
