@@ -25,30 +25,25 @@ function initResponsiveNavCollision() {
   const navContainer = document.querySelector('nav');
   const desktopNavWrapper = document.querySelector('.nav-links-wrapper');
   const hamburgerBtn = document.getElementById('mathHamburgerBtn');
-  const desktopCta = document.querySelector('header .desktop-cta-wrapper');
 
   if (!navContainer || !desktopNavWrapper || !hamburgerBtn) return;
 
   function checkOverflow() {
-    // Measure natural width required by brand + links + CTA
-    // On screen widths where links overflow wrapper or screen width drops below ~1240px
     const isOverflowing = (window.innerWidth < 1240) || 
                           (desktopNavWrapper.scrollWidth > desktopNavWrapper.clientWidth + 2);
 
     if (isOverflowing) {
       desktopNavWrapper.classList.add('force-hide-desktop-links');
-      if (desktopCta) desktopCta.classList.add('force-hide-desktop-cta');
       hamburgerBtn.classList.add('force-show-hamburger');
     } else {
       desktopNavWrapper.classList.remove('force-hide-desktop-links');
-      if (desktopCta) desktopCta.classList.remove('force-hide-desktop-cta');
       hamburgerBtn.classList.remove('force-show-hamburger');
       const dropdown = document.getElementById('mobileMathDropdown');
       if (dropdown) dropdown.classList.add('hidden');
     }
   }
 
-  window.addEventListener('resize', checkOverflow);
+  window.addEventListener('resize', checkOverflow, { passive: true });
   checkOverflow();
 }
 
@@ -165,7 +160,7 @@ function initSlidingNav() {
 
 /* --------------------------------------------------------------------------
    4. Hero Scroll-Responsive Circular Achievement Orbit
-   Smoothly interpolates (lerps) achievements around portrait on all screens
+   Time-delta-normalized GPU interpolation for silky 60/120Hz mobile & desktop
    -------------------------------------------------------------------------- */
 function initAchievementOrbit() {
   const orbitStage = document.getElementById('heroOrbitStage');
@@ -177,19 +172,25 @@ function initAchievementOrbit() {
   let currentAngle = (window.scrollY || 0) * 0.55;
   let targetAngle = currentAngle;
   let rafId = null;
+  let lastTs = 0;
 
   orbitStage.style.setProperty('--orbit-angle', `${currentAngle.toFixed(3)}deg`);
 
-  function stepOrbit() {
+  function stepOrbit(ts) {
+    const dt = lastTs ? Math.min((ts - lastTs) / 1000, 0.05) : 0.016;
+    lastTs = ts;
+
     const diff = targetAngle - currentAngle;
     if (Math.abs(diff) < 0.02) {
       currentAngle = targetAngle;
       orbitStage.style.setProperty('--orbit-angle', `${currentAngle.toFixed(3)}deg`);
       rafId = null;
+      lastTs = 0;
       return;
     }
 
-    currentAngle += diff * 0.18;
+    const alpha = 1 - Math.exp(-14 * dt);
+    currentAngle += diff * alpha;
     orbitStage.style.setProperty('--orbit-angle', `${currentAngle.toFixed(3)}deg`);
     rafId = window.requestAnimationFrame(stepOrbit);
   }
@@ -197,6 +198,7 @@ function initAchievementOrbit() {
   function onScroll() {
     targetAngle = (window.scrollY || 0) * 0.55;
     if (rafId === null) {
+      lastTs = 0;
       rafId = window.requestAnimationFrame(stepOrbit);
     }
   }
@@ -272,26 +274,32 @@ function initSmoothScroll() {
     });
   });
 
+  let scrollTicking = false;
   window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(sec => {
-      const top = sec.offsetTop - 120;
-      const height = sec.offsetHeight;
-      if (window.scrollY >= top && window.scrollY < top + height) {
-        current = sec.getAttribute('id');
-      }
-    });
-
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${current}`) {
-        link.classList.add('active');
-        if (window.updateNavSlidingBoxOnScroll) {
-          window.updateNavSlidingBoxOnScroll(link);
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(() => {
+      let current = '';
+      const y = window.scrollY;
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        if (y >= top && y < top + sec.offsetHeight) {
+          current = sec.getAttribute('id');
         }
-      }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+          if (window.updateNavSlidingBoxOnScroll) {
+            window.updateNavSlidingBoxOnScroll(link);
+          }
+        }
+      });
+      scrollTicking = false;
     });
-  });
+  }, { passive: true });
 }
 
 /* --------------------------------------------------------------------------
@@ -307,7 +315,7 @@ function initScrollTop() {
     } else {
       btn.classList.remove('visible');
     }
-  });
+  }, { passive: true });
 
   btn.addEventListener('click', () => {
     window.scrollTo({

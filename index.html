@@ -10,10 +10,12 @@
   <link rel="apple-touch-icon" href="assets/logo/exports/apple-touch-icon.png">
   <link rel="manifest" href="assets/logo/exports/site.webmanifest">
   
-  <!-- Google Fonts: Nunito (Cross-Platform Rounded Fallback for Apple SF Pro Rounded) -->
+  <!-- Preconnects & Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
+  <link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <!-- KaTeX CSS & JS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -62,7 +64,7 @@
         
         <!-- Brand Link with Precision Matrix [PS] Logo -->
         <a href="#hero" aria-label="Palash Sarkar home" class="flex items-center px-2 py-1 rounded-xl hover:bg-[#1CA88A]/15 transition-colors flex-shrink-0">
-          <img src="assets/logo/ps-symbol.svg" alt="" class="w-12 h-12 flex-shrink-0">
+          <img src="assets/logo/ps-symbol.svg" alt="Palash Sarkar logo" decoding="async" class="w-12 h-12 flex-shrink-0">
         </a>
 
         <!-- Desktop Nav Links (Only sections that exist on page) -->
@@ -172,7 +174,7 @@
 
           <!-- Centerpiece Portrait of Dr. Palash Sarkar -->
           <div class="hero-center-portrait group">
-            <img src="assets/palash_sarkar.jpg" alt="Dr. Palash Sarkar" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
+            <img src="assets/palash_sarkar.jpg" alt="Dr. Palash Sarkar" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
           </div>
         </div>
 
@@ -184,7 +186,7 @@
           Central University of South Bihar
         </p>
 
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#EFFCF8] leading-tight font-serif text-[#EFFCF8]">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#EFFCF8] leading-tight font-serif">
           Dr. Palash Sarkar
           <span class="block mt-2 text-[#EFFCF8] text-2xl sm:text-3xl lg:text-4xl font-extrabold">Assistant Professor of Mathematics</span>
         </h1>
@@ -608,7 +610,7 @@
         <!-- Course 1: Linear Algebra -->
         <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between">
           <div class="course-card-img-container">
-            <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80" alt="Linear Algebra Matrix Transformations" class="course-card-img">
+            <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80" alt="Linear Algebra Matrix Transformations" class="course-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-[#2EE6B8]/40/40 text-xs font-mono font-bold backdrop-blur-sm">
               Ax = λx
             </span>
@@ -630,7 +632,7 @@
         <!-- Course 2: Real and Complex Analysis -->
         <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between">
           <div class="course-card-img-container">
-            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="Real and Complex Analysis Geometry" class="course-card-img">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="Real and Complex Analysis Geometry" class="course-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-[#2EE6B8]/40/40 text-xs font-mono font-bold backdrop-blur-sm">
               ∫ f(z) dz
             </span>
@@ -652,7 +654,7 @@
         <!-- Course 3: Calculus & Differential Equations -->
         <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between">
           <div class="course-card-img-container">
-            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80" alt="Calculus & Differential Equations Waves" class="course-card-img">
+            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80" alt="Calculus & Differential Equations Waves" class="course-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-[#2EE6B8]/40/40 text-xs font-mono font-bold backdrop-blur-sm">
               dy / dx
             </span>
@@ -674,7 +676,7 @@
         <!-- Course 4: Algebraic Coding -->
         <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between">
           <div class="course-card-img-container">
-            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Algebraic Coding Theory Binary Parity" class="course-card-img">
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Algebraic Coding Theory Binary Parity" class="course-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-[#2EE6B8]/40/40 text-xs font-mono font-bold backdrop-blur-sm">
               F_q^n Codes
             </span>
@@ -696,7 +698,7 @@
         <!-- Course 5: Number Theory and Cryptography -->
         <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between">
           <div class="course-card-img-container">
-            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" alt="Number Theory and Cryptography Security" class="course-card-img">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" alt="Number Theory and Cryptography Security" class="course-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-[#2EE6B8]/40/40 text-xs font-mono font-bold backdrop-blur-sm">
               a^p ≡ a (mod p)
             </span>
@@ -718,7 +720,7 @@
         <!-- Course 6: Probability, Statistics & Stochastic Processes -->
         <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between">
           <div class="course-card-img-container">
-            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Probability Statistics Stochastic Graphs" class="course-card-img">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Probability Statistics Stochastic Graphs" class="course-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-[#2EE6B8]/40/40 text-xs font-mono font-bold backdrop-blur-sm">
               P(A | B)
             </span>
@@ -1224,7 +1226,7 @@
               <span>Published Patent Application</span>
             </div>
             
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#EFFCF8] leading-tight font-serif text-[#EFFCF8]">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#EFFCF8] leading-tight font-serif">
               AI-Assisted Construction of Complementary and Z-Complementary Code Sets Using Additive Characters
             </h2>
 
@@ -1277,7 +1279,7 @@
         <!-- Event 1: SETA 2024 Official Poster -->
         <div class="soft-card p-0 space-y-0 flex flex-col justify-between">
           <div class="event-card-img-container">
-            <img src="assets/seta_2024.png" alt="SETA 2024 Official Event Poster" class="event-card-img">
+            <img src="assets/seta_2024.png" alt="SETA 2024 Official Event Poster" class="event-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#1CA88A]/20 border border-[#2EE6B8]/50 text-[#EFFCF8] font-sans text-[10px] font-bold shadow-md">07/2024</span>
             <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded bg-[#0A332A]/90 text-[#7FE0C7] border border-[#2EE6B8]/30 font-mono text-[10px] font-bold backdrop-blur-sm border border-[#2EE6B8]/40/40">Organizing Committee</span>
           </div>
@@ -1293,7 +1295,7 @@
         <!-- Event 2: BFA 2022 Official Poster -->
         <div class="soft-card p-0 space-y-0 flex flex-col justify-between">
           <div class="event-card-img-container">
-            <img src="assets/bfa_2022.png" alt="BFA 2022 Official Event Poster" class="event-card-img">
+            <img src="assets/bfa_2022.png" alt="BFA 2022 Official Event Poster" class="event-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#1CA88A]/20 border border-[#2EE6B8]/50 text-[#EFFCF8] font-sans text-[10px] font-bold shadow-md">09/2022</span>
             <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded bg-slate-900/90 text-slate-100 font-mono text-[10px] font-bold backdrop-blur-sm border border-slate-400/40">Attendee</span>
           </div>
@@ -1309,7 +1311,7 @@
         <!-- Event 3: Ernst Selmer Event Official Poster -->
         <div class="soft-card p-0 space-y-0 flex flex-col justify-between">
           <div class="event-card-img-container">
-            <img src="assets/ernst_selmer.png" alt="Ernst Selmer International Event Official Poster" class="event-card-img">
+            <img src="assets/ernst_selmer.png" alt="Ernst Selmer International Event Official Poster" class="event-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#1CA88A]/20 border border-[#2EE6B8]/50 text-[#EFFCF8] font-sans text-[10px] font-bold shadow-md">08/2022</span>
             <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded bg-slate-900/90 text-slate-100 font-mono text-[10px] font-bold backdrop-blur-sm border border-slate-400/40">Attendee</span>
           </div>
@@ -1325,7 +1327,7 @@
         <!-- Event 4: GIAN Workshop 2018 Official Poster -->
         <div class="soft-card p-0 space-y-0 flex flex-col justify-between">
           <div class="event-card-img-container">
-            <img src="assets/gian_2018.png" alt="GIAN Workshop 2018 Official Event Poster" class="event-card-img">
+            <img src="assets/gian_2018.png" alt="GIAN Workshop 2018 Official Event Poster" class="event-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#1CA88A]/20 border border-[#2EE6B8]/50 text-[#EFFCF8] font-sans text-[10px] font-bold shadow-md">01/2018</span>
             <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded bg-[#0A332A]/90 text-[#7FE0C7] border border-[#2EE6B8]/30 font-mono text-[10px] font-bold backdrop-blur-sm border border-[#2EE6B8]/40/40">GIAN Program</span>
           </div>
@@ -1341,7 +1343,7 @@
         <!-- Event 5: GIAN Workshop 2016 (Number Systems for DSP) Official Poster -->
         <div class="soft-card p-0 space-y-0 flex flex-col justify-between">
           <div class="event-card-img-container">
-            <img src="assets/gian_2016_dsp.png" alt="GIAN Workshop 2016 DSP Official Event Poster" class="event-card-img">
+            <img src="assets/gian_2016_dsp.png" alt="GIAN Workshop 2016 DSP Official Event Poster" class="event-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#1CA88A]/20 border border-[#2EE6B8]/50 text-[#EFFCF8] font-sans text-[10px] font-bold shadow-md">10/2016</span>
             <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded bg-[#0A332A]/90 text-[#7FE0C7] border border-[#2EE6B8]/30 font-mono text-[10px] font-bold backdrop-blur-sm border border-[#2EE6B8]/40/40">GIAN Program</span>
           </div>
@@ -1357,7 +1359,7 @@
         <!-- Event 6: GIAN Workshop 2016 (Advanced Wireless Networks) Official Banner -->
         <div class="soft-card p-0 space-y-0 flex flex-col justify-between">
           <div class="event-card-img-container">
-            <img src="assets/gian_2016_dsp.png" alt="GIAN Workshop 2016 Wireless Networks Official Poster" class="event-card-img">
+            <img src="assets/gian_2016_dsp.png" alt="GIAN Workshop 2016 Wireless Networks Official Poster" class="event-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#1CA88A]/20 border border-[#2EE6B8]/50 text-[#EFFCF8] font-sans text-[10px] font-bold shadow-md">04/2016</span>
             <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded bg-[#0A332A]/90 text-[#7FE0C7] border border-[#2EE6B8]/30 font-mono text-[10px] font-bold backdrop-blur-sm border border-[#2EE6B8]/40/40">GIAN Program</span>
           </div>
@@ -1397,7 +1399,7 @@
 
           <div class="space-y-3 pt-2">
             <div class="flex items-center gap-3 p-4 rounded-xl soft-card">
-              <div class="w-10 h-10 rounded-lg bg-[#f3e5e8] text-[#EFFCF8] flex items-center justify-center text-lg border-2 border-[#2EE6B8]/20">
+              <div class="w-10 h-10 rounded-xl bg-[#0B261F] text-[#2EE6B8] flex items-center justify-center text-lg border border-[#2EE6B8]/40 shadow-[0_0_12px_rgba(46,230,184,0.2)]">
                 <svg class="rounded-svg-icon w-5 h-5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>
               </div>
               <div>
@@ -1407,7 +1409,7 @@
             </div>
 
             <div class="flex items-center gap-3 p-4 rounded-xl soft-card">
-              <div class="w-10 h-10 rounded-lg bg-[#f3e5e8] text-[#EFFCF8] flex items-center justify-center text-lg border-2 border-[#2EE6B8]/20">
+              <div class="w-10 h-10 rounded-xl bg-[#0B261F] text-[#2EE6B8] flex items-center justify-center text-lg border border-[#2EE6B8]/40 shadow-[0_0_12px_rgba(46,230,184,0.2)]">
                 <svg class="rounded-svg-icon w-5 h-5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
               </div>
               <div>
@@ -1417,7 +1419,7 @@
             </div>
 
             <div class="flex items-center gap-3 p-4 rounded-xl soft-card">
-              <div class="w-10 h-10 rounded-lg bg-[#f3e5e8] text-[#EFFCF8] flex items-center justify-center text-lg border-2 border-[#2EE6B8]/20">
+              <div class="w-10 h-10 rounded-xl bg-[#0B261F] text-[#2EE6B8] flex items-center justify-center text-lg border border-[#2EE6B8]/40 shadow-[0_0_12px_rgba(46,230,184,0.2)]">
                 <svg class="rounded-svg-icon w-5 h-5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.5 6.2 2 2 0 0 1 6.5 4z"/></svg>
               </div>
               <div>

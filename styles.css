@@ -273,7 +273,7 @@ header.is-scrolled.scroll-dir-down nav {
   position: absolute;
   inset: 0;
   z-index: 4;
-  transform: rotate(var(--orbit-angle, 0deg));
+  transform: translate3d(0, 0, 0) rotate(var(--orbit-angle, 0deg));
   will-change: transform;
   pointer-events: none;
 }
@@ -295,11 +295,10 @@ header.is-scrolled.scroll-dir-down nav {
   white-space: nowrap;
   padding: 0.35rem 0.65rem;
   border-radius: 0.625rem;
-  background: linear-gradient(135deg, rgba(14, 56, 45, 0.9) 0%, rgba(5, 18, 14, 0.94) 100%);
+  background: linear-gradient(135deg, rgba(14, 56, 45, 0.92) 0%, rgba(5, 18, 14, 0.96) 100%);
   border: 1px solid rgba(46, 230, 184, 0.52);
-  backdrop-filter: blur(8px);
   box-shadow: 0 0 18px rgba(46, 230, 184, 0.28), inset 0 0 10px rgba(46, 230, 184, 0.1), 0 8px 20px rgba(0, 0, 0, 0.5);
-  transform: translate(-50%, -50%) rotate(calc(-1 * (var(--orbit-angle, 0deg) + var(--base-angle))));
+  transform: translate3d(-50%, -50%, 0) rotate(calc(-1 * (var(--orbit-angle, 0deg) + var(--base-angle))));
   will-change: transform;
 }
 
@@ -456,16 +455,27 @@ section, nav, footer, header {
   display: none !important;
 }
 
-/* Dark Abstract Sweeping Emerald Background (Matches Reference Images) */
+/* Dark Aurora Borealis Night-Sky Base */
 .math-grid-bg-soft {
-  background-color: #030907;
+  background-color: #020806;
   background-image:
-    radial-gradient(ellipse 68% 52% at 14% 18%, rgba(16, 107, 86, 0.42) 0%, rgba(10, 51, 42, 0.18) 45%, transparent 72%),
-    radial-gradient(ellipse 58% 48% at 86% 24%, rgba(28, 168, 138, 0.24) 0%, rgba(13, 59, 48, 0.16) 48%, transparent 74%),
-    radial-gradient(ellipse 72% 55% at 72% 78%, rgba(15, 92, 74, 0.34) 0%, rgba(8, 38, 31, 0.14) 50%, transparent 75%),
-    radial-gradient(ellipse 55% 45% at 20% 84%, rgba(18, 118, 94, 0.24) 0%, transparent 68%),
-    linear-gradient(155deg, #020705 0%, #061A14 45%, #030A08 100%);
-  background-attachment: fixed;
+    linear-gradient(165deg, #020705 0%, #051A14 48%, #03120E 100%);
+}
+
+/* Luminous Aurora Borealis Curtains & Light Ribbons (GPU Composited Layer) */
+body.math-grid-bg-soft::before {
+  content: "";
+  position: fixed;
+  inset: -12%;
+  z-index: -1;
+  pointer-events: none;
+  transform: rotate(-10deg) translateZ(0);
+  background-image:
+    radial-gradient(ellipse 48% 15% at 62% 24%, rgba(167, 255, 228, 0.24) 0%, rgba(52, 245, 168, 0.14) 45%, transparent 74%),
+    radial-gradient(ellipse 88% 22% at 32% 30%, rgba(52, 245, 168, 0.28) 0%, rgba(28, 168, 138, 0.16) 46%, transparent 76%),
+    radial-gradient(ellipse 78% 20% at 72% 48%, rgba(127, 224, 199, 0.24) 0%, rgba(16, 107, 86, 0.18) 50%, transparent 78%),
+    radial-gradient(ellipse 96% 28% at 46% 80%, rgba(46, 230, 184, 0.24) 0%, rgba(15, 107, 91, 0.18) 48%, transparent 78%),
+    radial-gradient(ellipse 64% 34% at 16% 64%, rgba(28, 168, 138, 0.22) 0%, transparent 72%);
 }
 
 /* Primary CTA Buttons: Luminous Emerald */
@@ -558,12 +568,16 @@ section, nav, footer, header {
   font-family: var(--font-sans);
   font-weight: 800;
   color: #E4F7F1 !important;
-  font-size: 1rem;
+  font-size: 1.125rem;
   white-space: nowrap;
   padding: 0.45rem 0.9rem;
   border-radius: 0.75rem;
   border: 1px solid transparent;
   transition: color 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+#mobileMathDropdown .mobile-nav-link {
+  font-size: 1.125rem;
 }
 
 .nav-link::after {
@@ -641,10 +655,6 @@ section, nav, footer, header {
   display: none !important;
 }
 
-.force-hide-desktop-cta {
-  display: none !important;
-}
-
 .force-show-hamburger {
   display: flex !important;
 }
@@ -710,6 +720,10 @@ section, nav, footer, header {
    (Keeps circular scroll-orbital achievements responsive without layout jitter)
    ========================================================================== */
 @media (max-width: 768px) {
+  .math-grid-bg-soft {
+    background-attachment: scroll;
+  }
+
   html.sr-ready .sr-item,
   html.sr-ready .sr-item.sr-above,
   html.sr-ready .sr-item.sr-visible {
