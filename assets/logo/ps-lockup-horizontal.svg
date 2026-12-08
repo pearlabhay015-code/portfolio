@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 256" width="920" height="256">
   <title>Palash Sarkar — Horizontal Logo Lockup</title>
   <g transform="translate(16, 20) scale(0.84)">
-    <path fill="#800020" d="M 24 34 L 68 34 L 68 54 L 44 54 L 44 202 L 68 202 L 68 222 L 24 222 Z"/>
-    <path fill="#800020" d="M 232 34 L 188 34 L 188 54 L 212 54 L 212 202 L 188 202 L 188 222 L 232 222 Z"/>
-    <path fill="#1C1B1A" fill-rule="evenodd" d="
+    <path fill="#0F6B5B" d="M 24 34 L 68 34 L 68 54 L 44 54 L 44 202 L 68 202 L 68 222 L 24 222 Z"/>
+    <path fill="#0F6B5B" d="M 232 34 L 188 34 L 188 54 L 212 54 L 212 202 L 188 202 L 188 222 L 232 222 Z"/>
+    <path fill="#0B1D17" fill-rule="evenodd" d="
       M 68 188 L 68 68 L 106 68 A 32 32 0 0 1 106 132 L 88 132 L 88 188 Z
       M 88 88 L 88 112 L 105 112 A 12 12 0 0 0 105 88 Z
     "/>
-    <path fill="#1C1B1A" d="
+    <path fill="#0B1D17" d="
       M 186 68 L 186 88 L 156 88 A 11 11 0 0 0 156 110 L 162 110
       A 39 39 0 0 1 162 188 L 122 188 L 122 168 L 160 168
       A 19 19 0 0 0 160 130 L 154 130 A 31 31 0 0 1 154 68 Z
     "/>
   </g>
-  <line x1="268" y1="54" x2="268" y2="202" stroke="#800020" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
-  <text x="304" y="122" font-family="Didot, 'GFS Didot', Georgia, serif" font-size="56" font-weight="700" letter-spacing="4" fill="#800020">PALASH SARKAR</text>
-  <text x="306" y="168" font-family="Nunito, ui-rounded, sans-serif" font-size="22" font-weight="800" letter-spacing="5" fill="#1C1B1A">MATHEMATICIAN  ·  EDUCATOR</text>
+  <line x1="268" y1="54" x2="268" y2="202" stroke="#0F6B5B" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+  <text x="304" y="122" font-family="Didot, 'GFS Didot', Georgia, serif" font-size="56" font-weight="700" letter-spacing="4" fill="#0F3D36">PALASH SARKAR</text>
+  <text x="306" y="168" font-family="Nunito, ui-rounded, sans-serif" font-size="22" font-weight="800" letter-spacing="5" fill="#0B1D17">MATHEMATICIAN  ·  EDUCATOR</text>
 </svg>

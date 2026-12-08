@@ -339,7 +339,7 @@ function initMathSandbox() {
             <p>• Total Boolean Functions: $2^{2^{${numVariables}}} = 2^{${numFunctions}}$</p>
             <p>• Maximal Walsh-Hadamard Bound: $2^{n/2} = 2^{${numVariables/2}} = ${Math.pow(2, numVariables/2)}$</p>
             <p>• Optimal Non-linearity $N_f = 2^{n-1} - 2^{n/2 - 1} = ${maxNonlinearity}$</p>
-            <p class="text-xs text-[#800020] font-bold mt-1">Status: Meets Sidelnikov & Welch Lower Bounds for ZCZ Sequence Design.</p>
+            <p class="text-xs text-[#2EE6B8] font-bold mt-1">Status: Meets Sidelnikov & Welch Lower Bounds for ZCZ Sequence Design.</p>
           </div>
         `;
       } else if (codeType === 'czc') {
@@ -351,7 +351,7 @@ function initMathSandbox() {
             <p>• Maximum Codebook Set Size ($M$): ${setSize} sequences</p>
             <p>• Peak-to-Mean Power Ratio (PMEPR): $\\le 2.0$</p>
             <p>• ZCZ Ratio: $\\eta = 75\\%$</p>
-            <p class="text-xs text-[#800020] font-bold mt-1">Application: 5G/6G Wireless NOMA CDMA Systems.</p>
+            <p class="text-xs text-[#2EE6B8] font-bold mt-1">Application: 5G/6G Wireless NOMA CDMA Systems.</p>
           </div>
         `;
       } else {
@@ -360,7 +360,7 @@ function initMathSandbox() {
             <p>✓ <strong>Golay Complementary Pair ($N=${Math.pow(2, numVariables)}$):</strong></p>
             <p>• Sequence Length $N = 2^{${numVariables}} = ${Math.pow(2, numVariables)}$</p>
             <p>• Out-of-phase Aperiodic Autocorrelation Sum = $0$</p>
-            <p class="text-xs text-[#800020] font-bold mt-1">Constructed via Generalized Reed-Muller Codes $RM(1, ${numVariables})$.</p>
+            <p class="text-xs text-[#2EE6B8] font-bold mt-1">Constructed via Generalized Reed-Muller Codes $RM(1, ${numVariables})$.</p>
           </div>
         `;
       }

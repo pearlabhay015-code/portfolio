@@ -1,9 +1,9 @@
 <svg fill="#000000" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>Palash Sarkar Logo</title>
   
-  <!-- Left & Right Matrix Brackets (#800020 Burgundy) -->
+  <!-- Left & Right Matrix Brackets (#0F6B5B Emerald Teal) -->
   <path fill="#000000" d="M 24 34 L 68 34 L 68 54 L 44 54 L 44 202 L 68 202 L 68 222 L 24 222 Z"/>
   <path fill="#000000" d="M 232 34 L 188 34 L 188 54 L 212 54 L 212 202 L 188 202 L 188 222 L 232 222 Z"/>
-  <!-- Custom Geometric P & S (#1C1B1A Ink) -->
+  <!-- Custom Geometric P & S (#0B1D17 Deepest Obsidian-Emerald) -->
   <path fill="#000000" fill-rule="evenodd" d="
     M 68 188 L 68 68 L 106 68 A 32 32 0 0 1 106 132 L 88 132 L 88 188 Z
     M 88 88 L 88 112 L 105 112 A 12 12 0 0 0 105 88 Z
