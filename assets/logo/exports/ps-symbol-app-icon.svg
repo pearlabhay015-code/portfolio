@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><title>Palash Sarkar Logo</title><rect width="256" height="256" rx="57.6" fill="#F7E7CE"/><g transform="translate(33.92 33.92) scale(0.735)" fill="#ffffff">
+  
+  <path fill="#ffffff" d="M 20 30 L 70 30 L 70 54 L 44 54 L 44 202 L 70 202 L 70 226 L 20 226 Z"/>
+  <path fill="#ffffff" d="M 236 30 L 186 30 L 186 54 L 212 54 L 212 202 L 186 202 L 186 226 L 236 226 Z"/>
+  <path fill="#ffffff" fill-rule="evenodd" d="
+    M 68 190 L 68 66 L 106 66 A 34 34 0 0 1 106 134 L 92 134 L 92 190 Z
+    M 92 90 L 92 110 L 105 110 A 10 10 0 0 0 105 90 Z
+  "/>
+  <path fill="#ffffff" d="
+    M 188 66 L 188 90 L 158 90 A 10 10 0 0 0 158 110 L 164 110
+    A 40 40 0 0 1 164 190 L 122 190 L 122 166 L 160 166
+    A 16 16 0 0 0 160 132 L 154 132 A 33 33 0 0 1 154 66 Z
+  "/>
+</g></svg>

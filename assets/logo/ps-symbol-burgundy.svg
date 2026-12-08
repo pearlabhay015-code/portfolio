@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Palash Sarkar — Precision Matrix Monogram (Burgundy)</title>
+  <path fill="#800020" d="M 24 34 L 68 34 L 68 54 L 44 54 L 44 202 L 68 202 L 68 222 L 24 222 Z"/>
+  <path fill="#800020" d="M 232 34 L 188 34 L 188 54 L 212 54 L 212 202 L 188 202 L 188 222 L 232 222 Z"/>
+  <path fill="#800020" fill-rule="evenodd" d="
+    M 68 188 L 68 68 L 106 68 A 32 32 0 0 1 106 132 L 88 132 L 88 188 Z
+    M 88 88 L 88 112 L 105 112 A 12 12 0 0 0 105 88 Z
+  "/>
+  <path fill="#800020" d="
+    M 186 68 L 186 88 L 156 88 A 11 11 0 0 0 156 110 L 162 110
+    A 39 39 0 0 1 162 188 L 122 188 L 122 168 L 160 168
+    A 19 19 0 0 0 160 130 L 154 130 A 31 31 0 0 1 154 68 Z
+  "/>
+</svg>

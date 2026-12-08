@@ -165,7 +165,7 @@ function initSlidingNav() {
 
 /* --------------------------------------------------------------------------
    4. Hero Scroll-Responsive Circular Achievement Orbit
-   Rotates Dr. Palash Sarkar's achievements around his central portrait on scroll
+   Smoothly interpolates (lerps) achievements around portrait on all screens
    -------------------------------------------------------------------------- */
 function initAchievementOrbit() {
   const orbitStage = document.getElementById('heroOrbitStage');
@@ -174,23 +174,34 @@ function initAchievementOrbit() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReducedMotion) return;
 
-  let ticking = false;
+  let currentAngle = (window.scrollY || 0) * 0.55;
+  let targetAngle = currentAngle;
+  let rafId = null;
 
-  function updateOrbitAngle() {
-    const scrollY = window.scrollY || 0;
-    const angle = scrollY * 0.16;
-    orbitStage.style.setProperty('--orbit-angle', `${angle.toFixed(2)}deg`);
-    ticking = false;
+  orbitStage.style.setProperty('--orbit-angle', `${currentAngle.toFixed(3)}deg`);
+
+  function stepOrbit() {
+    const diff = targetAngle - currentAngle;
+    if (Math.abs(diff) < 0.02) {
+      currentAngle = targetAngle;
+      orbitStage.style.setProperty('--orbit-angle', `${currentAngle.toFixed(3)}deg`);
+      rafId = null;
+      return;
+    }
+
+    currentAngle += diff * 0.18;
+    orbitStage.style.setProperty('--orbit-angle', `${currentAngle.toFixed(3)}deg`);
+    rafId = window.requestAnimationFrame(stepOrbit);
   }
 
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      window.requestAnimationFrame(updateOrbitAngle);
-      ticking = true;
+  function onScroll() {
+    targetAngle = (window.scrollY || 0) * 0.55;
+    if (rafId === null) {
+      rafId = window.requestAnimationFrame(stepOrbit);
     }
-  }, { passive: true });
+  }
 
-  updateOrbitAngle();
+  window.addEventListener('scroll', onScroll, { passive: true });
 }
 
 /* --------------------------------------------------------------------------

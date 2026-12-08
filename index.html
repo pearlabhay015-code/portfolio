@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dr. Palash Sarkar | Assistant Professor of Mathematics</title>
   <meta name="description" content="Academic Portfolio of Dr. Palash Sarkar, Assistant Professor of Mathematics at Central University of South Bihar. Specializing in Combinatorics, Boolean Functions, and Wireless Sequence & Codebook Design.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/exports/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/exports/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/logo/exports/apple-touch-icon.png">
+  <link rel="manifest" href="assets/logo/exports/site.webmanifest">
   
   <!-- Google Fonts: Nunito (Cross-Platform Rounded Fallback for Apple SF Pro Rounded) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,16 +59,14 @@
     <div class="max-w-[98%] xl:max-w-[1460px] mx-auto pt-2 sm:pt-2.5 px-2">
       <nav class="bg-[#EFE0B0]/95 backdrop-blur-md rounded-2xl px-4 sm:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-3 border-2 border-[#800020]/25 shadow-md relative">
         
-        <!-- Brand Link "Palash Sarkar" (Directly scrolls to Hero / Home page on ALL screens) -->
-        <a href="#hero" class="flex items-center gap-2 px-2 py-1 rounded-xl hover:bg-[#F7E7CE]/70 transition-colors flex-shrink-0">
-          <span class="w-8 h-8 rounded-lg bg-[#800020] text-white font-mono font-extrabold text-sm flex items-center justify-center shadow-md">PS</span>
-          <span class="font-extrabold text-[#1C1B1A] text-base sm:text-lg tracking-tight font-sans">Palash Sarkar</span>
+        <!-- Brand Link with Precision Matrix [PS] Logo -->
+        <a href="#hero" aria-label="Palash Sarkar home" class="flex items-center px-2 py-1 rounded-xl hover:bg-[#F7E7CE]/70 transition-colors flex-shrink-0">
+          <img src="assets/logo/ps-symbol.svg" alt="" class="w-12 h-12 flex-shrink-0">
         </a>
 
-        <!-- Desktop Nav Links with Dynamic Forward Sliding Green Box Wrapper (#0cdd13) -->
+        <!-- Desktop Nav Links (Only sections that exist on page) -->
         <div class="hidden md:flex nav-links-wrapper ml-4">
           <a href="#about" class="nav-link">About</a>
-          <a href="#research" class="nav-link">Research</a>
           <a href="#qualifications" class="nav-link">Qualifications</a>
           <a href="#experience" class="nav-link">Experience</a>
           <a href="#teaching" class="nav-link">Teaching</a>
@@ -73,64 +75,27 @@
           <a href="#events" class="nav-link">Conferences</a>
         </div>
 
-        <!-- Mathematical Hamburger Button (Visible ONLY on Small Screens) -->
-        <button id="mathHamburgerBtn" aria-label="Toggle navigation menu" class="md:hidden flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#800020] text-white font-mono font-bold text-sm hover:bg-[#5c0017] transition-colors shadow-sm">
-          <span class="text-base font-bold">≡</span>
-          <span class="text-xs uppercase font-sans font-bold">Menu</span>
+        <!-- Responsive Hamburger Button (Shown whenever nav links overflow, including tablets) -->
+        <button id="mathHamburgerBtn" aria-label="Toggle navigation menu" class="md:hidden flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-[#800020] text-[#F7E7CE] font-sans font-extrabold text-sm hover:bg-[#5c0017] transition-colors shadow-sm">
+          <svg class="rounded-svg-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          <span class="tracking-wide">Menu</span>
         </button>
 
-        <!-- Desktop Get in Touch CTA Button -->
-        <div class="hidden md:flex items-center ml-3 flex-shrink-0">
-          <a href="#contact" class="btn-vibrant-green px-5 py-2.5 rounded-xl text-slate-950 font-extrabold text-sm flex items-center gap-2 whitespace-nowrap shadow-md">
-            <svg class="rounded-svg-icon w-4 h-4 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-6.5 18-4-7.5L3 9.5 21 3z"/></svg>
-            <span>Get in Touch</span>
-          </a>
-        </div>
-
-        <!-- Mobile Solid High-Contrast Dropdown Menu (100% Opaque Light Purple Background) -->
-        <div id="mobileMathDropdown" class="hidden md:hidden absolute top-full left-0 right-0 mt-2 bg-[#EFE0B0] border-2 border-[#800020]/35 rounded-2xl p-4 shadow-2xl space-y-2 z-50">
-          <div class="grid grid-cols-2 gap-2 text-xs font-bold font-sans">
-            <a href="#hero" class="mobile-nav-link col-span-2 flex items-center justify-center gap-2 p-2.5 rounded-xl btn-vibrant-green text-slate-950 font-extrabold border-2 border-[#800020]/30 shadow-md">
-              <svg class="rounded-svg-icon w-4 h-4 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9"/></svg>
-              <span>Palash Sarkar (Home)</span>
+        <!-- Clean Minimal Dropdown Menu (Works on Mobile & Tablet) -->
+        <div id="mobileMathDropdown" class="hidden absolute top-full right-0 left-0 sm:left-auto sm:w-72 mt-2.5 bg-[#EFE0B0] border border-[#800020]/30 rounded-2xl p-2.5 shadow-2xl z-50">
+          <nav aria-label="Mobile navigation" class="flex flex-col gap-1 font-sans text-base font-extrabold text-[#1C1B1A]">
+            <a href="#hero" class="mobile-nav-link flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#800020] text-[#F7E7CE] hover:bg-[#5c0017] transition-colors">
+              <span>Home</span>
+              <svg class="rounded-svg-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9"/></svg>
             </a>
-            <a href="#about" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-[#F4EFE6] hover:bg-[#F7E7CE] text-[#1C1B1A] border-2 border-[#800020]/25 font-extrabold shadow-sm">
-              <span class="font-mono text-[#800020] font-extrabold text-sm">∈</span>
-              <span>About</span>
-            </a>
-            <a href="#research" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-[#F4EFE6] hover:bg-[#F7E7CE] text-[#1C1B1A] border-2 border-[#800020]/25 font-extrabold shadow-sm">
-              <span class="font-mono text-[#800020] font-extrabold text-sm">∀</span>
-              <span>Research</span>
-            </a>
-            <a href="#qualifications" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-[#F4EFE6] hover:bg-[#F7E7CE] text-[#1C1B1A] border-2 border-[#800020]/25 font-extrabold shadow-sm">
-              <span class="font-mono text-[#800020] font-extrabold text-sm">∃</span>
-              <span>Qualifications</span>
-            </a>
-            <a href="#experience" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-[#F4EFE6] hover:bg-[#F7E7CE] text-[#1C1B1A] border-2 border-[#800020]/25 font-extrabold shadow-sm">
-              <span class="font-mono text-[#800020] font-extrabold text-sm">∂</span>
-              <span>Experience</span>
-            </a>
-            <a href="#teaching" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-[#F4EFE6] hover:bg-[#F7E7CE] text-[#1C1B1A] border-2 border-[#800020]/25 font-extrabold shadow-sm">
-              <span class="font-mono text-[#800020] font-extrabold text-sm">∇</span>
-              <span>Teaching</span>
-            </a>
-            <a href="#publications" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-[#F4EFE6] hover:bg-[#F7E7CE] text-[#1C1B1A] border-2 border-[#800020]/25 font-extrabold shadow-sm">
-              <span class="font-mono text-[#800020] font-extrabold text-sm">∏</span>
-              <span>Publications</span>
-            </a>
-            <a href="#patent" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-[#F4EFE6] hover:bg-[#F7E7CE] text-[#1C1B1A] border-2 border-[#800020]/25 font-extrabold shadow-sm">
-              <span class="font-mono text-[#800020] font-extrabold text-sm">λ</span>
-              <span>Patent</span>
-            </a>
-            <a href="#events" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl bg-[#F4EFE6] hover:bg-[#F7E7CE] text-[#1C1B1A] border-2 border-[#800020]/25 font-extrabold shadow-sm">
-              <span class="font-mono text-[#800020] font-extrabold text-sm">∫</span>
-              <span>Conferences</span>
-            </a>
-            <a href="#contact" class="mobile-nav-link flex items-center gap-2 p-2.5 rounded-xl btn-vibrant-green text-slate-950 font-extrabold border-2 border-[#800020]/30 shadow-md">
-              <svg class="rounded-svg-icon w-4 h-4 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-6.5 18-4-7.5L3 9.5 21 3z"/></svg>
-              <span>Get in Touch</span>
-            </a>
-          </div>
+            <a href="#about" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-[#F7E7CE]/90 hover:text-[#800020] transition-colors">About</a>
+            <a href="#qualifications" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-[#F7E7CE]/90 hover:text-[#800020] transition-colors">Qualifications</a>
+            <a href="#experience" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-[#F7E7CE]/90 hover:text-[#800020] transition-colors">Experience</a>
+            <a href="#teaching" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-[#F7E7CE]/90 hover:text-[#800020] transition-colors">Teaching</a>
+            <a href="#publications" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-[#F7E7CE]/90 hover:text-[#800020] transition-colors">Publications</a>
+            <a href="#patent" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-[#F7E7CE]/90 hover:text-[#800020] transition-colors">Patent</a>
+            <a href="#events" class="mobile-nav-link px-4 py-2.5 rounded-xl hover:bg-[#F7E7CE]/90 hover:text-[#800020] transition-colors">Conferences</a>
+          </nav>
         </div>
 
       </nav>
@@ -143,11 +108,13 @@
 
       <!-- Centered Large Portrait with Circular Orbital Achievements -->
       <div class="hero-orbit-wrapper relative mx-auto mb-8 sm:mb-10">
-        <div class="hero-backdrop-name" aria-hidden="true">
-          <span class="backdrop-word">PALASH</span>
-          <span class="backdrop-word">SARKAR</span>
-        </div>
         <div class="hero-orbit-stage" id="heroOrbitStage">
+          <!-- Giant Backdrop Name Equidistant from Outer Circle Ring -->
+          <div class="hero-backdrop-name" aria-hidden="true">
+            <span class="backdrop-word">PALASH</span>
+            <span class="backdrop-word">SARKAR</span>
+          </div>
+
           <!-- Subtle Circular Orbit Path -->
           <div class="orbit-track" aria-hidden="true"></div>
 
@@ -196,6 +163,12 @@
             <img src="assets/palash_sarkar.jpg" alt="Dr. Palash Sarkar" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
           </div>
         </div>
+
+        <!-- Highlighted Get in Touch Button Alongside Center Image -->
+        <a href="#contact" class="hero-get-in-touch-btn mt-4 md:mt-0 md:absolute md:bottom-5 md:right-2 lg:right-8 z-10 inline-flex items-center gap-2.5 px-6 py-3 rounded-full font-sans font-extrabold text-base whitespace-nowrap">
+          <svg class="rounded-svg-icon w-4 h-4 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-6.5 18-4-7.5L3 9.5 21 3z"/></svg>
+          <span>Get in Touch</span>
+        </a>
       </div>
 
       <!-- Centered Identity, Bold Borderless Text & Larger Apple Rounded Headings -->
