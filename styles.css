@@ -124,6 +124,13 @@ header.is-scrolled.scroll-dir-down nav {
   padding-bottom: 0.45rem;
 }
 
+#mobileMathDropdown > nav[aria-label="Mobile navigation"] {
+  background: transparent;
+  backdrop-filter: none;
+  border: 0;
+  box-shadow: none;
+}
+
 /* ==========================================================================
    Centered Hero Portrait + Scroll-Responsive Circular Achievement Orbit
    ========================================================================== */
