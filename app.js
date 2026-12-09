@@ -222,6 +222,8 @@ function initPublicationsFilter() {
   const searchInput = document.getElementById('pubSearchInput');
   const filterTabs = document.querySelectorAll('.pub-tab');
   const pubCards = document.querySelectorAll('.pub-card');
+  const grid = document.getElementById('publicationsGrid');
+  const viewBtns = document.querySelectorAll('.pub-view-btn');
 
   let activeCategory = 'all';
   let searchQuery = '';
@@ -235,12 +237,43 @@ function initPublicationsFilter() {
       const matchesSearch = text.includes(searchQuery);
 
       if (matchesCat && matchesSearch) {
-        card.style.display = 'block';
+        card.style.display = '';
       } else {
         card.style.display = 'none';
       }
     });
   }
+
+  function setPubView(view) {
+    if (!grid) return;
+    if (view === 'list') {
+      grid.classList.remove('pub-grid-bento', 'grid', 'grid-cols-1', 'md:grid-cols-2', 'gap-7');
+      grid.classList.add('pub-grid-list');
+    } else {
+      grid.classList.remove('pub-grid-list');
+      grid.classList.add('pub-grid-bento', 'grid', 'grid-cols-1', 'md:grid-cols-2', 'gap-7');
+    }
+    viewBtns.forEach(btn => {
+      const isMatch = btn.getAttribute('data-view') === view;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', String(isMatch));
+    });
+    try {
+      localStorage.setItem('portfolio-pub-view', view);
+    } catch (_) {}
+  }
+
+  let savedView = 'bento';
+  try {
+    savedView = localStorage.getItem('portfolio-pub-view') || 'bento';
+  } catch (_) {}
+  setPubView(savedView);
+
+  viewBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      setPubView(btn.getAttribute('data-view'));
+    });
+  });
 
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
@@ -359,7 +392,7 @@ function initMathSandbox() {
             <p>• Total Boolean Functions: $2^{2^{${numVariables}}} = 2^{${numFunctions}}$</p>
             <p>• Maximal Walsh-Hadamard Bound: $2^{n/2} = 2^{${numVariables/2}} = ${Math.pow(2, numVariables/2)}$</p>
             <p>• Optimal Non-linearity $N_f = 2^{n-1} - 2^{n/2 - 1} = ${maxNonlinearity}$</p>
-            <p class="text-xs text-theme-accent font-bold mt-1">Status: Meets Sidelnikov & Welch Lower Bounds for ZCZ Sequence Design.</p>
+            <p class="text-xs text-theme-accent font-medium mt-1">Status: Meets Sidelnikov & Welch Lower Bounds for ZCZ Sequence Design.</p>
           </div>
         `;
       } else if (codeType === 'czc') {
@@ -371,7 +404,7 @@ function initMathSandbox() {
             <p>• Maximum Codebook Set Size ($M$): ${setSize} sequences</p>
             <p>• Peak-to-Mean Power Ratio (PMEPR): $\\le 2.0$</p>
             <p>• ZCZ Ratio: $\\eta = 75\\%$</p>
-            <p class="text-xs text-theme-accent font-bold mt-1">Application: 5G/6G Wireless NOMA CDMA Systems.</p>
+            <p class="text-xs text-theme-accent font-medium mt-1">Application: 5G/6G Wireless NOMA CDMA Systems.</p>
           </div>
         `;
       } else {
@@ -380,7 +413,7 @@ function initMathSandbox() {
             <p>✓ <strong>Golay Complementary Pair ($N=${Math.pow(2, numVariables)}$):</strong></p>
             <p>• Sequence Length $N = 2^{${numVariables}} = ${Math.pow(2, numVariables)}$</p>
             <p>• Out-of-phase Aperiodic Autocorrelation Sum = $0$</p>
-            <p class="text-xs text-theme-accent font-bold mt-1">Constructed via Generalized Reed-Muller Codes $RM(1, ${numVariables})$.</p>
+            <p class="text-xs text-theme-accent font-medium mt-1">Constructed via Generalized Reed-Muller Codes $RM(1, ${numVariables})$.</p>
           </div>
         `;
       }
@@ -1236,9 +1269,9 @@ function initThemeSwitcher() {
             class="w-9 h-9 rounded-full border-2 flex items-center justify-center shadow-sm"
             style="background: linear-gradient(135deg, rgb(${bgRgb}) 0%, ${theme.swatch} 100%); border-color: ${theme.swatch};"
           >
-            ${isActive ? '<span class="text-xs font-black" style="color: rgb(' + theme.vars['--rgb-on-accent'] + ');">✓</span>' : ''}
+            ${isActive ? '<span class="text-xs font-semibold" style="color: rgb(' + theme.vars['--rgb-on-accent'] + ');">✓</span>' : ''}
           </span>
-          <span class="text-[11px] font-bold leading-tight text-theme-main">${theme.name}</span>
+          <span class="text-[11px] font-medium leading-tight text-theme-main">${theme.name}</span>
         </button>
       `;
     }).join('');

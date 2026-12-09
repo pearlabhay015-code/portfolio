@@ -69,15 +69,23 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-body);
   font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   line-height: 1.65;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   max-width: 100%;
   overflow-x: clip;
   position: relative;
 }
 
+strong, b {
+  font-weight: 500;
+}
+
 h1, h2 {
   font-family: var(--font-serif);
+  font-weight: 400;
   color: var(--text-main);
   letter-spacing: -0.015em;
 }
@@ -223,7 +231,7 @@ header.is-scrolled.scroll-dir-down nav {
   white-space: nowrap;
   font-family: var(--font-serif);
   font-size: clamp(0.68rem, 3.1vw, 0.95rem);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.02em;
   line-height: 1;
   color: rgb(var(--rgb-accent) / 0.13);
@@ -322,14 +330,14 @@ header.is-scrolled.scroll-dir-down nav {
 
 .orbit-badge-title {
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--accent-mint);
   line-height: 1.15;
 }
 
 .orbit-badge-sub {
   font-size: 0.62rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--text-body);
   line-height: 1.15;
 }
@@ -437,6 +445,43 @@ section, nav, footer, header {
   opacity: 1;
 }
 
+/* Airy, Uncluttered Card Padding & Typography Hierarchy (All Cards) */
+.soft-card:not(.p-0):not(.p-4):not(.pub-card) {
+  padding: 1.75rem !important;
+}
+
+@media (min-width: 640px) {
+  .soft-card:not(.p-0):not(.p-4):not(.pub-card) {
+    padding: 2rem !important;
+  }
+}
+
+.soft-card.p-4 {
+  padding: 1.15rem 1.35rem !important;
+}
+
+.soft-card .course-card-img-container + div,
+.soft-card .event-card-img-container + div {
+  padding: 1.65rem 1.75rem !important;
+  gap: 0.85rem;
+}
+
+.soft-card h3,
+.soft-card h4 {
+  color: var(--text-main);
+  line-height: 1.42;
+}
+
+.soft-card p {
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.soft-card .text-slate-500 {
+  color: var(--text-muted) !important;
+  opacity: 0.78;
+}
+
 /* Remove Borders & Background Color from Inner Text Blocks */
 .soft-card .p-4,
 .soft-card .p-3\.5 {
@@ -506,7 +551,7 @@ body.math-grid-bg-soft::before {
 .btn-contact-soft-red {
   background: linear-gradient(135deg, var(--accent-jade) 0%, var(--accent-primary) 100%) !important;
   color: rgb(var(--rgb-on-accent)) !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   border: 1.5px solid var(--accent-mint) !important;
   box-shadow: 0 0 20px rgb(var(--rgb-accent) / 0.32) !important;
   filter: none !important;
@@ -528,7 +573,7 @@ body.math-grid-bg-soft::before {
 .btn-publications-purple {
   background: linear-gradient(135deg, rgb(var(--rgb-bg-secondary)) 0%, rgb(var(--rgb-surface-elevated)) 100%) !important;
   color: var(--text-main) !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   border: 1.5px solid rgb(var(--rgb-accent) / 0.45) !important;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 14px rgb(var(--rgb-accent) / 0.14) !important;
   border-radius: 1rem;
@@ -549,7 +594,7 @@ body.math-grid-bg-soft::before {
   color: var(--accent-primary);
   padding: 0;
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -586,7 +631,7 @@ body.math-grid-bg-soft::before {
   position: relative;
   z-index: 1;
   font-family: var(--font-sans);
-  font-weight: 800;
+  font-weight: 600;
   color: var(--text-main) !important;
   font-size: 1.125rem;
   white-space: nowrap;
@@ -606,11 +651,11 @@ body.math-grid-bg-soft::before {
 
 .nav-link.covered {
   color: rgb(var(--rgb-on-accent)) !important;
-  font-weight: 900 !important;
+  font-weight: 600 !important;
 }
 
 .nav-link.active {
-  font-weight: 900;
+  font-weight: 600;
 }
 
 /* Scroll to Top Floating Button */
@@ -650,7 +695,7 @@ body.math-grid-bg-soft::before {
 .pub-tab {
   font-family: var(--font-sans);
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 500;
   transition: all 0.22s ease;
 }
 
@@ -667,7 +712,144 @@ body.math-grid-bg-soft::before {
   color: rgb(var(--rgb-on-accent)) !important;
   border: 1.5px solid var(--accent-mint) !important;
   box-shadow: 0 0 18px rgb(var(--rgb-accent) / 0.4) !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
+}
+
+/* Modern Publications View Toggle & Bento / Editorial List Arrangement */
+.pub-view-btn {
+  color: var(--text-body);
+}
+
+.pub-view-btn.active {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-mint) 100%);
+  color: rgb(var(--rgb-on-accent));
+  box-shadow: 0 0 12px rgb(var(--rgb-accent) / 0.35);
+}
+
+/* Modern Pill-Styled Publisher Links inside Publication Cards */
+.pub-card a[target="_blank"] {
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background: rgb(var(--rgb-accent) / 0.12);
+  border: 1px solid rgb(var(--rgb-accent) / 0.32);
+  color: var(--text-main);
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.pub-card a[target="_blank"]:hover {
+  background: var(--accent-primary);
+  border-color: var(--accent-mint);
+  color: rgb(var(--rgb-on-accent));
+}
+
+/* Airy, Uncluttered Publication Card Internal Hierarchy */
+.pub-grid-bento .pub-card {
+  padding: 1.75rem 1.75rem 1.5rem !important;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .pub-grid-bento .pub-card {
+    padding: 2rem 2rem 1.65rem !important;
+  }
+}
+
+.pub-card > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pub-card > div:first-child > div:first-child {
+  margin-bottom: 0.15rem;
+}
+
+.pub-card > div:first-child > div:first-child > span:last-child {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.pub-card h3 {
+  font-size: 1.08rem;
+  line-height: 1.48;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.pub-card p {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.pub-card > div:last-child {
+  margin-top: 0.25rem;
+  padding-top: 1rem !important;
+  border-top: 1px solid rgb(var(--rgb-accent) / 0.12) !important;
+}
+
+.pub-card > div:last-child > span {
+  color: var(--text-muted);
+  opacity: 0.78;
+  font-size: 0.75rem;
+}
+
+/* Bento Featured Card Span & Accent Highlight on Desktop */
+@media (min-width: 768px) {
+  .pub-grid-bento .pub-card.pub-featured {
+    grid-column: span 2 / span 2;
+    border-left: 3px solid var(--accent-primary) !important;
+  }
+
+  .pub-grid-bento .pub-card.pub-featured h3 {
+    font-size: 1.25rem;
+    line-height: 1.42;
+  }
+}
+
+/* Editorial List View */
+.pub-grid-list {
+  display: flex !important;
+  flex-direction: column;
+  gap: 1rem !important;
+}
+
+@media (min-width: 768px) {
+  .pub-grid-list .pub-card {
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.35rem 1.75rem !important;
+    border-left: 3px solid rgb(var(--rgb-accent) / 0.35) !important;
+  }
+
+  .pub-grid-list .pub-card:hover {
+    border-left-color: var(--accent-primary) !important;
+  }
+
+  .pub-grid-list .pub-card > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 0.45rem;
+  }
+
+  .pub-grid-list .pub-card > div:last-child {
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+    margin-top: 0;
+    border-top: none !important;
+    padding-top: 0 !important;
+    padding-left: 1.5rem;
+    border-left: 1px solid rgb(var(--rgb-accent) / 0.14);
+    text-align: right;
+  }
 }
 
 /* Responsive Nav Overflow Helper Classes (Managed by app.js) */
