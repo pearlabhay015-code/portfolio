@@ -5,6 +5,7 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeSwitcher();
   initResponsiveNavCollision();
   initAchievementOrbit();
   initPublicationsFilter();
@@ -251,9 +252,9 @@ function initPublicationsFilter() {
   filterTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       filterTabs.forEach(t => t.classList.remove('active', 'btn-vibrant-green'));
-      filterTabs.forEach(t => t.classList.add('bg-[#09221B]', 'text-[#D6ECE6]', 'border', 'border-[#2EE6B8]/20'));
+      filterTabs.forEach(t => t.classList.add('bg-theme-elevated', 'text-theme-body', 'border', 'border-theme-accent/20'));
 
-      tab.classList.remove('bg-[#09221B]', 'text-[#D6ECE6]', 'border', 'border-[#2EE6B8]/20');
+      tab.classList.remove('bg-theme-elevated', 'text-theme-body', 'border', 'border-theme-accent/20');
       tab.classList.add('active', 'btn-vibrant-green');
 
       activeCategory = tab.getAttribute('data-filter');
@@ -358,7 +359,7 @@ function initMathSandbox() {
             <p>• Total Boolean Functions: $2^{2^{${numVariables}}} = 2^{${numFunctions}}$</p>
             <p>• Maximal Walsh-Hadamard Bound: $2^{n/2} = 2^{${numVariables/2}} = ${Math.pow(2, numVariables/2)}$</p>
             <p>• Optimal Non-linearity $N_f = 2^{n-1} - 2^{n/2 - 1} = ${maxNonlinearity}$</p>
-            <p class="text-xs text-[#2EE6B8] font-bold mt-1">Status: Meets Sidelnikov & Welch Lower Bounds for ZCZ Sequence Design.</p>
+            <p class="text-xs text-theme-accent font-bold mt-1">Status: Meets Sidelnikov & Welch Lower Bounds for ZCZ Sequence Design.</p>
           </div>
         `;
       } else if (codeType === 'czc') {
@@ -370,7 +371,7 @@ function initMathSandbox() {
             <p>• Maximum Codebook Set Size ($M$): ${setSize} sequences</p>
             <p>• Peak-to-Mean Power Ratio (PMEPR): $\\le 2.0$</p>
             <p>• ZCZ Ratio: $\\eta = 75\\%$</p>
-            <p class="text-xs text-[#2EE6B8] font-bold mt-1">Application: 5G/6G Wireless NOMA CDMA Systems.</p>
+            <p class="text-xs text-theme-accent font-bold mt-1">Application: 5G/6G Wireless NOMA CDMA Systems.</p>
           </div>
         `;
       } else {
@@ -379,7 +380,7 @@ function initMathSandbox() {
             <p>✓ <strong>Golay Complementary Pair ($N=${Math.pow(2, numVariables)}$):</strong></p>
             <p>• Sequence Length $N = 2^{${numVariables}} = ${Math.pow(2, numVariables)}$</p>
             <p>• Out-of-phase Aperiodic Autocorrelation Sum = $0$</p>
-            <p class="text-xs text-[#2EE6B8] font-bold mt-1">Constructed via Generalized Reed-Muller Codes $RM(1, ${numVariables})$.</p>
+            <p class="text-xs text-theme-accent font-bold mt-1">Constructed via Generalized Reed-Muller Codes $RM(1, ${numVariables})$.</p>
           </div>
         `;
       }
@@ -548,10 +549,10 @@ function initContactForm() {
     statusEl.textContent = message;
     statusEl.classList.remove(
       'hidden',
-      'bg-[#0B261F]',
+      'bg-theme-hover',
       'border',
-      'border-[#2EE6B8]/40',
-      'text-[#7FE0C7]',
+      'border-theme-accent/40',
+      'text-theme-mint',
       'bg-red-950/60',
       'border-red-400/40',
       'text-red-200'
@@ -559,7 +560,7 @@ function initContactForm() {
     if (isError) {
       statusEl.classList.add('bg-red-950/60', 'border', 'border-red-400/40', 'text-red-200');
     } else {
-      statusEl.classList.add('bg-[#0B261F]', 'border', 'border-[#2EE6B8]/40', 'text-[#7FE0C7]');
+      statusEl.classList.add('bg-theme-hover', 'border', 'border-theme-accent/40', 'text-theme-mint');
     }
   }
 
@@ -626,5 +627,673 @@ function initContactForm() {
       submitBtn.textContent = originalBtnText;
       submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
     }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   12. Portfolio Color Theme Switcher (16 Curated Dark-Glass Variations)
+   -------------------------------------------------------------------------- */
+const PORTFOLIO_THEMES = [
+  {
+    id: 'emerald',
+    name: 'Emerald',
+    swatch: '#2EE6B8',
+    vars: {
+      '--rgb-bg-primary': '3 9 7',
+      '--rgb-bg-secondary': '10 51 42',
+      '--rgb-surface-dark': '6 24 19',
+      '--rgb-surface-elevated': '9 34 27',
+      '--rgb-surface-mid': '15 61 54',
+      '--rgb-card-hover': '11 38 31',
+      '--rgb-text-main': '239 252 248',
+      '--rgb-text-body': '207 230 223',
+      '--rgb-text-muted': '156 199 188',
+      '--rgb-accent': '46 230 184',
+      '--rgb-jade': '28 168 138',
+      '--rgb-mint': '127 224 199',
+      '--rgb-mid': '15 107 91',
+      '--rgb-on-accent': '4 18 14',
+      '--rgb-aurora-top': '167 255 228',
+      '--rgb-aurora-glow': '52 245 168'
+    }
+  },
+  {
+    id: 'forest-mint',
+    name: 'Forest Mint',
+    swatch: '#34D399',
+    vars: {
+      '--rgb-bg-primary': '3 10 6',
+      '--rgb-bg-secondary': '6 54 32',
+      '--rgb-surface-dark': '5 24 15',
+      '--rgb-surface-elevated': '8 36 22',
+      '--rgb-surface-mid': '14 66 42',
+      '--rgb-card-hover': '10 42 26',
+      '--rgb-text-main': '236 253 245',
+      '--rgb-text-body': '204 235 218',
+      '--rgb-text-muted': '148 204 176',
+      '--rgb-accent': '52 211 153',
+      '--rgb-jade': '16 185 129',
+      '--rgb-mint': '110 231 183',
+      '--rgb-mid': '5 120 82',
+      '--rgb-on-accent': '3 18 10',
+      '--rgb-aurora-top': '167 243 208',
+      '--rgb-aurora-glow': '52 211 153'
+    }
+  },
+  {
+    id: 'teal-cyan',
+    name: 'Teal Aqua',
+    swatch: '#2DD4BF',
+    vars: {
+      '--rgb-bg-primary': '3 10 11',
+      '--rgb-bg-secondary': '12 50 52',
+      '--rgb-surface-dark': '6 24 26',
+      '--rgb-surface-elevated': '10 36 38',
+      '--rgb-surface-mid': '17 64 66',
+      '--rgb-card-hover': '12 42 44',
+      '--rgb-text-main': '240 253 252',
+      '--rgb-text-body': '204 235 234',
+      '--rgb-text-muted': '150 202 200',
+      '--rgb-accent': '45 212 191',
+      '--rgb-jade': '20 184 166',
+      '--rgb-mint': '153 246 228',
+      '--rgb-mid': '13 118 110',
+      '--rgb-on-accent': '4 18 20',
+      '--rgb-aurora-top': '153 246 228',
+      '--rgb-aurora-glow': '45 212 191'
+    }
+  },
+  {
+    id: 'electric-cyan',
+    name: 'Electric Cyan',
+    swatch: '#22D3EE',
+    vars: {
+      '--rgb-bg-primary': '3 9 13',
+      '--rgb-bg-secondary': '10 46 62',
+      '--rgb-surface-dark': '6 21 30',
+      '--rgb-surface-elevated': '9 32 44',
+      '--rgb-surface-mid': '16 58 78',
+      '--rgb-card-hover': '12 38 52',
+      '--rgb-text-main': '236 254 255',
+      '--rgb-text-body': '202 234 242',
+      '--rgb-text-muted': '146 198 214',
+      '--rgb-accent': '34 211 238',
+      '--rgb-jade': '6 182 212',
+      '--rgb-mint': '165 243 252',
+      '--rgb-mid': '14 116 144',
+      '--rgb-on-accent': '4 16 24',
+      '--rgb-aurora-top': '165 243 252',
+      '--rgb-aurora-glow': '34 211 238'
+    }
+  },
+  {
+    id: 'ocean-azure',
+    name: 'Ocean Sky',
+    swatch: '#38BDF8',
+    vars: {
+      '--rgb-bg-primary': '3 8 14',
+      '--rgb-bg-secondary': '12 44 72',
+      '--rgb-surface-dark': '7 19 34',
+      '--rgb-surface-elevated': '11 29 50',
+      '--rgb-surface-mid': '18 54 88',
+      '--rgb-card-hover': '14 36 60',
+      '--rgb-text-main': '240 249 255',
+      '--rgb-text-body': '204 228 246',
+      '--rgb-text-muted': '148 190 222',
+      '--rgb-accent': '56 189 248',
+      '--rgb-jade': '14 165 233',
+      '--rgb-mint': '186 230 253',
+      '--rgb-mid': '3 105 161',
+      '--rgb-on-accent': '4 14 26',
+      '--rgb-aurora-top': '186 230 253',
+      '--rgb-aurora-glow': '56 189 248'
+    }
+  },
+  {
+    id: 'sapphire-blue',
+    name: 'Sapphire',
+    swatch: '#60A5FA',
+    vars: {
+      '--rgb-bg-primary': '4 7 16',
+      '--rgb-bg-secondary': '16 36 82',
+      '--rgb-surface-dark': '8 16 38',
+      '--rgb-surface-elevated': '12 24 56',
+      '--rgb-surface-mid': '24 48 104',
+      '--rgb-card-hover': '16 32 68',
+      '--rgb-text-main': '239 246 255',
+      '--rgb-text-body': '206 222 248',
+      '--rgb-text-muted': '152 182 228',
+      '--rgb-accent': '96 165 250',
+      '--rgb-jade': '59 130 246',
+      '--rgb-mint': '191 219 254',
+      '--rgb-mid': '29 78 216',
+      '--rgb-on-accent': '6 12 30',
+      '--rgb-aurora-top': '191 219 254',
+      '--rgb-aurora-glow': '96 165 250'
+    }
+  },
+  {
+    id: 'cobalt-indigo',
+    name: 'Indigo',
+    swatch: '#818CF8',
+    vars: {
+      '--rgb-bg-primary': '5 6 16',
+      '--rgb-bg-secondary': '26 28 84',
+      '--rgb-surface-dark': '11 13 38',
+      '--rgb-surface-elevated': '17 20 56',
+      '--rgb-surface-mid': '34 38 104',
+      '--rgb-card-hover': '22 26 68',
+      '--rgb-text-main': '238 242 255',
+      '--rgb-text-body': '210 216 248',
+      '--rgb-text-muted': '162 170 226',
+      '--rgb-accent': '129 140 248',
+      '--rgb-jade': '99 102 241',
+      '--rgb-mint': '199 210 254',
+      '--rgb-mid': '67 56 202',
+      '--rgb-on-accent': '10 10 34',
+      '--rgb-aurora-top': '199 210 254',
+      '--rgb-aurora-glow': '129 140 248'
+    }
+  },
+  {
+    id: 'royal-violet',
+    name: 'Royal Violet',
+    swatch: '#A78BFA',
+    vars: {
+      '--rgb-bg-primary': '7 5 16',
+      '--rgb-bg-secondary': '40 24 84',
+      '--rgb-surface-dark': '16 11 38',
+      '--rgb-surface-elevated': '24 16 56',
+      '--rgb-surface-mid': '48 32 104',
+      '--rgb-card-hover': '32 22 68',
+      '--rgb-text-main': '245 243 255',
+      '--rgb-text-body': '220 214 248',
+      '--rgb-text-muted': '178 166 226',
+      '--rgb-accent': '167 139 250',
+      '--rgb-jade': '139 92 246',
+      '--rgb-mint': '221 214 254',
+      '--rgb-mid': '109 40 217',
+      '--rgb-on-accent': '16 8 36',
+      '--rgb-aurora-top': '221 214 254',
+      '--rgb-aurora-glow': '167 139 250'
+    }
+  },
+  {
+    id: 'amethyst-orchid',
+    name: 'Orchid',
+    swatch: '#C084FC',
+    vars: {
+      '--rgb-bg-primary': '9 4 16',
+      '--rgb-bg-secondary': '54 18 82',
+      '--rgb-surface-dark': '22 10 38',
+      '--rgb-surface-elevated': '34 15 56',
+      '--rgb-surface-mid': '64 28 102',
+      '--rgb-card-hover': '42 20 68',
+      '--rgb-text-main': '250 245 255',
+      '--rgb-text-body': '232 214 248',
+      '--rgb-text-muted': '196 168 228',
+      '--rgb-accent': '192 132 252',
+      '--rgb-jade': '168 85 247',
+      '--rgb-mint': '233 213 255',
+      '--rgb-mid': '126 34 206',
+      '--rgb-on-accent': '22 6 38',
+      '--rgb-aurora-top': '233 213 255',
+      '--rgb-aurora-glow': '192 132 252'
+    }
+  },
+  {
+    id: 'magenta-rose',
+    name: 'Magenta Rose',
+    swatch: '#F472B6',
+    vars: {
+      '--rgb-bg-primary': '13 4 9',
+      '--rgb-bg-secondary': '72 16 48',
+      '--rgb-surface-dark': '30 9 22',
+      '--rgb-surface-elevated': '46 14 34',
+      '--rgb-surface-mid': '84 24 60',
+      '--rgb-card-hover': '56 18 42',
+      '--rgb-text-main': '253 242 248',
+      '--rgb-text-body': '246 212 232',
+      '--rgb-text-muted': '218 164 196',
+      '--rgb-accent': '244 114 182',
+      '--rgb-jade': '236 72 153',
+      '--rgb-mint': '251 207 232',
+      '--rgb-mid': '190 24 93',
+      '--rgb-on-accent': '32 6 20',
+      '--rgb-aurora-top': '251 207 232',
+      '--rgb-aurora-glow': '244 114 182'
+    }
+  },
+  {
+    id: 'crimson-ruby',
+    name: 'Crimson Ruby',
+    swatch: '#FB7185',
+    vars: {
+      '--rgb-bg-primary': '14 4 6',
+      '--rgb-bg-secondary': '76 14 28',
+      '--rgb-surface-dark': '32 8 14',
+      '--rgb-surface-elevated': '48 12 22',
+      '--rgb-surface-mid': '88 22 40',
+      '--rgb-card-hover': '58 16 28',
+      '--rgb-text-main': '255 241 242',
+      '--rgb-text-body': '248 214 220',
+      '--rgb-text-muted': '222 164 176',
+      '--rgb-accent': '251 113 133',
+      '--rgb-jade': '244 63 94',
+      '--rgb-mint': '254 205 211',
+      '--rgb-mid': '190 18 60',
+      '--rgb-on-accent': '34 6 12',
+      '--rgb-aurora-top': '254 205 211',
+      '--rgb-aurora-glow': '251 113 133'
+    }
+  },
+  {
+    id: 'coral-sunset',
+    name: 'Coral Sunset',
+    swatch: '#FB923C',
+    vars: {
+      '--rgb-bg-primary': '13 6 3',
+      '--rgb-bg-secondary': '72 28 10',
+      '--rgb-surface-dark': '30 14 6',
+      '--rgb-surface-elevated': '46 22 10',
+      '--rgb-surface-mid': '84 40 18',
+      '--rgb-card-hover': '56 26 12',
+      '--rgb-text-main': '255 247 237',
+      '--rgb-text-body': '246 224 204',
+      '--rgb-text-muted': '218 180 148',
+      '--rgb-accent': '251 146 60',
+      '--rgb-jade': '249 115 22',
+      '--rgb-mint': '254 215 170',
+      '--rgb-mid': '194 65 12',
+      '--rgb-on-accent': '30 12 2',
+      '--rgb-aurora-top': '254 215 170',
+      '--rgb-aurora-glow': '251 146 60'
+    }
+  },
+  {
+    id: 'amber-gold',
+    name: 'Amber Gold',
+    swatch: '#FBBF24',
+    vars: {
+      '--rgb-bg-primary': '11 8 2',
+      '--rgb-bg-secondary': '64 42 8',
+      '--rgb-surface-dark': '26 18 5',
+      '--rgb-surface-elevated': '40 28 8',
+      '--rgb-surface-mid': '74 52 14',
+      '--rgb-card-hover': '50 35 10',
+      '--rgb-text-main': '255 251 235',
+      '--rgb-text-body': '244 230 198',
+      '--rgb-text-muted': '214 190 142',
+      '--rgb-accent': '251 191 36',
+      '--rgb-jade': '245 158 11',
+      '--rgb-mint': '253 230 138',
+      '--rgb-mid': '180 83 9',
+      '--rgb-on-accent': '26 16 2',
+      '--rgb-aurora-top': '253 230 138',
+      '--rgb-aurora-glow': '251 191 36'
+    }
+  },
+  {
+    id: 'polar-silver',
+    name: 'Polar Silver',
+    swatch: '#CBD5E1',
+    vars: {
+      '--rgb-bg-primary': '7 9 12',
+      '--rgb-bg-secondary': '30 41 59',
+      '--rgb-surface-dark': '15 20 28',
+      '--rgb-surface-elevated': '22 30 42',
+      '--rgb-surface-mid': '45 58 78',
+      '--rgb-card-hover': '28 38 52',
+      '--rgb-text-main': '248 250 252',
+      '--rgb-text-body': '216 224 234',
+      '--rgb-text-muted': '156 172 192',
+      '--rgb-accent': '203 213 225',
+      '--rgb-jade': '148 163 184',
+      '--rgb-mint': '241 245 249',
+      '--rgb-mid': '71 85 105',
+      '--rgb-on-accent': '10 14 20',
+      '--rgb-aurora-top': '241 245 249',
+      '--rgb-aurora-glow': '148 163 184'
+    }
+  },
+  {
+    id: 'jade-pine',
+    name: 'Jade Pine',
+    swatch: '#10B981',
+    vars: {
+      '--rgb-bg-primary': '2 11 8',
+      '--rgb-bg-secondary': '8 58 42',
+      '--rgb-surface-dark': '4 24 18',
+      '--rgb-surface-elevated': '7 36 27',
+      '--rgb-surface-mid': '13 68 50',
+      '--rgb-card-hover': '9 44 33',
+      '--rgb-text-main': '236 253 245',
+      '--rgb-text-body': '202 234 222',
+      '--rgb-text-muted': '144 198 178',
+      '--rgb-accent': '16 185 129',
+      '--rgb-jade': '5 150 105',
+      '--rgb-mint': '167 243 208',
+      '--rgb-mid': '4 120 87',
+      '--rgb-on-accent': '2 18 12',
+      '--rgb-aurora-top': '167 243 208',
+      '--rgb-aurora-glow': '16 185 129'
+    }
+  },
+  {
+    id: 'turquoise',
+    name: 'Turquoise',
+    swatch: '#14B8A6',
+    vars: {
+      '--rgb-bg-primary': '3 10 10',
+      '--rgb-bg-secondary': '10 54 52',
+      '--rgb-surface-dark': '5 24 23',
+      '--rgb-surface-elevated': '8 36 35',
+      '--rgb-surface-mid': '15 66 64',
+      '--rgb-card-hover': '11 42 40',
+      '--rgb-text-main': '240 253 250',
+      '--rgb-text-body': '204 235 230',
+      '--rgb-text-muted': '146 198 192',
+      '--rgb-accent': '20 184 166',
+      '--rgb-jade': '15 118 110',
+      '--rgb-mint': '153 246 228',
+      '--rgb-mid': '17 94 89',
+      '--rgb-on-accent': '3 18 16',
+      '--rgb-aurora-top': '153 246 228',
+      '--rgb-aurora-glow': '20 184 166'
+    }
+  },
+  {
+    id: 'arctic-ice',
+    name: 'Arctic Ice',
+    swatch: '#7DD3FC',
+    vars: {
+      '--rgb-bg-primary': '4 9 15',
+      '--rgb-bg-secondary': '14 48 76',
+      '--rgb-surface-dark': '7 20 34',
+      '--rgb-surface-elevated': '11 30 50',
+      '--rgb-surface-mid': '20 56 90',
+      '--rgb-card-hover': '15 38 62',
+      '--rgb-text-main': '240 249 255',
+      '--rgb-text-body': '210 232 248',
+      '--rgb-text-muted': '158 198 226',
+      '--rgb-accent': '125 211 252',
+      '--rgb-jade': '14 165 233',
+      '--rgb-mint': '224 242 254',
+      '--rgb-mid': '2 132 199',
+      '--rgb-on-accent': '4 16 28',
+      '--rgb-aurora-top': '224 242 254',
+      '--rgb-aurora-glow': '125 211 252'
+    }
+  },
+  {
+    id: 'midnight-cobalt',
+    name: 'Midnight Cobalt',
+    swatch: '#3B82F6',
+    vars: {
+      '--rgb-bg-primary': '3 6 17',
+      '--rgb-bg-secondary': '15 34 86',
+      '--rgb-surface-dark': '7 14 40',
+      '--rgb-surface-elevated': '11 22 58',
+      '--rgb-surface-mid': '22 44 106',
+      '--rgb-card-hover': '15 30 72',
+      '--rgb-text-main': '239 246 255',
+      '--rgb-text-body': '204 220 248',
+      '--rgb-text-muted': '148 178 226',
+      '--rgb-accent': '59 130 246',
+      '--rgb-jade': '37 99 235',
+      '--rgb-mint': '147 197 253',
+      '--rgb-mid': '29 78 216',
+      '--rgb-on-accent': '4 10 28',
+      '--rgb-aurora-top': '147 197 253',
+      '--rgb-aurora-glow': '59 130 246'
+    }
+  },
+  {
+    id: 'velvet-plum',
+    name: 'Velvet Plum',
+    swatch: '#D946EF',
+    vars: {
+      '--rgb-bg-primary': '12 3 15',
+      '--rgb-bg-secondary': '68 14 78',
+      '--rgb-surface-dark': '28 8 34',
+      '--rgb-surface-elevated': '42 12 52',
+      '--rgb-surface-mid': '78 22 92',
+      '--rgb-card-hover': '52 16 62',
+      '--rgb-text-main': '253 244 255',
+      '--rgb-text-body': '240 212 246',
+      '--rgb-text-muted': '208 164 220',
+      '--rgb-accent': '217 70 239',
+      '--rgb-jade': '162 28 175',
+      '--rgb-mint': '245 208 254',
+      '--rgb-mid': '134 25 143',
+      '--rgb-on-accent': '26 4 32',
+      '--rgb-aurora-top': '245 208 254',
+      '--rgb-aurora-glow': '217 70 239'
+    }
+  },
+  {
+    id: 'rose-gold',
+    name: 'Rose Gold',
+    swatch: '#F4A29E',
+    vars: {
+      '--rgb-bg-primary': '16 7 7',
+      '--rgb-bg-secondary': '76 32 30',
+      '--rgb-surface-dark': '34 14 14',
+      '--rgb-surface-elevated': '50 22 21',
+      '--rgb-surface-mid': '88 38 36',
+      '--rgb-card-hover': '60 26 24',
+      '--rgb-text-main': '255 245 244',
+      '--rgb-text-body': '246 222 220',
+      '--rgb-text-muted': '216 174 172',
+      '--rgb-accent': '244 162 158',
+      '--rgb-jade': '217 119 112',
+      '--rgb-mint': '253 226 223',
+      '--rgb-mid': '168 78 72',
+      '--rgb-on-accent': '32 10 10',
+      '--rgb-aurora-top': '253 226 223',
+      '--rgb-aurora-glow': '244 162 158'
+    }
+  },
+  {
+    id: 'burgundy-wine',
+    name: 'Burgundy',
+    swatch: '#E11D48',
+    vars: {
+      '--rgb-bg-primary': '16 3 6',
+      '--rgb-bg-secondary': '80 12 30',
+      '--rgb-surface-dark': '34 7 14',
+      '--rgb-surface-elevated': '52 10 22',
+      '--rgb-surface-mid': '92 18 40',
+      '--rgb-card-hover': '62 14 28',
+      '--rgb-text-main': '255 241 243',
+      '--rgb-text-body': '246 214 220',
+      '--rgb-text-muted': '216 164 176',
+      '--rgb-accent': '225 29 72',
+      '--rgb-jade': '159 18 57',
+      '--rgb-mint': '253 164 175',
+      '--rgb-mid': '136 19 55',
+      '--rgb-on-accent': '255 245 247',
+      '--rgb-aurora-top': '253 164 175',
+      '--rgb-aurora-glow': '225 29 72'
+    }
+  },
+  {
+    id: 'copper-bronze',
+    name: 'Copper',
+    swatch: '#EA8C55',
+    vars: {
+      '--rgb-bg-primary': '16 7 3',
+      '--rgb-bg-secondary': '78 34 14',
+      '--rgb-surface-dark': '34 15 7',
+      '--rgb-surface-elevated': '50 22 10',
+      '--rgb-surface-mid': '88 40 18',
+      '--rgb-card-hover': '60 28 12',
+      '--rgb-text-main': '255 247 240',
+      '--rgb-text-body': '246 224 206',
+      '--rgb-text-muted': '216 178 150',
+      '--rgb-accent': '234 140 85',
+      '--rgb-jade': '194 89 43',
+      '--rgb-mint': '254 215 170',
+      '--rgb-mid': '154 52 18',
+      '--rgb-on-accent': '32 12 4',
+      '--rgb-aurora-top': '254 215 170',
+      '--rgb-aurora-glow': '234 140 85'
+    }
+  },
+  {
+    id: 'warm-bronze',
+    name: 'Antique Bronze',
+    swatch: '#D4A373',
+    vars: {
+      '--rgb-bg-primary': '13 9 4',
+      '--rgb-bg-secondary': '68 46 22',
+      '--rgb-surface-dark': '28 20 10',
+      '--rgb-surface-elevated': '42 30 16',
+      '--rgb-surface-mid': '78 56 28',
+      '--rgb-card-hover': '52 38 20',
+      '--rgb-text-main': '254 250 240',
+      '--rgb-text-body': '242 230 208',
+      '--rgb-text-muted': '208 186 154',
+      '--rgb-accent': '212 163 115',
+      '--rgb-jade': '166 124 82',
+      '--rgb-mint': '250 237 205',
+      '--rgb-mid': '138 98 58',
+      '--rgb-on-accent': '26 16 6',
+      '--rgb-aurora-top': '250 237 205',
+      '--rgb-aurora-glow': '212 163 115'
+    }
+  },
+  {
+    id: 'obsidian-pearl',
+    name: 'Obsidian Pearl',
+    swatch: '#E2DFD7',
+    vars: {
+      '--rgb-bg-primary': '9 9 8',
+      '--rgb-bg-secondary': '44 42 38',
+      '--rgb-surface-dark': '18 18 16',
+      '--rgb-surface-elevated': '28 27 25',
+      '--rgb-surface-mid': '58 56 52',
+      '--rgb-card-hover': '36 35 32',
+      '--rgb-text-main': '250 248 245',
+      '--rgb-text-body': '224 220 212',
+      '--rgb-text-muted': '168 162 154',
+      '--rgb-accent': '226 223 215',
+      '--rgb-jade': '168 162 158',
+      '--rgb-mint': '250 248 245',
+      '--rgb-mid': '102 98 92',
+      '--rgb-on-accent': '16 15 14',
+      '--rgb-aurora-top': '250 248 245',
+      '--rgb-aurora-glow': '188 182 172'
+    }
+  }
+];
+
+function applyPortfolioTheme(themeId) {
+  const theme = PORTFOLIO_THEMES.find(t => t.id === themeId) || PORTFOLIO_THEMES[0];
+  const rootStyle = document.documentElement.style;
+  Object.entries(theme.vars).forEach(([prop, val]) => {
+    rootStyle.setProperty(prop, val);
+  });
+  document.documentElement.setAttribute('data-theme', theme.id);
+  try {
+    localStorage.setItem('portfolio-theme', theme.id);
+  } catch (_) {}
+  return theme;
+}
+
+function initThemeSwitcher() {
+  const panel = document.getElementById('themePickerPanel');
+  const grid = document.getElementById('themePickerGrid');
+  const desktopBtn = document.getElementById('themeSwitcherBtn');
+  const mobileBtn = document.getElementById('mobileThemeSwitcherBtn');
+  const closeBtn = document.getElementById('closeThemePickerBtn');
+
+  let savedThemeId = 'emerald';
+  try {
+    savedThemeId = localStorage.getItem('portfolio-theme') || 'emerald';
+  } catch (_) {}
+
+  let activeTheme = applyPortfolioTheme(savedThemeId);
+
+  if (!panel || !grid) return;
+
+  function renderSwatches() {
+    grid.innerHTML = PORTFOLIO_THEMES.map(theme => {
+      const isActive = theme.id === activeTheme.id;
+      const bgRgb = theme.vars['--rgb-surface-elevated'];
+      return `
+        <button
+          type="button"
+          data-theme-id="${theme.id}"
+          class="group flex flex-col items-center gap-1.5 p-2 rounded-xl border text-center transition-colors ${
+            isActive
+              ? 'border-theme-accent bg-theme-accent/15'
+              : 'border-theme-accent/20 bg-theme-surface/70 hover:border-theme-accent/60'
+          }"
+          aria-pressed="${isActive}"
+        >
+          <span
+            class="w-9 h-9 rounded-full border-2 flex items-center justify-center shadow-sm"
+            style="background: linear-gradient(135deg, rgb(${bgRgb}) 0%, ${theme.swatch} 100%); border-color: ${theme.swatch};"
+          >
+            ${isActive ? '<span class="text-xs font-black" style="color: rgb(' + theme.vars['--rgb-on-accent'] + ');">✓</span>' : ''}
+          </span>
+          <span class="text-[11px] font-bold leading-tight text-theme-main">${theme.name}</span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  renderSwatches();
+
+  function setExpanded(expanded) {
+    if (desktopBtn) desktopBtn.setAttribute('aria-expanded', String(expanded));
+    if (mobileBtn) mobileBtn.setAttribute('aria-expanded', String(expanded));
+  }
+
+  function togglePanel(e) {
+    if (e) e.stopPropagation();
+    const isHidden = panel.classList.contains('hidden');
+    if (isHidden) {
+      const mobileDropdown = document.getElementById('mobileMathDropdown');
+      if (mobileDropdown) mobileDropdown.classList.add('hidden');
+      panel.classList.remove('hidden');
+      setExpanded(true);
+    } else {
+      panel.classList.add('hidden');
+      setExpanded(false);
+    }
+  }
+
+  function closePanel() {
+    if (!panel.classList.contains('hidden')) {
+      panel.classList.add('hidden');
+      setExpanded(false);
+    }
+  }
+
+  if (desktopBtn) desktopBtn.addEventListener('click', togglePanel);
+  if (mobileBtn) mobileBtn.addEventListener('click', togglePanel);
+  if (closeBtn) closeBtn.addEventListener('click', closePanel);
+
+  grid.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-theme-id]');
+    if (!btn) return;
+    const themeId = btn.getAttribute('data-theme-id');
+    activeTheme = applyPortfolioTheme(themeId);
+    renderSwatches();
+  });
+
+  document.addEventListener('click', (e) => {
+    const clickedTrigger =
+      (desktopBtn && desktopBtn.contains(e.target)) ||
+      (mobileBtn && mobileBtn.contains(e.target));
+    if (!panel.contains(e.target) && !clickedTrigger) {
+      closePanel();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePanel();
   });
 }
