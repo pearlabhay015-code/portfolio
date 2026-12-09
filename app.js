@@ -103,6 +103,22 @@ function initSlidingNav() {
   }
 
   let isHoveringNav = false;
+  const cachedNavMetrics = new Map();
+
+  function cacheNavMetrics() {
+    if (isMobileViewport()) return;
+    const wrapperRect = wrapper.getBoundingClientRect();
+    navLinks.forEach(link => {
+      const linkRect = link.getBoundingClientRect();
+      cachedNavMetrics.set(link, {
+        left: linkRect.left - wrapperRect.left,
+        width: linkRect.width
+      });
+    });
+  }
+
+  window.addEventListener('resize', cacheNavMetrics, { passive: true });
+  cacheNavMetrics();
 
   function moveBoxTo(link) {
     if (!link) {
@@ -110,14 +126,15 @@ function initSlidingNav() {
       navLinks.forEach(l => l.classList.remove('covered'));
       return;
     }
-    const wrapperRect = wrapper.getBoundingClientRect();
-    const linkRect = link.getBoundingClientRect();
+    let metrics = cachedNavMetrics.get(link);
+    if (!metrics || metrics.width === 0) {
+      cacheNavMetrics();
+      metrics = cachedNavMetrics.get(link);
+    }
+    if (!metrics) return;
 
-    const leftOffset = linkRect.left - wrapperRect.left;
-    const width = linkRect.width;
-
-    slidingBox.style.transform = `translateX(${leftOffset}px)`;
-    slidingBox.style.width = `${width}px`;
+    slidingBox.style.transform = `translateX(${metrics.left}px)`;
+    slidingBox.style.width = `${metrics.width}px`;
     slidingBox.style.opacity = '1';
 
     // ONLY the link currently under the sliding box turns dark slate (.covered)
@@ -301,8 +318,9 @@ function initPublicationsFilter() {
    -------------------------------------------------------------------------- */
 function initSmoothScroll() {
   const links = document.querySelectorAll('a[href^="#"]');
-  const sections = document.querySelectorAll('section[id]');
+  const sections = Array.from(document.querySelectorAll('section[id]'));
   const navLinks = document.querySelectorAll('.nav-link');
+  const navWrapper = document.querySelector('.nav-links-wrapper');
 
   links.forEach(link => {
     link.addEventListener('click', function (e) {
@@ -316,32 +334,45 @@ function initSmoothScroll() {
     });
   });
 
+  let sectionBounds = [];
+  function cacheSectionBounds() {
+    sectionBounds = sections.map(sec => ({
+      id: sec.getAttribute('id'),
+      top: sec.offsetTop - 120,
+      bottom: sec.offsetTop - 120 + sec.offsetHeight
+    }));
+  }
+  cacheSectionBounds();
+  window.addEventListener('resize', cacheSectionBounds, { passive: true });
+  window.addEventListener('load', cacheSectionBounds, { passive: true });
+
+  let lastActiveId = null;
   let scrollTicking = false;
   window.addEventListener('scroll', () => {
     if (isMobileViewport() || scrollTicking) return;
     scrollTicking = true;
     window.requestAnimationFrame(() => {
-      let current = '';
       const y = window.scrollY;
-      sections.forEach(sec => {
-        const top = sec.offsetTop - 120;
-        if (y >= top && y < top + sec.offsetHeight) {
-          current = sec.getAttribute('id');
+      let current = '';
+      for (let i = 0; i < sectionBounds.length; i++) {
+        const s = sectionBounds[i];
+        if (y >= s.top && y < s.bottom) {
+          current = s.id;
+          break;
         }
-      });
+      }
 
-      const navWrapper = document.querySelector('.nav-links-wrapper');
-      const isDesktopNavVisible = navWrapper && !navWrapper.classList.contains('force-hide-desktop-links');
-
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-          link.classList.add('active');
-          if (isDesktopNavVisible && window.updateNavSlidingBoxOnScroll) {
+      if (current !== lastActiveId) {
+        lastActiveId = current;
+        const isDesktopNavVisible = navWrapper && !navWrapper.classList.contains('force-hide-desktop-links');
+        navLinks.forEach(link => {
+          const isMatch = link.getAttribute('href') === `#${current}`;
+          link.classList.toggle('active', isMatch);
+          if (isMatch && isDesktopNavVisible && window.updateNavSlidingBoxOnScroll) {
             window.updateNavSlidingBoxOnScroll(link);
           }
-        }
-      });
+        });
+      }
       scrollTicking = false;
     });
   }, { passive: true });
@@ -354,12 +385,20 @@ function initScrollTop() {
   const btn = document.getElementById('scrollTopBtn');
   if (!btn) return;
 
+  let isVisible = false;
+  let scrollTicking = false;
+
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 300) {
-      btn.classList.add('visible');
-    } else {
-      btn.classList.remove('visible');
-    }
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(() => {
+      const shouldShow = window.scrollY > 300;
+      if (shouldShow !== isVisible) {
+        isVisible = shouldShow;
+        btn.classList.toggle('visible', isVisible);
+      }
+      scrollTicking = false;
+    });
   }, { passive: true });
 
   btn.addEventListener('click', () => {
@@ -473,11 +512,17 @@ function initScrollResponses() {
 
   let lastScrollY = window.scrollY || 0;
   let scrollTicking = false;
+  let cachedDocHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+  function updateDocHeight() {
+    cachedDocHeight = document.documentElement.scrollHeight - window.innerHeight;
+  }
+  window.addEventListener('resize', updateDocHeight, { passive: true });
+  window.addEventListener('load', updateDocHeight, { passive: true });
 
   function updateScrollState() {
     const currentY = window.scrollY || 0;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? Math.min(Math.max(currentY / docHeight, 0), 1) : 0;
+    const progress = cachedDocHeight > 0 ? Math.min(Math.max(currentY / cachedDocHeight, 0), 1) : 0;
 
     if (progressBar) {
       progressBar.style.setProperty('--scroll-progress', progress.toFixed(4));
@@ -486,11 +531,6 @@ function initScrollResponses() {
     if (header && !isMobileViewport()) {
       if (currentY > 36) {
         header.classList.add('is-scrolled');
-      } else {
-        header.classList.remove('is-scrolled', 'scroll-dir-down', 'scroll-dir-up');
-      }
-
-      if (currentY > 36) {
         if (currentY > lastScrollY + 4) {
           header.classList.add('scroll-dir-down');
           header.classList.remove('scroll-dir-up');
@@ -498,6 +538,8 @@ function initScrollResponses() {
           header.classList.add('scroll-dir-up');
           header.classList.remove('scroll-dir-down');
         }
+      } else {
+        header.classList.remove('is-scrolled', 'scroll-dir-down', 'scroll-dir-up');
       }
     }
 
@@ -513,8 +555,8 @@ function initScrollResponses() {
   }, { passive: true });
   updateScrollState();
 
-  // Bidirectional Scroll Reveal (Desktop > 768px & Reduced Motion Respected)
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+  // Bidirectional Scroll Reveal (Desktop > 768px & Reduced Motion Respected; completely disabled on mobile)
+  if (prefersReducedMotion || isMobileViewport() || !('IntersectionObserver' in window)) return;
 
   const revealTargets = Array.from(
     document.querySelectorAll('main section h2, section h2, section .soft-card, section .pub-card')
@@ -1415,7 +1457,8 @@ const PORTFOLIO_THEMES = [
 ];
 
 function applyPortfolioTheme(themeId) {
-  const theme = PORTFOLIO_THEMES.find(t => t.id === themeId) || PORTFOLIO_THEMES[0];
+  const defaultTheme = PORTFOLIO_THEMES.find(t => t.id === 'copper-bronze') || PORTFOLIO_THEMES[0];
+  const theme = PORTFOLIO_THEMES.find(t => t.id === themeId) || defaultTheme;
   const rootStyle = document.documentElement.style;
   Object.entries(theme.vars).forEach(([prop, val]) => {
     rootStyle.setProperty(prop, val);
@@ -1435,9 +1478,9 @@ function initThemeSwitcher() {
   const mobileBtn = document.getElementById('mobileThemeSwitcherBtn');
   const closeBtn = document.getElementById('closeThemePickerBtn');
 
-  let savedThemeId = 'emerald';
+  let savedThemeId = 'copper-bronze';
   try {
-    savedThemeId = localStorage.getItem('portfolio-theme') || 'emerald';
+    savedThemeId = localStorage.getItem('portfolio-theme') || 'copper-bronze';
   } catch (_) {}
 
   let activeTheme = applyPortfolioTheme(savedThemeId);
