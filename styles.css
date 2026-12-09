@@ -1000,3 +1000,67 @@ body.math-grid-bg-soft::before {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   Light Theme Mode Refinements (Soft Frosted Glass, Crisp Ink & Airy Shadows)
+   ========================================================================== */
+[data-theme-mode="light"] body.math-grid-bg-soft::before {
+  opacity: 0.48;
+}
+
+[data-theme-mode="light"] .nav-emerald-glass,
+[data-theme-mode="light"] header nav {
+  background:
+    radial-gradient(ellipse 60% 140% at 12% 0%, rgb(var(--rgb-accent) / 0.14) 0%, transparent 60%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.90) 0%, rgb(var(--rgb-surface-dark) / 0.92) 100%);
+  border-color: rgb(var(--rgb-accent) / 0.35);
+  box-shadow: 0 8px 28px rgb(var(--rgb-accent) / 0.10), 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme-mode="light"] header.is-scrolled nav {
+  box-shadow: 0 10px 30px rgb(var(--rgb-accent) / 0.14), 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme-mode="light"] .soft-card,
+[data-theme-mode="light"] .pub-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgb(var(--rgb-surface-dark) / 0.86) 68%, rgb(var(--rgb-surface-elevated) / 0.88) 100%) !important;
+  border-color: rgb(var(--rgb-accent) / 0.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 10px 28px rgb(var(--rgb-accent) / 0.08), 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme-mode="light"] .soft-card:hover,
+[data-theme-mode="light"] .pub-card:hover {
+  box-shadow: 0 16px 36px rgb(var(--rgb-accent) / 0.14), 0 4px 12px rgba(15, 23, 42, 0.07);
+}
+
+[data-theme-mode="light"] .btn-publications-purple {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgb(var(--rgb-surface-elevated)) 100%) !important;
+  color: var(--text-main) !important;
+  box-shadow: 0 6px 18px rgb(var(--rgb-accent) / 0.10), 0 2px 6px rgba(15, 23, 42, 0.06) !important;
+}
+
+[data-theme-mode="light"] .orbit-badge {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgb(var(--rgb-surface-elevated) / 0.96) 100%);
+  box-shadow: 0 8px 22px rgb(var(--rgb-accent) / 0.14), 0 2px 8px rgba(15, 23, 42, 0.07);
+}
+
+[data-theme-mode="light"] .orbit-badge-title {
+  color: var(--accent-mid);
+}
+
+[data-theme-mode="light"] .hero-center-portrait {
+  box-shadow: 0 0 0 10px rgb(var(--rgb-accent) / 0.12), 0 18px 40px rgb(var(--rgb-accent) / 0.18), 0 8px 20px rgba(15, 23, 42, 0.10);
+}
+
+[data-theme-mode="light"] .backdrop-word {
+  color: rgb(var(--rgb-accent) / 0.14);
+}
+
+[data-theme-mode="light"] ::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+[data-theme-mode="light"] #sandboxOutput,
+[data-theme-mode="light"] #sandboxOutput * {
+  color: var(--text-main);
+}
