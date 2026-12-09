@@ -203,7 +203,7 @@ header.is-scrolled.scroll-dir-down nav {
     --orbit-size: 460px;
     --orbit-radius: 184px;
     --portrait-size: 240px;
-    --backdrop-gap: 16px;
+    --backdrop-gap: 0px;
   }
 }
 
@@ -212,7 +212,7 @@ header.is-scrolled.scroll-dir-down nav {
     --orbit-size: 560px;
     --orbit-radius: 224px;
     --portrait-size: 300px;
-    --backdrop-gap: 22px;
+    --backdrop-gap: 8px;
   }
 }
 
@@ -230,7 +230,7 @@ header.is-scrolled.scroll-dir-down nav {
   transform: translateY(-50%);
   white-space: nowrap;
   font-family: var(--font-serif);
-  font-size: clamp(0.68rem, 3.1vw, 0.95rem);
+  font-size: clamp(0.6rem, calc(11.5vw - 22.7px), 1.35rem);
   font-weight: 500;
   letter-spacing: 0.02em;
   line-height: 1;
@@ -250,13 +250,13 @@ header.is-scrolled.scroll-dir-down nav {
 
 @media (min-width: 420px) {
   .backdrop-word {
-    font-size: clamp(0.95rem, 3.6vw, 1.35rem);
+    font-size: clamp(1rem, calc(11vw - 28.7px), 1.6rem);
   }
 }
 
 @media (min-width: 640px) {
   .backdrop-word {
-    font-size: clamp(1.85rem, 5vw, 3.2rem);
+    font-size: clamp(2rem, 5vw, 3.2rem);
     letter-spacing: 0.03em;
   }
   .backdrop-word:first-child {
@@ -319,7 +319,7 @@ header.is-scrolled.scroll-dir-down nav {
   align-items: center;
   text-align: center;
   white-space: nowrap;
-  padding: 0.35rem 0.65rem;
+  padding: 0.18rem 0.32rem;
   border-radius: 0.625rem;
   background: linear-gradient(135deg, rgb(var(--rgb-surface-elevated) / 0.92) 0%, rgb(var(--rgb-surface-dark) / 0.96) 100%);
   border: 1px solid rgb(var(--rgb-accent) / 0.52);
@@ -329,14 +329,14 @@ header.is-scrolled.scroll-dir-down nav {
 }
 
 .orbit-badge-title {
-  font-size: 0.72rem;
+  font-size: 0.6rem;
   font-weight: 600;
   color: var(--accent-mint);
   line-height: 1.15;
 }
 
 .orbit-badge-sub {
-  font-size: 0.62rem;
+  font-size: 0.5rem;
   font-weight: 500;
   color: var(--text-body);
   line-height: 1.15;
