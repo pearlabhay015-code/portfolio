@@ -719,11 +719,50 @@ body.math-grid-bg-soft::before {
 
 /* ==========================================================================
    Mobile Screen Motion & Screen Jitter Removal
-   (Keeps circular scroll-orbital achievements responsive without layout jitter)
+   (Disables animations, transitions, and heavy blur filters for smooth mobile scroll)
    ========================================================================== */
 @media (max-width: 768px) {
+  html,
+  body {
+    scroll-behavior: auto !important;
+  }
+
   .math-grid-bg-soft {
     background-attachment: scroll;
+  }
+
+  #scrollProgressBar {
+    transition: none !important;
+  }
+
+  .nav-emerald-glass,
+  header nav {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: rgba(5, 18, 14, 0.97) !important;
+    transition: none !important;
+  }
+
+  header.is-scrolled.scroll-dir-down nav {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .orbit-ring,
+  .orbit-badge {
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .orbit-badge {
+    transform: translate(-50%, -50%) rotate(calc(-1 * var(--base-angle))) !important;
+  }
+
+  .soft-card,
+  .pub-card {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: rgba(6, 22, 18, 0.94) !important;
   }
 
   html.sr-ready .sr-item,
@@ -738,14 +777,15 @@ body.math-grid-bg-soft::before {
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 
   .soft-card,
   .soft-card:hover,
+  .pub-card,
+  .pub-card:hover,
   .btn-vibrant-green,
   .btn-vibrant-green:hover,
   .btn-publications-purple,

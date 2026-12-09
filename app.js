@@ -15,7 +15,12 @@ document.addEventListener('DOMContentLoaded', () => {
   initSlidingNav();
   initMobileMenu();
   initScrollResponses();
+  initContactForm();
 });
+
+function isMobileViewport() {
+  return window.innerWidth <= 768;
+}
 
 /* --------------------------------------------------------------------------
    0. Dynamic Link Collision & Responsive Navigation Bar Engine
@@ -167,7 +172,10 @@ function initAchievementOrbit() {
   if (!orbitStage) return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) return;
+  if (prefersReducedMotion || isMobileViewport()) {
+    orbitStage.style.setProperty('--orbit-angle', '0deg');
+    return;
+  }
 
   let currentAngle = (window.scrollY || 0) * 0.55;
   let targetAngle = currentAngle;
@@ -269,14 +277,14 @@ function initSmoothScroll() {
       const target = document.querySelector(targetId);
       if (target) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.scrollIntoView({ behavior: isMobileViewport() ? 'auto' : 'smooth', block: 'start' });
       }
     });
   });
 
   let scrollTicking = false;
   window.addEventListener('scroll', () => {
-    if (scrollTicking) return;
+    if (isMobileViewport() || scrollTicking) return;
     scrollTicking = true;
     window.requestAnimationFrame(() => {
       let current = '';
@@ -288,11 +296,14 @@ function initSmoothScroll() {
         }
       });
 
+      const navWrapper = document.querySelector('.nav-links-wrapper');
+      const isDesktopNavVisible = navWrapper && !navWrapper.classList.contains('force-hide-desktop-links');
+
       navLinks.forEach(link => {
         link.classList.remove('active');
         if (link.getAttribute('href') === `#${current}`) {
           link.classList.add('active');
-          if (window.updateNavSlidingBoxOnScroll) {
+          if (isDesktopNavVisible && window.updateNavSlidingBoxOnScroll) {
             window.updateNavSlidingBoxOnScroll(link);
           }
         }
@@ -320,7 +331,7 @@ function initScrollTop() {
   btn.addEventListener('click', () => {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: isMobileViewport() ? 'auto' : 'smooth'
     });
   });
 }
@@ -438,7 +449,7 @@ function initScrollResponses() {
       progressBar.style.setProperty('--scroll-progress', progress.toFixed(4));
     }
 
-    if (header) {
+    if (header && !isMobileViewport()) {
       if (currentY > 36) {
         header.classList.add('is-scrolled');
       } else {
@@ -519,4 +530,101 @@ function initScrollResponses() {
   syncRevealMode();
   window.addEventListener('resize', syncRevealMode);
   revealTargets.forEach(el => observer.observe(el));
+}
+
+/* --------------------------------------------------------------------------
+   11. Direct Email Contact Form (FormSubmit AJAX + mailto fallback)
+   -------------------------------------------------------------------------- */
+function initContactForm() {
+  const form = document.getElementById('contactForm');
+  const statusEl = document.getElementById('contactFormStatus');
+  const submitBtn = document.getElementById('contactSubmitBtn');
+  if (!form || !statusEl || !submitBtn) return;
+
+  const RECIPIENT_EMAIL = 'Palash1991official@gmail.com';
+  const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
+
+  function showStatus(message, isError = false) {
+    statusEl.textContent = message;
+    statusEl.classList.remove(
+      'hidden',
+      'bg-[#0B261F]',
+      'border',
+      'border-[#2EE6B8]/40',
+      'text-[#7FE0C7]',
+      'bg-red-950/60',
+      'border-red-400/40',
+      'text-red-200'
+    );
+    if (isError) {
+      statusEl.classList.add('bg-red-950/60', 'border', 'border-red-400/40', 'text-red-200');
+    } else {
+      statusEl.classList.add('bg-[#0B261F]', 'border', 'border-[#2EE6B8]/40', 'text-[#7FE0C7]');
+    }
+  }
+
+  function openMailtoFallback(name, email, subject, message) {
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    const mailtoUrl = `mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoUrl;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const subject = document.getElementById('contactSubject').value.trim();
+    const message = document.getElementById('contactMessage').value.trim();
+
+    if (!name || !email || !subject || !message) {
+      showStatus('Please fill in all fields before sending.', true);
+      return;
+    }
+
+    if (window.location.protocol === 'file:') {
+      openMailtoFallback(name, email, subject, message);
+      showStatus(`Opening your email app to send directly to ${RECIPIENT_EMAIL}.`);
+      return;
+    }
+
+    const originalBtnText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
+
+    try {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          subject,
+          message,
+          _subject: `[Portfolio Contact] ${subject}`,
+          _replyto: email,
+          _template: 'table'
+        })
+      });
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'Unable to send message right now.');
+      }
+
+      form.reset();
+      showStatus(`Thank you, ${name}! Your message has been sent directly to Dr. Palash Sarkar (${RECIPIENT_EMAIL}).`);
+    } catch (err) {
+      openMailtoFallback(name, email, subject, message);
+      showStatus(`Direct web delivery failed (${err.message}). Opening your email client to send to ${RECIPIENT_EMAIL}.`, true);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+      submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+    }
+  });
 }

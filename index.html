@@ -1433,24 +1433,25 @@
         <!-- Contact Form Card -->
         <div class="lg:col-span-6 soft-card p-8 space-y-4">
           <h3 class="text-xl font-bold text-[#D6ECE6] ">Send a Message</h3>
-          <form onsubmit="event.preventDefault(); alert('Thank you for reaching out to Dr. Palash Sarkar! Your message has been sent successfully.');" class="space-y-4">
+          <form id="contactForm" class="space-y-4">
             <div>
-              <label class="text-xs text-[#D6ECE6] font-mono font-bold">Full Name</label>
-              <input type="text" required placeholder="e.g. Prof. Alan Turing" class="w-full mt-1 bg-[#061813]/80 border border-[#2EE6B8]/20 rounded-lg px-4 py-2.5 text-sm text-[#D6ECE6] focus:outline-none focus:border-[#0F3D36]">
+              <label for="contactName" class="text-xs text-[#D6ECE6] font-mono font-bold">Full Name</label>
+              <input id="contactName" name="name" type="text" required placeholder="e.g. Prof. Alan Turing" class="w-full mt-1 bg-[#061813]/80 border border-[#2EE6B8]/20 rounded-lg px-4 py-2.5 text-sm text-[#D6ECE6] focus:outline-none focus:border-[#0F3D36]">
             </div>
             <div>
-              <label class="text-xs text-[#D6ECE6] font-mono font-bold">Email Address</label>
-              <input type="email" required placeholder="name@institution.edu" class="w-full mt-1 bg-[#061813]/80 border border-[#2EE6B8]/20 rounded-lg px-4 py-2.5 text-sm text-[#D6ECE6] focus:outline-none focus:border-[#0F3D36]">
+              <label for="contactEmail" class="text-xs text-[#D6ECE6] font-mono font-bold">Email Address</label>
+              <input id="contactEmail" name="email" type="email" required placeholder="name@institution.edu" class="w-full mt-1 bg-[#061813]/80 border border-[#2EE6B8]/20 rounded-lg px-4 py-2.5 text-sm text-[#D6ECE6] focus:outline-none focus:border-[#0F3D36]">
             </div>
             <div>
-              <label class="text-xs text-[#D6ECE6] font-mono font-bold">Subject</label>
-              <input type="text" required placeholder="Research Collaboration / Lecture Invitation" class="w-full mt-1 bg-[#061813]/80 border border-[#2EE6B8]/20 rounded-lg px-4 py-2.5 text-sm text-[#D6ECE6] focus:outline-none focus:border-[#0F3D36]">
+              <label for="contactSubject" class="text-xs text-[#D6ECE6] font-mono font-bold">Subject</label>
+              <input id="contactSubject" name="subject" type="text" required placeholder="Research Collaboration / Lecture Invitation" class="w-full mt-1 bg-[#061813]/80 border border-[#2EE6B8]/20 rounded-lg px-4 py-2.5 text-sm text-[#D6ECE6] focus:outline-none focus:border-[#0F3D36]">
             </div>
             <div>
-              <label class="text-xs text-[#D6ECE6] font-mono font-bold">Message</label>
-              <textarea rows="4" required placeholder="Write your query or message details here..." class="w-full mt-1 bg-[#061813]/80 border border-[#2EE6B8]/20 rounded-lg px-4 py-2.5 text-sm text-[#D6ECE6] focus:outline-none focus:border-[#0F3D36]"></textarea>
+              <label for="contactMessage" class="text-xs text-[#D6ECE6] font-mono font-bold">Message</label>
+              <textarea id="contactMessage" name="message" rows="4" required placeholder="Write your query or message details here..." class="w-full mt-1 bg-[#061813]/80 border border-[#2EE6B8]/20 rounded-lg px-4 py-2.5 text-sm text-[#D6ECE6] focus:outline-none focus:border-[#0F3D36]"></textarea>
             </div>
-            <button type="submit" class="btn-vibrant-green w-full py-3.5 rounded-xl text-[#04120E] font-extrabold text-sm transition-colors">
+            <div id="contactFormStatus" class="hidden text-sm rounded-lg px-4 py-3" role="status" aria-live="polite"></div>
+            <button id="contactSubmitBtn" type="submit" class="btn-vibrant-green w-full py-3.5 rounded-xl text-[#04120E] font-extrabold text-sm transition-colors">
               Send Message
             </button>
           </form>
