@@ -75,8 +75,8 @@
 
 <!-- Navigation Bar (Light Purple Theme, Direct "Palash Sarkar" Home Link & Solid Dropdown Menu) -->
   <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-    <div class="max-w-[98%] xl:max-w-[1460px] mx-auto pt-2 sm:pt-2.5 px-2">
-      <nav class="nav-emerald-glass rounded-2xl px-4 sm:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-3 relative">
+    <div class="max-w-[98%] xl:max-w-[1460px] mx-auto pt-2 sm:pt-2.5 px-2 flex items-stretch gap-2.5">
+      <nav class="nav-emerald-glass rounded-2xl px-4 sm:px-8 py-2 sm:py-2.5 flex-1 min-w-0 flex items-center justify-between gap-3 relative">
         
         <!-- Brand Link with Precision Matrix [PS] Logo -->
         <a href="#hero" aria-label="Palash Sarkar home" class="flex items-center px-2 py-1 rounded-xl hover:bg-theme-jade/15 transition-colors flex-shrink-0">
@@ -100,38 +100,22 @@
         </div>
 
         <div class="desktop-cta-wrapper hidden md:flex items-center gap-2.5 flex-shrink-0">
-          <button id="themeSwitcherBtn" type="button" aria-label="Change color theme" aria-expanded="false" aria-controls="themePickerPanel" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-theme-jade/20 border border-theme-accent/45 text-theme-main font-sans font-semibold text-sm whitespace-nowrap hover:bg-theme-hover transition-colors">
-            <svg class="rounded-svg-icon w-4 h-4 text-theme-accent flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-           
-          </button>
           <a href="#contact" class="nav-get-in-touch-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl font-sans font-semibold text-sm whitespace-nowrap">
             <svg class="rounded-svg-icon w-4 h-4 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-6.5 18-4-7.5L3 9.5 21 3z"/></svg>
             <span>Get in Touch</span>
           </a>
         </div>
 
-        <!-- Mobile Controls: Themes + Hamburger Button -->
-        <div class="flex items-center gap-2 flex-shrink-0">
-          <button id="mobileThemeSwitcherBtn" type="button" aria-label="Change color theme" aria-expanded="false" aria-controls="themePickerPanel" class="md:hidden flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-theme-jade/20 border border-theme-accent/50 text-theme-main font-sans font-semibold text-sm hover:bg-theme-hover transition-colors shadow-sm">
-            <svg class="rounded-svg-icon w-4 h-4 text-theme-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-           
+        <!-- Mobile Controls (Inside Navbar Only When Hamburger Appears): Dark/Light Toggle + Hamburger -->
+        <div class="md:hidden flex items-center gap-2 flex-shrink-0">
+          <button id="mobileThemeToggleBtn" type="button" aria-label="Switch to light theme" title="Toggle dark / light theme" class="flex items-center justify-center p-2.5 rounded-xl bg-theme-jade/20 border border-theme-accent/50 text-theme-main hover:bg-theme-hover transition-colors shadow-sm">
+            <svg data-theme-icon="sun" class="hidden rounded-svg-icon w-4 h-4 text-theme-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg data-theme-icon="moon" class="rounded-svg-icon w-4 h-4 text-theme-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           </button>
-          <button id="mathHamburgerBtn" aria-label="Toggle navigation menu" class="md:hidden flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-theme-jade/20 border border-theme-accent/50 text-theme-main font-sans font-semibold text-sm hover:bg-theme-hover transition-colors shadow-sm">
+          <button id="mathHamburgerBtn" aria-label="Toggle navigation menu" class="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-theme-jade/20 border border-theme-accent/50 text-theme-main font-sans font-semibold text-sm hover:bg-theme-hover transition-colors shadow-sm">
             <svg class="rounded-svg-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
             <span class="tracking-wide">Menu</span>
           </button>
-        </div>
-
-        <!-- Theme Switcher Panel (16 Color Variations) -->
-        <div id="themePickerPanel" class="hidden absolute top-full right-0 left-0 sm:left-auto sm:w-[440px] mt-2.5 nav-emerald-glass rounded-2xl p-4 shadow-2xl z-50" role="dialog" aria-label="Portfolio color themes">
-          <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-theme-accent/20">
-            <div>
-              <h3 class="text-sm font-semibold text-theme-main">Portfolio Color Themes</h3>
-              <p class="text-xs text-theme-muted">Preview shades &amp; pick your favorite palette</p>
-            </div>
-            <button id="closeThemePickerBtn" type="button" aria-label="Close theme picker" class="w-8 h-8 rounded-lg bg-theme-elevated border border-theme-accent/30 text-theme-main flex items-center justify-center text-sm font-medium hover:border-theme-accent">✕</button>
-          </div>
-          <div id="themePickerGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-h-[60vh] overflow-y-auto pr-0.5"></div>
         </div>
 
         <!-- Clean Minimal Dropdown Menu (Works on Mobile & Tablet) -->
@@ -156,123 +140,115 @@
         </div>
 
       </nav>
+
+      <!-- Desktop Dark / Light Theme Toggle (Parallel to Navbar, Outside of It) -->
+      <button id="desktopThemeToggleBtn" type="button" aria-label="Switch to light theme" title="Toggle dark / light theme" class="hidden md:inline-flex items-center justify-center gap-2 nav-emerald-glass rounded-2xl px-4 text-theme-main font-sans font-semibold text-sm hover:border-theme-accent transition-colors flex-shrink-0 cursor-pointer">
+        <svg data-theme-icon="sun" class="hidden rounded-svg-icon w-4 h-4 text-theme-accent flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg data-theme-icon="moon" class="rounded-svg-icon w-4 h-4 text-theme-accent flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span data-theme-label>Light</span>
+      </button>
     </div>
   </header>
 
-  <!-- HERO SECTION (Centered Large Portrait + Scroll-Responsive Circular Achievements) -->
-  <section id="hero" class="relative pt-24 pb-16 md:pt-28 md:pb-20 overflow-hidden">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+  <!-- HERO SECTION (Editorial Split Layout with Prominent Portrait & Achievements Grid) -->
+  <section id="hero" class="relative pt-32 pb-14 md:pt-36 md:pb-20 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-      <!-- Centered Large Portrait with Circular Orbital Achievements -->
-      <div class="hero-orbit-wrapper relative mx-auto mb-8 sm:mb-10">
-        <div class="hero-orbit-stage" id="heroOrbitStage">
-          <!-- Giant Backdrop Name Equidistant from Outer Circle Ring -->
-          <div class="hero-backdrop-name" aria-hidden="true">
-            <span class="backdrop-word">PALASH</span>
-            <span class="backdrop-word">SARKAR</span>
-          </div>
+      <!-- Main Split Grid: Identity & Bio (Left) + Prominent Portrait Showcase (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-          <!-- Subtle Circular Orbit Path -->
-          <div class="orbit-track" aria-hidden="true"></div>
-
-          <!-- Rotating Achievement Ring (Responds to Scroll Up & Down) -->
-          <div class="orbit-ring" id="achievementOrbit">
-            <div class="orbit-node" style="--base-angle: -90deg;">
-              <div class="orbit-badge">
-                <span class="orbit-badge-title">IIT Patna Ph.D.</span>
-                <span class="orbit-badge-sub">Mathematics</span>
-              </div>
-            </div>
-            <div class="orbit-node" style="--base-angle: -30deg;">
-              <div class="orbit-badge">
-                <span class="orbit-badge-title">Univ. of Bergen</span>
-                <span class="orbit-badge-sub">Postdoc, Norway</span>
-              </div>
-            </div>
-            <div class="orbit-node" style="--base-angle: 30deg;">
-              <div class="orbit-badge">
-                <span class="orbit-badge-title">22+ Publications</span>
-                <span class="orbit-badge-sub">IEEE &amp; Springer</span>
-              </div>
-            </div>
-            <div class="orbit-node" style="--base-angle: 90deg;">
-              <div class="orbit-badge">
-                <span class="orbit-badge-title">Patent 492184</span>
-                <span class="orbit-badge-sub">Granted 2024</span>
-              </div>
-            </div>
-            <div class="orbit-node" style="--base-angle: 150deg;">
-              <div class="orbit-badge">
-                <span class="orbit-badge-title">Best Poster Award</span>
-                <span class="orbit-badge-sub">IIT Patna 2020</span>
-              </div>
-            </div>
-            <div class="orbit-node" style="--base-angle: 210deg;">
-              <div class="orbit-badge">
-                <span class="orbit-badge-title">Assistant Professor</span>
-                <span class="orbit-badge-sub">CUSB, Bihar</span>
-              </div>
+        <!-- Portrait Showcase (Top on Mobile, Right on Desktop) -->
+        <div class="order-1 lg:order-2 lg:col-span-5 flex flex-col items-center lg:items-end pt-4 sm:pt-6 lg:pt-0">
+          <div class="hero-portrait-showcase relative w-full max-w-[320px] sm:max-w-[370px] lg:max-w-[500px] xl:max-w-[520px]">
+            <!-- Clean Portrait Card (No Overlapping Badges or Text) -->
+            <div class="hero-portrait-card group">
+              <img
+                src="assets/palash_sarkar.jpg"
+                alt="Dr. Palash Sarkar"
+                fetchpriority="high"
+                decoding="async"
+                class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              >
+              <div class="hero-portrait-vignette" aria-hidden="true"></div>
             </div>
           </div>
 
-          <!-- Centerpiece Portrait of Dr. Palash Sarkar -->
-          <div class="hero-center-portrait group">
-            <img src="assets/palash_sarkar.jpg" alt="Dr. Palash Sarkar" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
+          <!-- Standalone Editorial Nameplate Below Portrait (Unobstructed) -->
+          <div class="hero-portrait-nameplate w-full max-w-[320px] sm:max-w-[370px] lg:max-w-[500px] xl:max-w-[520px] mt-5 flex items-center gap-3.5" aria-hidden="true">
+            <span class="h-px flex-1 bg-theme-accent/40"></span>
+            <span class="font-serif text-sm sm:text-base font-semibold tracking-[0.22em] uppercase text-theme-main whitespace-nowrap">PALASH SARKAR</span>
+            <span class="h-px flex-1 bg-theme-accent/40"></span>
+          </div>
+        </div>
+
+        <!-- Identity, Bio & CTAs (Bottom on Mobile, Left on Desktop) -->
+        <div class="order-2 lg:order-1 lg:col-span-7 text-center lg:text-left space-y-5">
+          <h1 class="text-4xl sm:text-5xl xl:text-6xl font-semibold tracking-tight text-theme-main leading-[1.08] font-serif">
+            Dr. Palash Sarkar
+            <span class="block mt-2.5 text-theme-main/90 text-2xl sm:text-3xl xl:text-[2.15rem] font-semibold leading-snug">Assistant Professor of Mathematics</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-theme-muted font-medium">
+            Ex-Postdoctoral Research Fellow (Univ. of Bergen, Norway)
+          </p>
+
+          <p class="text-base sm:text-lg text-theme-body leading-relaxed font-medium max-w-2xl mx-auto lg:mx-0">
+            Specializing in <strong>Combinatorics</strong>, <strong>Sequence &amp; Code Design for Wireless Communications</strong>, theoretical bounds on set size and correlation magnitude for codebooks, and analyzing polynomials including <strong>Boolean Functions and Bent Functions</strong> over rings and graphs for sequences.
+          </p>
+
+          <!-- Action CTAs -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#publications" class="btn-publications-purple px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl text-theme-main font-semibold text-base sm:text-lg flex items-center gap-2.5">
+              <svg class="rounded-svg-icon w-5 h-5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4z"/><path d="M10 4v7l2.5-1.8L15 11V4"/></svg>
+              <span>View All 22+ Publications</span>
+            </a>
+
+            <a href="#contact" class="btn-vibrant-green px-6 sm:px-7 py-3.5 sm:py-4 rounded-2xl text-theme-on-accent font-semibold text-base sm:text-lg flex items-center gap-2.5">
+              <svg class="rounded-svg-icon w-5 h-5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
+              <span>Contact Palash Sarkar</span>
+            </a>
           </div>
         </div>
 
       </div>
 
-      <!-- Centered Identity, Bold Borderless Text & Larger Apple Rounded Headings -->
-      <div class="max-w-3xl mx-auto space-y-5">
-        <p class="text-sm sm:text-base font-semibold tracking-wide uppercase text-theme-main">
-          Central University of South Bihar
-        </p>
-
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-theme-main leading-tight font-serif">
-          Dr. Palash Sarkar
-          <span class="block mt-2 text-theme-main text-2xl sm:text-3xl lg:text-4xl font-semibold">Assistant Professor of Mathematics</span>
-        </h1>
-
-        <p class="text-sm sm:text-base text-theme-body font-medium">
-          Ex-Postdoctoral Research Fellow (Univ. of Bergen, Norway)
-        </p>
-
-        <p class="text-lg sm:text-xl text-theme-body leading-relaxed font-medium">
-          Specializing in <strong>Combinatorics</strong>, <strong>Sequence &amp; Code Design for Wireless Communications</strong>, theoretical bounds on set size and correlation magnitude for codebooks, and analyzing polynomials including <strong>Boolean Functions and Bent Functions</strong> over rings and graphs for sequences.
-        </p>
-
-        <!-- Action CTAs -->
-        <div class="flex flex-wrap items-center justify-center gap-4 pt-3">
-          <a href="#publications" class="btn-publications-purple px-7 py-4 rounded-2xl text-theme-main font-semibold text-base sm:text-lg flex items-center gap-2.5">
-            <svg class="rounded-svg-icon w-5 h-5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3V4z"/><path d="M10 4v7l2.5-1.8L15 11V4"/></svg>
-            <span>View All 22+ Publications</span>
-          </a>
-
-          <a href="#contact" class="btn-vibrant-green px-7 py-4 rounded-2xl text-theme-on-accent font-semibold text-base sm:text-lg flex items-center gap-2.5">
-            <svg class="rounded-svg-icon w-5 h-5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
-            <span>Contact Palash Sarkar</span>
-          </a>
+      <!-- Key Achievements Strip (Separate from Portrait, Larger Typography) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+        <div class="soft-card p-5 text-left">
+          <div class="text-lg sm:text-xl font-semibold text-theme-main leading-snug">IIT Patna Ph.D.</div>
+          <div class="text-sm sm:text-base text-theme-body font-medium mt-1">Mathematics</div>
         </div>
+        <div class="soft-card p-5 text-left">
+          <div class="text-lg sm:text-xl font-semibold text-theme-main leading-snug">Univ. of Bergen</div>
+          <div class="text-sm sm:text-base text-theme-body font-medium mt-1">Postdoc, Norway</div>
+        </div>
+        <div class="soft-card p-5 text-left">
+          <div class="text-lg sm:text-xl font-semibold text-theme-main leading-snug">Patent 492184</div>
+          <div class="text-sm sm:text-base text-theme-body font-medium mt-1">Granted 2024</div>
+        </div>
+        <div class="soft-card p-5 text-left">
+          <div class="text-lg sm:text-xl font-semibold text-theme-main leading-snug">Best Poster Award</div>
+          <div class="text-sm sm:text-base text-theme-body font-medium mt-1">IIT Patna 2020</div>
+        </div>
+      </div>
 
-        <!-- Academic Metrics Stats Bar -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-10 mt-6 border-t border-theme-accent/20">
-          <div class="space-y-1">
-            <div class="text-3xl sm:text-4xl font-semibold text-theme-main">15</div>
-            <div class="text-xs sm:text-sm text-theme-body font-semibold uppercase tracking-wider">Journal Articles</div>
-          </div>
-          <div class="space-y-1">
-            <div class="text-3xl sm:text-4xl font-semibold text-theme-body">6</div>
-            <div class="text-xs sm:text-sm text-theme-body font-semibold uppercase tracking-wider">Conference Papers</div>
-          </div>
-          <div class="space-y-1">
-            <div class="text-3xl sm:text-4xl font-semibold text-theme-main">1 Patent</div>
-            <div class="text-xs sm:text-sm text-theme-body font-semibold uppercase tracking-wider">Published Patent</div>
-          </div>
-          <div class="space-y-1">
-            <div class="text-3xl sm:text-4xl font-semibold text-theme-body">5 Awards</div>
-            <div class="text-xs sm:text-sm text-theme-body font-semibold uppercase tracking-wider">NET/GATE/JAM/Reviewer</div>
-          </div>
+      <!-- Academic Metrics Stats Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-10 mt-10 border-t border-theme-accent/20 text-center">
+        <div class="space-y-1">
+          <div class="text-3xl sm:text-4xl font-semibold text-theme-main">15</div>
+          <div class="text-xs sm:text-sm text-theme-body font-semibold uppercase tracking-wider">Journal Articles</div>
+        </div>
+        <div class="space-y-1">
+          <div class="text-3xl sm:text-4xl font-semibold text-theme-body">6</div>
+          <div class="text-xs sm:text-sm text-theme-body font-semibold uppercase tracking-wider">Conference Papers</div>
+        </div>
+        <div class="space-y-1">
+          <div class="text-3xl sm:text-4xl font-semibold text-theme-main">1 Patent</div>
+          <div class="text-xs sm:text-sm text-theme-body font-semibold uppercase tracking-wider">Published Patent</div>
+        </div>
+        <div class="space-y-1">
+          <div class="text-3xl sm:text-4xl font-semibold text-theme-body">5 Awards</div>
+          <div class="text-xs sm:text-sm text-theme-body font-semibold uppercase tracking-wider">NET/GATE/JAM/Reviewer</div>
         </div>
       </div>
 
@@ -300,76 +276,84 @@
         
         <!-- Narrative -->
         <div class="lg:col-span-7 space-y-7">
-          <div class="soft-card p-6 space-y-4">
-            <h3 class="text-xl sm:text-2xl font-medium text-theme-body flex items-center gap-2 ">
+          <div class="soft-card p-6 sm:p-7 space-y-5">
+            <h3 class="text-xl sm:text-2xl font-medium text-theme-body flex items-center gap-2.5 pb-3 border-b border-theme-accent/20">
               <svg class="rounded-svg-icon text-theme-main w-5 h-5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>
               <span>Core Research Interests</span>
             </h3>
             <p class="text-theme-body text-base leading-relaxed">
               Dr. Palash Sarkar's research focuses on <strong>Combinatorics</strong> and <strong>Sequence and Code Design for Wireless Communications</strong>. His theoretical work includes determining theoretical bounds on set size and correlation magnitude for codebooks, and analyzing algebraic polynomials, including <strong>Boolean functions and bent functions over rings and graphs for sequences</strong>.
             </p>
-            <div class="grid sm:grid-cols-2 gap-4 pt-2">
-              <div class="py-2 text-base font-normal text-theme-body">
-                <span class="font-medium text-theme-main block mb-1 text-base">Combinatorics & Sequences</span>
-                Theoretical bounds on set size, correlation magnitude, and graph-based sequence design.
+            <div class="grid sm:grid-cols-2 gap-4 pt-4 border-t border-theme-accent/15">
+              <div class="about-subcard p-4 rounded-xl bg-theme-surface/70 border border-theme-accent/20 space-y-1.5">
+                <span class="font-semibold text-theme-main block text-base">Combinatorics &amp; Sequences</span>
+                <p class="text-sm text-theme-body leading-relaxed">
+                  Theoretical bounds on set size, correlation magnitude, and graph-based sequence design.
+                </p>
               </div>
-              <div class="py-2 text-base font-normal text-theme-body">
-                <span class="font-medium text-theme-main block mb-1 text-base">Boolean & Bent Functions</span>
-                Bent functions over rings, pseudo-Boolean functions, and generalized Reed-Muller codes.
+              <div class="about-subcard p-4 rounded-xl bg-theme-surface/70 border border-theme-accent/20 space-y-1.5">
+                <span class="font-semibold text-theme-main block text-base">Boolean &amp; Bent Functions</span>
+                <p class="text-sm text-theme-body leading-relaxed">
+                  Bent functions over rings, pseudo-Boolean functions, and generalized Reed-Muller codes.
+                </p>
               </div>
-              <div class="py-2 text-base font-normal text-theme-body">
-                <span class="font-medium text-theme-main block mb-1 text-base">Wireless Codebooks</span>
-                ZCZ sequence sets, Complementary sets, low PMEPR OFDM, NOMA, and MC-CDMA signaling.
+              <div class="about-subcard p-4 rounded-xl bg-theme-surface/70 border border-theme-accent/20 space-y-1.5">
+                <span class="font-semibold text-theme-main block text-base">Wireless Codebooks</span>
+                <p class="text-sm text-theme-body leading-relaxed">
+                  ZCZ sequence sets, Complementary sets, low PMEPR OFDM, NOMA, and MC-CDMA signaling.
+                </p>
               </div>
-              <div class="py-2 text-base font-normal text-theme-body">
-                <span class="font-medium text-theme-main block mb-1 text-base">Algebraic Matrices</span>
-                Symmetric and Hermitian matrix analysis, additive characters, and polyphase code sets.
+              <div class="about-subcard p-4 rounded-xl bg-theme-surface/70 border border-theme-accent/20 space-y-1.5">
+                <span class="font-semibold text-theme-main block text-base">Algebraic Matrices</span>
+                <p class="text-sm text-theme-body leading-relaxed">
+                  Symmetric and Hermitian matrix analysis, additive characters, and polyphase code sets.
+                </p>
               </div>
             </div>
           </div>
 
           <!-- Recognition & Awards -->
-          <div class="soft-card p-6 space-y-4">
-            <h3 class="text-xl sm:text-2xl font-medium text-theme-body flex items-center gap-2 ">
+          <div class="soft-card p-6 sm:p-7 space-y-4">
+            <h3 class="text-xl sm:text-2xl font-medium text-theme-body flex items-center gap-2.5 pb-3 border-b border-theme-accent/20">
               <svg class="rounded-svg-icon text-theme-main w-5 h-5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M9 14l-1.5 6.5 4.5-2.2 4.5 2.2L15 14"/></svg>
-              <span>Professional Recognition & Awards</span>
+              <span>Professional Recognition &amp; Awards</span>
             </h3>
-            <div class="space-y-3">
-              <div class="flex items-start justify-between gap-4 py-3 border-b border-theme-accent/15 last:border-b-0">
-                <div>
-                  <h4 class="font-medium text-theme-body text-base ">Review Editor</h4>
+            <div class="divide-y divide-theme-accent/15">
+              <div class="flex items-start justify-between gap-4 py-3.5 first:pt-1 last:pb-1">
+                <div class="space-y-0.5">
+                  <h4 class="font-medium text-theme-body text-base">Review Editor</h4>
                   <p class="text-sm text-theme-body">Frontiers in Communications and Networks Journal</p>
                 </div>
                 <span class="text-sm text-theme-main font-semibold whitespace-nowrap">2020 – Present</span>
               </div>
 
-              <div class="flex items-start justify-between gap-4 py-3 border-b border-theme-accent/15 last:border-b-0">
-                <div>
-                  <h4 class="font-medium text-theme-body text-base ">Best Poster Award</h4>
+              <div class="flex items-start justify-between gap-4 py-3.5 first:pt-1 last:pb-1">
+                <div class="space-y-0.5">
+                  <h4 class="font-medium text-theme-body text-base">Best Poster Award</h4>
                   <p class="text-sm text-theme-body">Indian Institute of Technology (IIT) Patna</p>
                 </div>
                 <span class="text-sm text-theme-main font-semibold whitespace-nowrap">2020</span>
               </div>
 
-              <div class="flex items-start justify-between gap-4 py-3 border-b border-theme-accent/15 last:border-b-0">
-                <div>
-                  <h4 class="font-medium text-theme-body text-base ">Qualified CSIR-NET Examination</h4>
+              <div class="flex items-start justify-between gap-4 py-3.5 first:pt-1 last:pb-1">
+                <div class="space-y-0.5">
+                  <h4 class="font-medium text-theme-body text-base">Qualified CSIR-NET Examination</h4>
                   <p class="text-sm text-theme-body">Mathematical Science — CSIR, Govt. of India</p>
                 </div>
                 <span class="text-sm text-theme-body font-semibold whitespace-nowrap">2016</span>
               </div>
 
-              <div class="flex items-start justify-between gap-4 py-3 border-b border-theme-accent/15 last:border-b-0">
-                <div>
-                  <h4 class="font-medium text-theme-body text-base ">Qualified GATE Examination</h4>
+              <div class="flex items-start justify-between gap-4 py-3.5 first:pt-1 last:pb-1">
+                <div class="space-y-0.5">
+                  <h4 class="font-medium text-theme-body text-base">Qualified GATE Examination</h4>
                   <p class="text-sm text-theme-body">Mathematical Science — MHRD, Govt. of India</p>
                 </div>
                 <span class="text-sm text-theme-body font-semibold whitespace-nowrap">2015</span>
               </div>
 
-              <div class="flex items-start justify-between gap-4 py-3 border-b border-theme-accent/15 last:border-b-0">
-                <div>
-                  <h4 class="font-medium text-theme-body text-base ">Qualified JAM Examination</h4>
+              <div class="flex items-start justify-between gap-4 py-3.5 first:pt-1 last:pb-1">
+                <div class="space-y-0.5">
+                  <h4 class="font-medium text-theme-body text-base">Qualified JAM Examination</h4>
                   <p class="text-sm text-theme-body">Mathematical Science — MHRD, Govt. of India</p>
                 </div>
                 <span class="text-sm text-theme-body font-semibold whitespace-nowrap">2013</span>
@@ -380,51 +364,63 @@
 
         <!-- Skills & Contact Card -->
         <div class="lg:col-span-5 space-y-7">
-          <div class="soft-card p-6 space-y-4">
-            <h3 class="text-lg sm:text-xl font-medium text-theme-body flex items-center gap-2 ">
+          <div class="soft-card p-6 sm:p-7 space-y-4">
+            <h3 class="text-lg sm:text-xl font-medium text-theme-body flex items-center gap-2.5 pb-3 border-b border-theme-accent/20">
               <svg class="rounded-svg-icon text-theme-main w-5 h-5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.2 2.2-2.5-.5-.5-2.5 2.2-2.2z"/></svg>
-              <span>Technical Skills & Packages</span>
+              <span>Technical Skills &amp; Packages</span>
             </h3>
             
-            <div class="space-y-4 text-sm">
-              <div>
-                <span class="text-theme-body font-mono block mb-1 font-medium">PROGRAMMING LANGUAGES:</span>
+            <div class="divide-y divide-theme-accent/15">
+              <div class="py-3.5 first:pt-1 last:pb-1">
+                <span class="text-xs text-theme-muted font-mono uppercase tracking-wider block mb-2.5 font-semibold">Programming Languages</span>
                 <div class="flex flex-wrap gap-2">
-                  <span class="text-base text-theme-main font-semibold pr-3">C</span>
-                  <span class="text-base text-theme-main font-semibold pr-3">MATLAB</span>
-                  <span class="text-base text-theme-main font-semibold pr-3">C++</span>
+                  <span class="px-3.5 py-1.5 rounded-lg bg-theme-surface/75 border border-theme-accent/25 text-sm text-theme-main font-semibold">C</span>
+                  <span class="px-3.5 py-1.5 rounded-lg bg-theme-surface/75 border border-theme-accent/25 text-sm text-theme-main font-semibold">MATLAB</span>
+                  <span class="px-3.5 py-1.5 rounded-lg bg-theme-surface/75 border border-theme-accent/25 text-sm text-theme-main font-semibold">C++</span>
                 </div>
               </div>
 
-              <div>
-                <span class="text-theme-body font-mono block mb-1 font-medium">SOFTWARE PACKAGES & TOOLS:</span>
+              <div class="py-3.5 first:pt-1 last:pb-1">
+                <span class="text-xs text-theme-muted font-mono uppercase tracking-wider block mb-2.5 font-semibold">Software Packages &amp; Tools</span>
                 <div class="flex flex-wrap gap-2">
-                  <span class="text-base text-theme-body font-semibold pr-3">LaTeX</span>
-                  <span class="text-base text-theme-body font-semibold pr-3">MS Office</span>
+                  <span class="px-3.5 py-1.5 rounded-lg bg-theme-surface/75 border border-theme-accent/25 text-sm text-theme-body font-semibold">LaTeX</span>
+                  <span class="px-3.5 py-1.5 rounded-lg bg-theme-surface/75 border border-theme-accent/25 text-sm text-theme-body font-semibold">MS Office</span>
                 </div>
               </div>
 
-              <div>
-                <span class="text-theme-body font-mono block mb-1 font-medium">LANGUAGES SPOKEN & WRITTEN:</span>
+              <div class="py-3.5 first:pt-1 last:pb-1">
+                <span class="text-xs text-theme-muted font-mono uppercase tracking-wider block mb-2.5 font-semibold">Languages Spoken &amp; Written</span>
                 <div class="flex flex-wrap gap-2">
-                  <span class="text-base text-theme-body font-semibold pr-3">English</span>
-                  <span class="text-base text-theme-body font-semibold pr-3">Bengali</span>
-                  <span class="text-base text-theme-body font-semibold pr-3">Hindi</span>
+                  <span class="px-3.5 py-1.5 rounded-lg bg-theme-surface/75 border border-theme-accent/25 text-sm text-theme-body font-semibold">English</span>
+                  <span class="px-3.5 py-1.5 rounded-lg bg-theme-surface/75 border border-theme-accent/25 text-sm text-theme-body font-semibold">Bengali</span>
+                  <span class="px-3.5 py-1.5 rounded-lg bg-theme-surface/75 border border-theme-accent/25 text-sm text-theme-body font-semibold">Hindi</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="soft-card p-6 space-y-3">
-            <h3 class="text-lg sm:text-xl font-medium text-theme-body flex items-center gap-2 ">
+          <div class="soft-card p-6 sm:p-7 space-y-4">
+            <h3 class="text-lg sm:text-xl font-medium text-theme-body flex items-center gap-2.5 pb-3 border-b border-theme-accent/20">
               <svg class="rounded-svg-icon text-theme-main w-5 h-5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.8-1.3 2-2 2.5-2s1.7.7 2.5 2"/><path d="M14.5 10h3.5"/><path d="M14.5 14h3.5"/></svg>
               <span>Contact Information</span>
             </h3>
-            <div class="space-y-2 text-sm text-theme-body">
-              <p><strong class="text-theme-body font-mono">Address:</strong> West Bengal-743437, India</p>
-              <p><strong class="text-theme-body font-mono">Primary Email:</strong> <a href="mailto:Palash1991official@gmail.com" class="text-theme-main font-mono font-medium hover:underline">Palash1991official@gmail.com</a></p>
-              <p><strong class="text-theme-body font-mono">Official Email:</strong> <a href="mailto:palashsarkar@cusb.ac.in" class="text-theme-main font-mono font-medium hover:underline">palashsarkar@cusb.ac.in</a></p>
-              <p><strong class="text-theme-body font-mono">Mobile:</strong> <span class="font-mono text-theme-body font-medium">+91-8250451172</span></p>
+            <div class="divide-y divide-theme-accent/15">
+              <div class="py-2.5 first:pt-1 last:pb-1 space-y-0.5">
+                <span class="text-xs font-mono uppercase tracking-wider text-theme-muted block">Address</span>
+                <span class="text-sm text-theme-body font-medium block">West Bengal-743437, India</span>
+              </div>
+              <div class="py-2.5 first:pt-1 last:pb-1 space-y-0.5">
+                <span class="text-xs font-mono uppercase tracking-wider text-theme-muted block">Primary Email</span>
+                <a href="mailto:Palash1991official@gmail.com" class="text-sm text-theme-main font-mono font-medium hover:underline break-all">Palash1991official@gmail.com</a>
+              </div>
+              <div class="py-2.5 first:pt-1 last:pb-1 space-y-0.5">
+                <span class="text-xs font-mono uppercase tracking-wider text-theme-muted block">Official Email</span>
+                <a href="mailto:palashsarkar@cusb.ac.in" class="text-sm text-theme-main font-mono font-medium hover:underline break-all">palashsarkar@cusb.ac.in</a>
+              </div>
+              <div class="py-2.5 first:pt-1 last:pb-1 space-y-0.5">
+                <span class="text-xs font-mono uppercase tracking-wider text-theme-muted block">Mobile</span>
+                <span class="text-sm font-mono text-theme-body font-medium block">+91-8250451172</span>
+              </div>
             </div>
           </div>
         </div>
@@ -582,7 +578,7 @@
             <div class="p-3.5 rounded-xl bg-theme-surface/80 border border-theme-accent/20 space-y-1">
               <div class="flex items-center justify-between text-xs">
                 <span class="font-medium text-theme-main text-sm">Co-instructor</span>
-                <span class="font-mono text-theme-body font-medium">2024 (Spring)</span>
+                <span class="font-mono text-theme-body font-medium">2024</span>
               </div>
               <p class="text-base font-medium text-theme-body">Algebraic Coding (INF 243)</p>
               <p class="text-xs text-theme-body">University of Bergen, Norway</p>
@@ -591,7 +587,7 @@
             <div class="p-3.5 rounded-xl bg-theme-surface/80 border border-theme-accent/20 space-y-1">
               <div class="flex items-center justify-between text-xs">
                 <span class="font-medium text-theme-main text-sm">Guest Lecturer</span>
-                <span class="font-mono text-theme-body font-medium">2023 (Spring)</span>
+                <span class="font-mono text-theme-body font-medium">2023</span>
               </div>
               <p class="text-base font-medium text-theme-body">Reed-Muller Code</p>
               <p class="text-xs text-theme-body">University of Bergen, Norway</p>
@@ -600,7 +596,7 @@
             <div class="p-3.5 rounded-xl bg-theme-surface/80 border border-theme-accent/20 space-y-1">
               <div class="flex items-center justify-between text-xs">
                 <span class="font-medium text-theme-body text-sm">Teaching Assistant</span>
-                <span class="font-mono text-theme-body font-medium">2019 (Spring)</span>
+                <span class="font-mono text-theme-body font-medium">2019</span>
               </div>
               <p class="text-base font-medium text-theme-body">Linear Algebra and Ordinary Differential Equation (MA102)</p>
               <p class="text-xs text-theme-body">IIT Patna, India</p>
@@ -609,7 +605,7 @@
             <div class="p-3.5 rounded-xl bg-theme-surface/80 border border-theme-accent/20 space-y-1">
               <div class="flex items-center justify-between text-xs">
                 <span class="font-medium text-theme-body text-sm">Teaching Assistant</span>
-                <span class="font-mono text-theme-body font-medium">2017 (Autumn)</span>
+                <span class="font-mono text-theme-body font-medium">2017 </span>
               </div>
               <p class="text-base font-medium text-theme-body">Real Analysis and Calculus (MA101)</p>
               <p class="text-xs text-theme-body">IIT Patna, India</p>
@@ -618,7 +614,7 @@
             <div class="p-3.5 rounded-xl bg-theme-surface/80 border border-theme-accent/20 space-y-1">
               <div class="flex items-center justify-between text-xs">
                 <span class="font-medium text-theme-body text-sm">Teaching Assistant</span>
-                <span class="font-mono text-theme-body font-medium">2016 (Autumn)</span>
+                <span class="font-mono text-theme-body font-medium">2016 </span>
               </div>
               <p class="text-base font-medium text-theme-body">Real Analysis and Calculus (MA101)</p>
               <p class="text-xs text-theme-body">IIT Patna, India</p>
@@ -651,132 +647,114 @@
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
         
         <!-- Course 1: Linear Algebra -->
-        <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between">
+        <div class="soft-card soft-card-hover teaching-card p-0 space-y-0 flex flex-col justify-between">
           <div class="course-card-img-container">
             <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80" alt="Linear Algebra Matrix Transformations" class="course-card-img" loading="lazy" decoding="async">
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-theme-accent/40/40 text-xs font-mono font-medium backdrop-blur-sm">
-              Ax = λx
-            </span>
             <span class="absolute top-3 right-3 text-xs font-mono px-2.5 py-1 rounded bg-slate-900/80 text-slate-200 border border-slate-400/30 font-medium backdrop-blur-sm">Core</span>
           </div>
-          <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
-            <div class="space-y-2">
-              <h3 class="text-xl font-medium text-theme-body ">Linear Algebra</h3>
-              <p class="text-sm text-theme-body leading-relaxed font-normal">
+          <div class="teaching-card-body p-6 space-y-4 flex-grow flex flex-col justify-between">
+            <div class="space-y-3">
+              <h3 class="text-2xl font-semibold text-theme-body">Linear Algebra</h3>
+              <p class="teaching-card-topics text-base sm:text-[1.0625rem] text-theme-body leading-relaxed font-normal">
                 Vector spaces, linear transformations, inner product spaces, eigenvalues, eigenvectors, Hermitian matrices, and Singular Value Decomposition (SVD).
               </p>
             </div>
-            <div class="pt-3 border-t border-theme-accent/15 text-xs font-mono text-theme-main font-medium overflow-x-auto">
+            <div class="teaching-card-eq pt-3.5 border-t border-theme-accent/15 text-sm font-mono text-theme-main font-medium overflow-x-auto">
               Ax = λx &nbsp;|&nbsp; det(A - λI) = 0
             </div>
           </div>
         </div>
 
         <!-- Course 2: Real and Complex Analysis -->
-        <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between">
+        <div class="soft-card soft-card-hover teaching-card p-0 space-y-0 flex flex-col justify-between">
           <div class="course-card-img-container">
             <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="Real and Complex Analysis Geometry" class="course-card-img" loading="lazy" decoding="async">
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-theme-accent/40/40 text-xs font-mono font-medium backdrop-blur-sm">
-              ∫ f(z) dz
-            </span>
             <span class="absolute top-3 right-3 text-xs font-mono px-2.5 py-1 rounded bg-slate-900/80 text-slate-200 border border-slate-400/30 font-medium backdrop-blur-sm">Analysis</span>
           </div>
-          <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
-            <div class="space-y-2">
-              <h3 class="text-xl font-medium text-theme-body ">Real and Complex Analysis</h3>
-              <p class="text-sm text-theme-body leading-relaxed font-normal">
+          <div class="teaching-card-body p-6 space-y-4 flex-grow flex flex-col justify-between">
+            <div class="space-y-3">
+              <h3 class="text-2xl font-semibold text-theme-body">Real and Complex Analysis</h3>
+              <p class="teaching-card-topics text-base sm:text-[1.0625rem] text-theme-body leading-relaxed font-normal">
                 Metric spaces, sequences, series, Cauchy integral formula, residue theorem, analytic functions, and conformal mappings.
               </p>
             </div>
-            <div class="pt-3 border-t border-theme-accent/15 text-xs font-mono text-theme-main font-medium overflow-x-auto">
+            <div class="teaching-card-eq pt-3.5 border-t border-theme-accent/15 text-sm font-mono text-theme-main font-medium overflow-x-auto">
               ∮_C f(z) dz = 2πi ∑ Res(f, z_k)
             </div>
           </div>
         </div>
 
         <!-- Course 3: Calculus & Differential Equations -->
-        <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between">
+        <div class="soft-card soft-card-hover teaching-card p-0 space-y-0 flex flex-col justify-between">
           <div class="course-card-img-container">
             <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80" alt="Calculus & Differential Equations Waves" class="course-card-img" loading="lazy" decoding="async">
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-theme-accent/40/40 text-xs font-mono font-medium backdrop-blur-sm">
-              dy / dx
-            </span>
             <span class="absolute top-3 right-3 text-xs font-mono px-2.5 py-1 rounded bg-slate-900/80 text-slate-200 border border-slate-400/30 font-medium backdrop-blur-sm">Foundational</span>
           </div>
-          <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
-            <div class="space-y-2">
-              <h3 class="text-xl font-medium text-theme-body ">Calculus & Differential Equations</h3>
-              <p class="text-sm text-theme-body leading-relaxed font-normal">
+          <div class="teaching-card-body p-6 space-y-4 flex-grow flex flex-col justify-between">
+            <div class="space-y-3">
+              <h3 class="text-2xl font-semibold text-theme-body">Calculus & Differential Equations</h3>
+              <p class="teaching-card-topics text-base sm:text-[1.0625rem] text-theme-body leading-relaxed font-normal">
                 Multivariable calculus, partial differentiation, ordinary & partial differential equations, Fourier transforms, and boundary value problems.
               </p>
             </div>
-            <div class="pt-3 border-t border-theme-accent/15 text-xs font-mono text-theme-main font-medium overflow-x-auto">
+            <div class="teaching-card-eq pt-3.5 border-t border-theme-accent/15 text-sm font-mono text-theme-main font-medium overflow-x-auto">
               y'' + p(x)y' + q(x)y = 0
             </div>
           </div>
         </div>
 
         <!-- Course 4: Algebraic Coding -->
-        <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between">
+        <div class="soft-card soft-card-hover teaching-card p-0 space-y-0 flex flex-col justify-between">
           <div class="course-card-img-container">
             <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" alt="Algebraic Coding Theory Binary Parity" class="course-card-img" loading="lazy" decoding="async">
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-theme-accent/40/40 text-xs font-mono font-medium backdrop-blur-sm">
-              F_q^n Codes
-            </span>
             <span class="absolute top-3 right-3 text-xs font-mono px-2.5 py-1 rounded bg-slate-900/80 text-slate-200 border border-slate-400/30 font-medium backdrop-blur-sm">Specialized</span>
           </div>
-          <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
-            <div class="space-y-2">
-              <h3 class="text-xl font-medium text-theme-body ">Algebraic Coding</h3>
-              <p class="text-sm text-theme-body leading-relaxed font-normal">
+          <div class="teaching-card-body p-6 space-y-4 flex-grow flex flex-col justify-between">
+            <div class="space-y-3">
+              <h3 class="text-2xl font-semibold text-theme-body">Algebraic Coding</h3>
+              <p class="teaching-card-topics text-base sm:text-[1.0625rem] text-theme-body leading-relaxed font-normal">
                 Linear codes, generator/parity-check matrices, Hamming distance, cyclic codes, Reed-Solomon codes, and Golay codes.
               </p>
             </div>
-            <div class="pt-3 border-t border-theme-accent/15 text-xs font-mono text-theme-main font-medium overflow-x-auto">
+            <div class="teaching-card-eq pt-3.5 border-t border-theme-accent/15 text-sm font-mono text-theme-main font-medium overflow-x-auto">
               d_min ≥ n - k + 1 &nbsp;(Singleton Bound)
             </div>
           </div>
         </div>
 
         <!-- Course 5: Number Theory and Cryptography -->
-        <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between">
+        <div class="soft-card soft-card-hover teaching-card p-0 space-y-0 flex flex-col justify-between">
           <div class="course-card-img-container">
             <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" alt="Number Theory and Cryptography Security" class="course-card-img" loading="lazy" decoding="async">
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-theme-accent/40/40 text-xs font-mono font-medium backdrop-blur-sm">
-              a^p ≡ a (mod p)
-            </span>
             <span class="absolute top-3 right-3 text-xs font-mono px-2.5 py-1 rounded bg-slate-900/80 text-slate-200 border border-slate-400/30 font-medium backdrop-blur-sm">Security</span>
           </div>
-          <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
-            <div class="space-y-2">
-              <h3 class="text-xl font-medium text-theme-body ">Number Theory and Cryptography</h3>
-              <p class="text-sm text-theme-body leading-relaxed font-normal">
+          <div class="teaching-card-body p-6 space-y-4 flex-grow flex flex-col justify-between">
+            <div class="space-y-3">
+              <h3 class="text-2xl font-semibold text-theme-body">Number Theory and Cryptography</h3>
+              <p class="teaching-card-topics text-base sm:text-[1.0625rem] text-theme-body leading-relaxed font-normal">
                 Congruences, modular arithmetic, Fermat's Little Theorem, RSA encryption, Diffie-Hellman key exchange, and elliptic curve cryptography.
               </p>
             </div>
-            <div class="pt-3 border-t border-theme-accent/15 text-xs font-mono text-theme-main font-medium overflow-x-auto">
+            <div class="teaching-card-eq pt-3.5 border-t border-theme-accent/15 text-sm font-mono text-theme-main font-medium overflow-x-auto">
               a^(p-1) ≡ 1 (mod p)
             </div>
           </div>
         </div>
 
         <!-- Course 6: Probability, Statistics & Stochastic Processes -->
-        <div class="soft-card soft-card-hover p-0 space-y-0 flex flex-col justify-between">
+        <div class="soft-card soft-card-hover teaching-card p-0 space-y-0 flex flex-col justify-between">
           <div class="course-card-img-container">
             <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80" alt="Probability Statistics Stochastic Graphs" class="course-card-img" loading="lazy" decoding="async">
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-purple-900/90 text-purple-200 border border-theme-accent/40/40 text-xs font-mono font-medium backdrop-blur-sm">
-              P(A | B)
-            </span>
             <span class="absolute top-3 right-3 text-xs font-mono px-2.5 py-1 rounded bg-slate-900/80 text-slate-200 border border-slate-400/30 font-medium backdrop-blur-sm">Stochastics</span>
           </div>
-          <div class="p-6 space-y-4 flex-grow flex flex-col justify-between">
-            <div class="space-y-2">
-              <h3 class="text-xl font-medium text-theme-body ">Probability, Statistics & Stochastic Processes</h3>
-              <p class="text-sm text-theme-body leading-relaxed font-normal">
+          <div class="teaching-card-body p-6 space-y-4 flex-grow flex flex-col justify-between">
+            <div class="space-y-3">
+              <h3 class="text-2xl font-semibold text-theme-body">Probability, Statistics & Stochastic Processes</h3>
+              <p class="teaching-card-topics text-base sm:text-[1.0625rem] text-theme-body leading-relaxed font-normal">
                 Random variables, joint distributions, Markov chains, Poisson processes, expectation, and central limit theorem.
               </p>
             </div>
-            <div class="pt-3 border-t border-theme-accent/15 text-xs font-mono text-theme-main font-medium overflow-x-auto">
+            <div class="teaching-card-eq pt-3.5 border-t border-theme-accent/15 text-sm font-mono text-theme-main font-medium overflow-x-auto">
               P(A|B) = [P(B|A) P(A)] / P(B)
             </div>
           </div>

@@ -158,20 +158,35 @@ header.is-scrolled.scroll-dir-down nav {
 }
 
 /* ==========================================================================
-   Centered Hero Portrait + Scroll-Responsive Circular Achievement Orbit
+   Hero Portrait Showcase
    ========================================================================== */
-.hero-orbit-wrapper {
+.hero-portrait-showcase {
   position: relative;
-  --orbit-size: 256px;
-  --orbit-radius: 92px;
-  --portrait-size: 136px;
-  --backdrop-gap: 6px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 0.75rem 0;
-  max-width: 100%;
+  padding: 0.5rem;
+}
+
+.hero-portrait-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 15 / 16;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  box-shadow:
+    0 0 48px rgb(var(--rgb-jade) / 0.24),
+    0 24px 54px rgba(0, 0, 0, 0.58);
+}
+
+.hero-portrait-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgb(var(--rgb-bg-primary) / 0.45) 0%,
+    transparent 34%
+  );
+  pointer-events: none;
 }
 
 /* Highlighted Get in Touch CTA in the Navbar */
@@ -187,183 +202,6 @@ header.is-scrolled.scroll-dir-down nav {
   filter: brightness(1.08);
   transform: translateY(-2px);
   box-shadow: 0 0 26px rgb(var(--rgb-mint) / 0.55);
-}
-
-@media (min-width: 420px) {
-  .hero-orbit-wrapper {
-    --orbit-size: 320px;
-    --orbit-radius: 124px;
-    --portrait-size: 170px;
-    --backdrop-gap: 10px;
-  }
-}
-
-@media (min-width: 640px) {
-  .hero-orbit-wrapper {
-    --orbit-size: 460px;
-    --orbit-radius: 184px;
-    --portrait-size: 240px;
-    --backdrop-gap: 0px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero-orbit-wrapper {
-    --orbit-size: 560px;
-    --orbit-radius: 224px;
-    --portrait-size: 300px;
-    --backdrop-gap: 8px;
-  }
-}
-
-.hero-backdrop-name {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  user-select: none;
-}
-
-.backdrop-word {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  white-space: nowrap;
-  font-family: var(--font-serif);
-  font-size: clamp(0.6rem, calc(11.5vw - 22.7px), 1.35rem);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  color: rgb(var(--rgb-accent) / 0.13);
-}
-
-.backdrop-word:first-child {
-  right: calc(50% + var(--orbit-radius) + var(--backdrop-gap));
-  text-align: right;
-  margin-right: -0.05em;
-}
-
-.backdrop-word:last-child {
-  left: calc(50% + var(--orbit-radius) + var(--backdrop-gap));
-  text-align: left;
-}
-
-@media (min-width: 420px) {
-  .backdrop-word {
-    font-size: clamp(1rem, calc(11vw - 28.7px), 1.6rem);
-  }
-}
-
-@media (min-width: 640px) {
-  .backdrop-word {
-    font-size: clamp(2rem, 5vw, 3.2rem);
-    letter-spacing: 0.03em;
-  }
-  .backdrop-word:first-child {
-    margin-right: -0.06em;
-  }
-}
-
-@media (min-width: 1024px) {
-  .backdrop-word {
-    font-size: clamp(3.6rem, 6.4vw, 7.2rem);
-    letter-spacing: 0.03em;
-  }
-  .backdrop-word:first-child {
-    margin-right: -0.06em;
-  }
-}
-
-.hero-orbit-stage {
-  position: relative;
-  z-index: 2;
-  width: var(--orbit-size);
-  height: var(--orbit-size);
-  max-width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.orbit-track {
-  position: absolute;
-  width: calc(var(--orbit-radius) * 2);
-  height: calc(var(--orbit-radius) * 2);
-  border-radius: 9999px;
-  border: 1.5px dashed rgb(var(--rgb-accent) / 0.35);
-  box-shadow: inset 0 0 40px rgb(var(--rgb-accent) / 0.06);
-  pointer-events: none;
-}
-
-.orbit-ring {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  transform: translate3d(0, 0, 0) rotate(var(--orbit-angle, 0deg));
-  will-change: transform;
-  pointer-events: none;
-}
-
-.orbit-node {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  transform: rotate(var(--base-angle)) translateX(var(--orbit-radius));
-}
-
-.orbit-badge {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  white-space: nowrap;
-  padding: 0.18rem 0.32rem;
-  border-radius: 0.625rem;
-  background: linear-gradient(135deg, rgb(var(--rgb-surface-elevated) / 0.92) 0%, rgb(var(--rgb-surface-dark) / 0.96) 100%);
-  border: 1px solid rgb(var(--rgb-accent) / 0.52);
-  box-shadow: 0 0 18px rgb(var(--rgb-accent) / 0.28), inset 0 0 10px rgb(var(--rgb-accent) / 0.1), 0 8px 20px rgba(0, 0, 0, 0.5);
-  transform: translate3d(-50%, -50%, 0) rotate(calc(-1 * (var(--orbit-angle, 0deg) + var(--base-angle))));
-  will-change: transform;
-}
-
-.orbit-badge-title {
-  font-size: 0.6rem;
-  font-weight: 600;
-  color: var(--accent-mint);
-  line-height: 1.15;
-}
-
-.orbit-badge-sub {
-  font-size: 0.5rem;
-  font-weight: 500;
-  color: var(--text-body);
-  line-height: 1.15;
-}
-
-@media (min-width: 640px) {
-  .orbit-badge {
-    padding: 0.45rem 0.85rem;
-  }
-  .orbit-badge-title {
-    font-size: 0.85rem;
-  }
-  .orbit-badge-sub {
-    font-size: 0.72rem;
-  }
-}
-
-.hero-center-portrait {
-  position: relative;
-  z-index: 3;
-  width: var(--portrait-size);
-  height: var(--portrait-size);
-  border-radius: 9999px;
-  overflow: hidden;
-  border: 3.5px solid var(--accent-primary);
-  background-color: var(--bg-primary);
-  box-shadow: 0 0 0 10px rgb(var(--rgb-accent) / 0.1), 0 0 42px rgb(var(--rgb-jade) / 0.28), 0 22px 48px rgba(0, 0, 0, 0.6);
 }
 
 /* Page Sections & Cards */
@@ -478,13 +316,57 @@ section, nav, footer, header {
   line-height: 1.65;
 }
 
+/* Larger, More Readable Card Typography Across Sections */
+.soft-card:not(.teaching-card) h3 {
+  font-size: 1.375rem;
+  line-height: 1.35;
+}
+
+.pub-card h3 {
+  font-size: 1.25rem;
+  line-height: 1.38;
+}
+
+.soft-card:not(.teaching-card) h4 {
+  font-size: 1.1875rem;
+  line-height: 1.4;
+}
+
+.soft-card:not(.teaching-card) .text-base,
+.pub-card .text-base {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.soft-card:not(.teaching-card) .text-sm,
+.pub-card .text-sm {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.soft-card:not(.teaching-card) .text-xs,
+.pub-card .text-xs {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.pub-card > div:last-child {
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.pub-card > div:last-child a {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .soft-card .text-slate-500 {
   color: var(--text-muted) !important;
   opacity: 0.78;
 }
 
 /* Remove Borders & Background Color from Inner Text Blocks */
-.soft-card .p-4,
+.soft-card .p-4:not(.about-subcard),
 .soft-card .p-3\.5 {
   background-color: transparent;
   border: none !important;
@@ -519,6 +401,50 @@ section, nav, footer, header {
 .event-card-overlay,
 .course-card-overlay {
   display: none !important;
+}
+
+/* Teaching Interest Cards: Desktop-Only Rise-Up Hover Reveal */
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .soft-card.teaching-card {
+    padding-top: 170px !important;
+  }
+
+  .teaching-card .course-card-img-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 170px;
+    z-index: 1;
+    transition: opacity 0.32s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease;
+  }
+
+  .teaching-card .teaching-card-body,
+  .teaching-card .teaching-card-topics,
+  .teaching-card .teaching-card-eq {
+    position: relative;
+    z-index: 2;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .teaching-card:hover .course-card-img-container {
+    opacity: 0;
+    transform: translateY(-28px);
+    border-bottom-color: transparent;
+    pointer-events: none;
+  }
+
+  .teaching-card:hover .teaching-card-body {
+    transform: translateY(-165px);
+  }
+
+  .teaching-card:hover .teaching-card-topics {
+    transform: translateY(24px);
+  }
+
+  .teaching-card:hover .teaching-card-eq {
+    transform: translateY(150px);
+  }
 }
 
 /* Dark Aurora Borealis Night-Sky Base */
@@ -996,7 +922,15 @@ body.math-grid-bg-soft::before {
   .event-card-img,
   .event-card-img:hover,
   .course-card-img,
-  .course-card-img:hover {
+  .course-card-img:hover,
+  .teaching-card .course-card-img-container,
+  .teaching-card:hover .course-card-img-container,
+  .teaching-card .teaching-card-body,
+  .teaching-card:hover .teaching-card-body,
+  .teaching-card .teaching-card-topics,
+  .teaching-card:hover .teaching-card-topics,
+  .teaching-card .teaching-card-eq,
+  .teaching-card:hover .teaching-card-eq {
     transform: none !important;
     transition: none !important;
   }
@@ -1040,21 +974,12 @@ body.math-grid-bg-soft::before {
   box-shadow: 0 6px 18px rgb(var(--rgb-accent) / 0.10), 0 2px 6px rgba(15, 23, 42, 0.06) !important;
 }
 
-[data-theme-mode="light"] .orbit-badge {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgb(var(--rgb-surface-elevated) / 0.96) 100%);
-  box-shadow: 0 8px 22px rgb(var(--rgb-accent) / 0.14), 0 2px 8px rgba(15, 23, 42, 0.07);
+[data-theme-mode="light"] .hero-portrait-card {
+  box-shadow: 0 18px 42px rgb(var(--rgb-accent) / 0.16), 0 8px 22px rgba(15, 23, 42, 0.10);
 }
 
-[data-theme-mode="light"] .orbit-badge-title {
-  color: var(--accent-mid);
-}
-
-[data-theme-mode="light"] .hero-center-portrait {
-  box-shadow: 0 0 0 10px rgb(var(--rgb-accent) / 0.12), 0 18px 40px rgb(var(--rgb-accent) / 0.18), 0 8px 20px rgba(15, 23, 42, 0.10);
-}
-
-[data-theme-mode="light"] .backdrop-word {
-  color: rgb(var(--rgb-accent) / 0.14);
+[data-theme-mode="light"] .hero-portrait-vignette {
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.22) 0%, transparent 32%);
 }
 
 [data-theme-mode="light"] ::-webkit-scrollbar-track {
