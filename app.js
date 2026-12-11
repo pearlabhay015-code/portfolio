@@ -507,26 +507,13 @@ function initModals() {
    -------------------------------------------------------------------------- */
 function initScrollResponses() {
   const header = document.querySelector('header');
-  const progressBar = document.getElementById('scrollProgressBar');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let lastScrollY = window.scrollY || 0;
   let scrollTicking = false;
-  let cachedDocHeight = document.documentElement.scrollHeight - window.innerHeight;
-
-  function updateDocHeight() {
-    cachedDocHeight = document.documentElement.scrollHeight - window.innerHeight;
-  }
-  window.addEventListener('resize', updateDocHeight, { passive: true });
-  window.addEventListener('load', updateDocHeight, { passive: true });
 
   function updateScrollState() {
     const currentY = window.scrollY || 0;
-    const progress = cachedDocHeight > 0 ? Math.min(Math.max(currentY / cachedDocHeight, 0), 1) : 0;
-
-    if (progressBar) {
-      progressBar.style.setProperty('--scroll-progress', progress.toFixed(4));
-    }
 
     if (header && !isMobileViewport()) {
       if (currentY > 36) {
@@ -759,7 +746,14 @@ const PORTFOLIO_THEMES = [
   }
 ];
 
-function applyPortfolioTheme(themeId) {
+function getSystemThemeId() {
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+    return 'light-bronze';
+  }
+  return 'copper-bronze';
+}
+
+function applyPortfolioTheme(themeId, persist = true) {
   const defaultTheme = PORTFOLIO_THEMES[0];
   const theme = PORTFOLIO_THEMES.find(t => t.id === themeId) || defaultTheme;
   const rootStyle = document.documentElement.style;
@@ -768,9 +762,11 @@ function applyPortfolioTheme(themeId) {
   });
   document.documentElement.setAttribute('data-theme', theme.id);
   document.documentElement.setAttribute('data-theme-mode', theme.mode || 'dark');
-  try {
-    localStorage.setItem('portfolio-theme', theme.id);
-  } catch (_) {}
+  if (persist) {
+    try {
+      localStorage.setItem('portfolio-theme', theme.id);
+    } catch (_) {}
+  }
   return theme;
 }
 
@@ -780,7 +776,7 @@ function initThemeSwitcher() {
     document.getElementById('mobileThemeToggleBtn')
   ].filter(Boolean);
 
-  let savedThemeId = 'copper-bronze';
+  let savedThemeId = null;
   try {
     const stored = localStorage.getItem('portfolio-theme');
     if (stored === 'light-bronze' || stored === 'copper-bronze') {
@@ -790,7 +786,7 @@ function initThemeSwitcher() {
     }
   } catch (_) {}
 
-  let activeTheme = applyPortfolioTheme(savedThemeId);
+  let activeTheme = applyPortfolioTheme(savedThemeId || getSystemThemeId(), false);
 
   function syncToggleButtons(theme) {
     const isLight = theme.mode === 'light';
@@ -811,10 +807,30 @@ function initThemeSwitcher() {
 
   syncToggleButtons(activeTheme);
 
+  if (window.matchMedia) {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: light)');
+    const handleSystemChange = () => {
+      let hasManualChoice = false;
+      try {
+        const stored = localStorage.getItem('portfolio-theme');
+        hasManualChoice = stored === 'light-bronze' || stored === 'copper-bronze';
+      } catch (_) {}
+      if (!hasManualChoice) {
+        activeTheme = applyPortfolioTheme(getSystemThemeId(), false);
+        syncToggleButtons(activeTheme);
+      }
+    };
+    if (typeof mediaQuery.addEventListener === 'function') {
+      mediaQuery.addEventListener('change', handleSystemChange);
+    } else if (typeof mediaQuery.addListener === 'function') {
+      mediaQuery.addListener(handleSystemChange);
+    }
+  }
+
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const nextThemeId = activeTheme.mode === 'light' ? 'copper-bronze' : 'light-bronze';
-      activeTheme = applyPortfolioTheme(nextThemeId);
+      activeTheme = applyPortfolioTheme(nextThemeId, true);
       syncToggleButtons(activeTheme);
     });
   });

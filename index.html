@@ -71,9 +71,7 @@
 <body class="font-sans text-theme-body bg-theme-bg antialiased selection:bg-theme-accent selection:text-theme-bg math-grid-bg-soft">
 
   <!-- Scroll Progress Indicator -->
-  <div id="scrollProgressBar" aria-hidden="true"></div>
-
-<!-- Navigation Bar (Light Purple Theme, Direct "Palash Sarkar" Home Link & Solid Dropdown Menu) -->
+  <!-- Navigation Bar -->
   <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
     <div class="max-w-[98%] xl:max-w-[1460px] mx-auto pt-2 sm:pt-2.5 px-2 flex items-stretch gap-2.5">
       <nav class="nav-emerald-glass rounded-2xl px-4 sm:px-8 py-2 sm:py-2.5 flex-1 min-w-0 flex items-center justify-between gap-3 relative">
@@ -1312,96 +1310,108 @@
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
         
         <!-- Event 1: SETA 2024 Official Poster -->
-        <div class="soft-card p-0 space-y-0 flex flex-col justify-between">
+        <div class="soft-card soft-card-hover teaching-card p-0 space-y-0 flex flex-col justify-between">
           <div class="event-card-img-container">
             <img src="assets/seta_2024.png" alt="SETA 2024 Official Event Poster" class="event-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-theme-jade/20 border border-theme-accent/50 text-theme-main font-sans text-[10px] font-medium shadow-md">07/2024</span>
             <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded bg-theme-secondary/90 text-theme-mint border border-theme-accent/30 font-mono text-[10px] font-medium backdrop-blur-sm border border-theme-accent/40/40">Organizing Committee</span>
           </div>
-          <div class="p-6 space-y-3">
-            <h3 class="text-lg font-medium text-theme-body ">SETA 2024</h3>
-            <p class="text-sm font-medium text-theme-body">Sequences and Their Applications 2024</p>
-            <p class="text-xs text-theme-body leading-relaxed">
+          <div class="teaching-card-body p-6 space-y-3 flex-grow flex flex-col justify-between">
+            <div class="space-y-2">
+              <h3 class="text-lg font-medium text-theme-body">SETA 2024</h3>
+              <p class="teaching-card-topics text-sm font-medium text-theme-body">Sequences and Their Applications 2024</p>
+            </div>
+            <p class="teaching-card-eq pt-3 border-t border-theme-accent/15 text-xs text-theme-body leading-relaxed">
               Subject: Sequences in discrete structures, Cryptography & Coding, Waveforms Design for Radar.
             </p>
           </div>
         </div>
 
         <!-- Event 2: BFA 2022 Official Poster -->
-        <div class="soft-card p-0 space-y-0 flex flex-col justify-between">
+        <div class="soft-card soft-card-hover teaching-card p-0 space-y-0 flex flex-col justify-between">
           <div class="event-card-img-container">
             <img src="assets/bfa_2022.png" alt="BFA 2022 Official Event Poster" class="event-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-theme-jade/20 border border-theme-accent/50 text-theme-main font-sans text-[10px] font-medium shadow-md">09/2022</span>
             <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded bg-slate-900/90 text-slate-100 font-mono text-[10px] font-medium backdrop-blur-sm border border-slate-400/40">Attendee</span>
           </div>
-          <div class="p-6 space-y-3">
-            <h3 class="text-lg font-medium text-theme-body ">BFA 2022</h3>
-            <p class="text-sm font-medium text-theme-body">Boolean Functions & Applications — Balestrand, Norway</p>
-            <p class="text-xs text-theme-body leading-relaxed">
+          <div class="teaching-card-body p-6 space-y-3 flex-grow flex flex-col justify-between">
+            <div class="space-y-2">
+              <h3 class="text-lg font-medium text-theme-body">BFA 2022</h3>
+              <p class="teaching-card-topics text-sm font-medium text-theme-body">Boolean Functions & Applications — Balestrand, Norway</p>
+            </div>
+            <p class="teaching-card-eq pt-3 border-t border-theme-accent/15 text-xs text-theme-body leading-relaxed">
               Subject: Theory of Boolean Functions, Cryptography, Algebraic Coding Theory.
             </p>
           </div>
         </div>
 
         <!-- Event 3: Ernst Selmer Event Official Poster -->
-        <div class="soft-card p-0 space-y-0 flex flex-col justify-between">
+        <div class="soft-card soft-card-hover teaching-card p-0 space-y-0 flex flex-col justify-between">
           <div class="event-card-img-container">
             <img src="assets/ernst_selmer.png" alt="Ernst Selmer International Event Official Poster" class="event-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-theme-jade/20 border border-theme-accent/50 text-theme-main font-sans text-[10px] font-medium shadow-md">08/2022</span>
             <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded bg-slate-900/90 text-slate-100 font-mono text-[10px] font-medium backdrop-blur-sm border border-slate-400/40">Attendee</span>
           </div>
-          <div class="p-6 space-y-3">
-            <h3 class="text-lg font-medium text-theme-body ">Ernst Selmer International Event</h3>
-            <p class="text-sm font-medium text-theme-body">Geiranger, Norway</p>
-            <p class="text-xs text-theme-body leading-relaxed">
+          <div class="teaching-card-body p-6 space-y-3 flex-grow flex flex-col justify-between">
+            <div class="space-y-2">
+              <h3 class="text-lg font-medium text-theme-body">Ernst Selmer International Event</h3>
+              <p class="teaching-card-topics text-sm font-medium text-theme-body">Geiranger, Norway</p>
+            </div>
+            <p class="teaching-card-eq pt-3 border-t border-theme-accent/15 text-xs text-theme-body leading-relaxed">
               Subject: Coding Theory, Cryptography, Sequence Analysis in Finite Fields.
             </p>
           </div>
         </div>
 
         <!-- Event 4: GIAN Workshop 2018 Official Poster -->
-        <div class="soft-card p-0 space-y-0 flex flex-col justify-between">
+        <div class="soft-card soft-card-hover teaching-card p-0 space-y-0 flex flex-col justify-between">
           <div class="event-card-img-container">
             <img src="assets/gian_2018.png" alt="GIAN Workshop 2018 Official Event Poster" class="event-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-theme-jade/20 border border-theme-accent/50 text-theme-main font-sans text-[10px] font-medium shadow-md">01/2018</span>
             <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded bg-theme-secondary/90 text-theme-mint border border-theme-accent/30 font-mono text-[10px] font-medium backdrop-blur-sm border border-theme-accent/40/40">GIAN Program</span>
           </div>
-          <div class="p-6 space-y-3">
-            <h3 class="text-lg font-medium text-theme-body ">GIAN Workshop 2018</h3>
-            <p class="text-sm font-medium text-theme-body">Sequence Design for Wireless Systems</p>
-            <p class="text-xs text-theme-body leading-relaxed">
+          <div class="teaching-card-body p-6 space-y-3 flex-grow flex flex-col justify-between">
+            <div class="space-y-2">
+              <h3 class="text-lg font-medium text-theme-body">GIAN Workshop 2018</h3>
+              <p class="teaching-card-topics text-sm font-medium text-theme-body">Sequence Design for Wireless Systems</p>
+            </div>
+            <p class="teaching-card-eq pt-3 border-t border-theme-accent/15 text-xs text-theme-body leading-relaxed">
               Subject: Mathematical Framework of Sequence Design for Wireless Communication.
             </p>
           </div>
         </div>
 
         <!-- Event 5: GIAN Workshop 2016 (Number Systems for DSP) Official Poster -->
-        <div class="soft-card p-0 space-y-0 flex flex-col justify-between">
+        <div class="soft-card soft-card-hover teaching-card p-0 space-y-0 flex flex-col justify-between">
           <div class="event-card-img-container">
             <img src="assets/gian_2016_dsp.png" alt="GIAN Workshop 2016 DSP Official Event Poster" class="event-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-theme-jade/20 border border-theme-accent/50 text-theme-main font-sans text-[10px] font-medium shadow-md">10/2016</span>
             <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded bg-theme-secondary/90 text-theme-mint border border-theme-accent/30 font-mono text-[10px] font-medium backdrop-blur-sm border border-theme-accent/40/40">GIAN Program</span>
           </div>
-          <div class="p-6 space-y-3">
-            <h3 class="text-lg font-medium text-theme-body ">GIAN Workshop 2016</h3>
-            <p class="text-sm font-medium text-theme-body">Number Systems for Digital Signal Processing</p>
-            <p class="text-xs text-theme-body leading-relaxed">
+          <div class="teaching-card-body p-6 space-y-3 flex-grow flex flex-col justify-between">
+            <div class="space-y-2">
+              <h3 class="text-lg font-medium text-theme-body">GIAN Workshop 2016</h3>
+              <p class="teaching-card-topics text-sm font-medium text-theme-body">Number Systems for Digital Signal Processing</p>
+            </div>
+            <p class="teaching-card-eq pt-3 border-t border-theme-accent/15 text-xs text-theme-body leading-relaxed">
               Subject: Number Systems, Arithmetic, and Polynomial Representations for Signal Processing.
             </p>
           </div>
         </div>
 
         <!-- Event 6: GIAN Workshop 2016 (Advanced Wireless Networks) Official Banner -->
-        <div class="soft-card p-0 space-y-0 flex flex-col justify-between">
+        <div class="soft-card soft-card-hover teaching-card p-0 space-y-0 flex flex-col justify-between">
           <div class="event-card-img-container">
             <img src="assets/gian_2016_dsp.png" alt="GIAN Workshop 2016 Wireless Networks Official Poster" class="event-card-img" loading="lazy" decoding="async">
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-theme-jade/20 border border-theme-accent/50 text-theme-main font-sans text-[10px] font-medium shadow-md">04/2016</span>
             <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded bg-theme-secondary/90 text-theme-mint border border-theme-accent/30 font-mono text-[10px] font-medium backdrop-blur-sm border border-theme-accent/40/40">GIAN Program</span>
           </div>
-          <div class="p-6 space-y-3">
-            <h3 class="text-lg font-medium text-theme-body ">GIAN Workshop 2016</h3>
-            <p class="text-sm font-medium text-theme-body">Advanced Wireless Networks</p>
-            <p class="text-xs text-theme-body leading-relaxed">
+          <div class="teaching-card-body p-6 space-y-3 flex-grow flex flex-col justify-between">
+            <div class="space-y-2">
+              <h3 class="text-lg font-medium text-theme-body">GIAN Workshop 2016</h3>
+              <p class="teaching-card-topics text-sm font-medium text-theme-body">Advanced Wireless Networks</p>
+            </div>
+            <p class="teaching-card-eq pt-3 border-t border-theme-accent/15 text-xs text-theme-body leading-relaxed">
               Subject: Joint Design of Technology Architecture and System Business Models.
             </p>
           </div>
